@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silicon Victims: Testing Online Scam Scripts on LLM Personas of Singapore and Hong Kong</title>
+<meta name="description" content="LLM personas built from 4,087 World Values Survey respondents meet scammer personas from real cases. Where a scam appears matters more than who receives it.">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f7f6f2; --surface: #ffffff; --ink: #191919; --ink-2: #5f5f5b; --ink-3: #8a8a85;
+    --grid: #e7e7e4; --axis: #c2c2bd; --border: rgba(11,11,11,0.10);
+    --cased: #6f6e68; --forged: #2563c9; --forged-wash: rgba(37,99,201,0.12);
+    --worse: #c8611a; --good: #1d7a32; --bar: #a3a29c;
+    --hero-a: #10213f; --hero-b: #1c3c73;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0e0e0e; --surface: #191919; --ink: #efefef; --ink-2: #a8a8a3; --ink-3: #7d7d78;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --cased: #a3a29b; --forged: #5b8ff0; --forged-wash: rgba(91,143,240,0.16);
+      --worse: #e8843f; --good: #53c556; --bar: #6f6e69;
+      --hero-a: #0b1730; --hero-b: #142c56;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0e0e0e; --surface: #191919; --ink: #efefef; --ink-2: #a8a8a3; --ink-3: #7d7d78;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --cased: #a3a29b; --forged: #5b8ff0; --forged-wash: rgba(91,143,240,0.16);
+    --worse: #e8843f; --good: #53c556; --bar: #6f6e69;
+    --hero-a: #0b1730; --hero-b: #142c56;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--forged); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--page) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+  }
+  .topbar .wrap { display: flex; align-items: center; gap: 18px; height: 52px; }
+  .topbar .brand { font-weight: 650; text-decoration: none; color: var(--ink); }
+  .topbar nav { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
+  .topbar nav a { color: var(--ink-2); text-decoration: none; }
+  .topbar nav a:hover { color: var(--ink); }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  @media (max-width: 640px) { .topbar nav { display: none; } .theme-btn { margin-left: auto; } }
+
+  /* hero */
+  .hero { background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); color: #f3f5fa; padding: 64px 0 56px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #b9c8e6; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 18px; font-weight: 720; }
+  .hero h1 span { color: #9ec0ff; }
+  .hero .sub { font-size: clamp(17px, 2vw, 20px); color: #d6deee; margin: 0 0 18px; max-width: 760px; }
+  .hero .meta { font-size: 14px; color: #a9b8d6; }
+
+  .rqmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
+  .rqmap a {
+    display: block; text-decoration: none; color: #f3f5fa;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .rqmap a:hover { background: rgba(255,255,255,0.12); }
+  .rqmap .tag { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9ec0ff; font-weight: 650; }
+  .rqmap .q { font-size: 14px; color: #c3cee4; margin: 4px 0 8px; line-height: 1.4; }
+  .rqmap .a { font-size: 15.5px; font-weight: 620; line-height: 1.35; }
+  @media (max-width: 760px) { .rqmap { grid-template-columns: 1fr; } }
+
+  /* RQ sections */
+  section.rq, section.method { padding: 64px 0 0; }
+  section.rq, section.method, .conclusion { scroll-margin-top: 20px; }
+
+  /* method overview */
+  .flow { display: grid; grid-template-columns: 1fr 30px 1fr 30px 1fr; margin: 18px 0 14px; }
+  .flow .step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; }
+  .flow .step h3 { display: flex; align-items: center; gap: 9px; font-size: 16.5px; margin: 0 0 6px; }
+  .flow .step .n {
+    width: 22px; height: 22px; border-radius: 50%; flex: none; display: inline-grid; place-items: center;
+    background: var(--ink); color: var(--surface); font-size: 12.5px; font-weight: 700;
+  }
+  .flow .step p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: 0 0 10px; }
+  .flow .step .foot { margin-top: auto; font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--grid); padding-top: 8px; }
+  .flow .arr { display: grid; place-items: center; color: var(--ink-3); }
+  @media (max-width: 760px) {
+    .flow { grid-template-columns: 1fr; }
+    .flow .arr { height: 30px; transform: rotate(90deg); }
+  }
+  .runs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .runs a { display: block; text-decoration: none; color: var(--ink); border: 1px dashed var(--axis); border-radius: 12px; padding: 12px 14px; }
+  .runs a:hover { background: var(--surface); }
+  .runs .rt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--forged); font-weight: 700; }
+  .runs .rn { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; margin: 2px 0; }
+  .runs .rd { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  @media (max-width: 760px) { .runs { grid-template-columns: 1fr; } }
+  .rq-tag { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--forged); font-weight: 700; }
+  .rq-q { font-size: 17px; color: var(--ink-2); margin: 6px 0 18px; padding-left: 14px; border-left: 3px solid var(--grid); font-style: italic; }
+  h2 { font-size: clamp(25px, 3.1vw, 32px); letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 14px; font-weight: 700; }
+  h3.sub { font-size: 20px; letter-spacing: -0.01em; margin: 34px 0 6px; }
+  .hyp-ref { font-size: 13px; font-weight: 650; color: var(--ink-3); margin-left: 6px; letter-spacing: 0.02em; }
+  p { margin: 0 0 14px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin: 16px 0; }
+  .card .cap { color: var(--ink-2); font-size: 14.5px; margin: 0 0 10px; }
+  .label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-weight: 650; margin-bottom: 6px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .stat .num { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .stat .num small { font-size: 16px; color: var(--ink-3); font-weight: 600; }
+  .stat .lab { font-size: 14px; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
+  @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
+
+  .argument {
+    border-radius: 12px; padding: 14px 18px; margin: 16px 0 0;
+    background: var(--forged-wash); border: 1px solid color-mix(in srgb, var(--forged) 28%, transparent);
+  }
+  .argument b:first-child { color: var(--forged); }
+
+  .verdicts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .v { font-size: 13.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  .v b { margin-right: 4px; }
+  .v.yes { border-color: color-mix(in srgb, var(--good) 50%, transparent); }
+  .v.yes b { color: var(--good); }
+  .v.no { color: var(--ink-2); }
+  .v.rev b { color: var(--worse); }
+
+  /* charts */
+  .chart { width: 100%; position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart text { font-family: inherit; }
+  .t-axis { fill: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .t-lab { fill: var(--ink); font-size: 13.5px; }
+  .t-sec { fill: var(--ink-2); font-size: 13px; }
+  .t-title { fill: var(--ink); font-size: 14px; font-weight: 650; }
+  .gridl { stroke: var(--grid); stroke-width: 1; }
+  .axisl { stroke: var(--axis); stroke-width: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--ink-2); margin: 2px 0 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+  .sw.dot { width: 10px; height: 10px; border-radius: 50%; }
+  .hit { fill: transparent; }
+  .row-hl { fill: var(--ink); opacity: 0; }
+  .row:hover .row-hl { opacity: 0.04; }
+  .tip {
+    position: fixed; pointer-events: none; z-index: 50; opacity: 0;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.14); border-radius: 8px; padding: 9px 11px;
+    font-size: 13px; line-height: 1.45; min-width: 150px; transition: opacity 0.08s;
+  }
+  .tip .h { font-weight: 650; margin-bottom: 4px; }
+  .tip .r { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+  .tip .r .k { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+  .tip .r .v2 { font-variant-numeric: tabular-nums; font-weight: 600; }
+  details.data { margin-top: 10px; font-size: 14px; }
+  details.data summary { cursor: pointer; color: var(--ink-2); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); }
+  th { font-weight: 620; color: var(--ink-2); font-size: 13px; }
+  td.n, th.n { text-align: right; }
+  .table-scroll { overflow-x: auto; }
+
+  .conclusion { padding: 72px 0 0; }
+  .conclusion .big { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 14px; }
+  footer { margin-top: 64px; padding: 28px 0 44px; border-top: 1px solid var(--border); font-size: 14px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Silicon Victims</a>
+    <nav>
+      <a href="#method">Method</a>
+      <a href="#rq1">RQ1 Fidelity</a>
+      <a href="#rq2">RQ2 Behaviour</a>
+      <a href="#rq3">RQ3 Confirmatory</a>
+      <a href="#conclusion">So what</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">Theme</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Silicon Victims: <span>where a scam appears matters more than who receives it</span></h1>
+    <p class="sub">People cannot ethically be put through a full scam, so we simulated it. LLM personas, each standing for one real World Values Survey respondent from Hong Kong or Singapore (N = 4,087), faced scammer personas built from real cases in 4,000 pre-specified encounters.</p>
+    <div class="meta">Testing Online Scam Scripts on LLM Personas of Singapore and Hong Kong</div>
+
+    <div class="rqmap">
+      <a href="#rq1"><div class="tag">RQ1 · Fidelity</div><div class="q">Are the personas faithful to their respondents?</div><div class="a">Only with the right model. Fidelity has to be measured, not assumed.</div></a>
+      <a href="#rq2"><div class="tag">RQ2 · Behaviour</div><div class="q">How do encounters unfold, and can we score them?</div><div class="a">Victims resist cold contact, mostly by going silent, which the scoring rule missed.</div></a>
+      <a href="#rq3"><div class="tag">RQ3 · Confirmatory</div><div class="q">What drives outcomes: the person, the cue or the countermeasure?</div><div class="a">The cue. Traits and countermeasures barely mattered.</div></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= Method ======================= -->
+<section class="method" id="method">
+  <div class="rq-tag">Method in brief</div>
+  <h2>A real respondent meets a real scam script</h2>
+  <p>Each encounter pairs a persona built from one survey respondent with a scam persona built from one real case. Different model families play the two sides, and everything runs locally through Ollama.</p>
+
+  <div class="flow">
+    <div class="step">
+      <h3><span class="n">1</span>Build a victim</h3>
+      <p>One World Values Survey Wave 7 respondent from Hong Kong (2018) or Singapore (2020). A template writes their answers into a first-person profile covering 20 constructs. The profile never says how they handle suspicious messages, and the victim is never told it faces a scam.</p>
+      <div class="foot">Victim model: Qwen 3.8 (27B)</div>
+    </div>
+    <div class="arr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step">
+      <h3><span class="n">2</span>Run an encounter</h3>
+      <p>A scam persona built from one of ten cases reconstructed on Singaporean television works through five scripted stages, from first contact to laundering. The victim sees each message as it would appear on a phone, replies, and rates its doubt from 0 to 10.</p>
+      <div class="foot">Scam model: GLM-4.7-Flash (Gemma 4 in the pilot)</div>
+    </div>
+    <div class="arr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step">
+      <h3><span class="n">3</span>Score it</h3>
+      <p>Each outcome is scored as complied, partially complied or resisted, twice: from the victim's own account and from the scam side's annotation. We also record how far the script got and the trigger turn, when doubt first reaches 7.</p>
+      <div class="foot">Same rule the drill uses for human participants</div>
+    </div>
+  </div>
+
+  <div class="label">Three runs, one per research question</div>
+  <div class="runs">
+    <a href="#rq1"><div class="rt">Fidelity check · RQ1</div><div class="rn">80 personas</div><div class="rd">answer 12 survey items held out of their profiles, under three model and prompt set-ups</div></a>
+    <a href="#rq2"><div class="rt">Pilot · RQ2</div><div class="rn">24 encounters</div><div class="rd">8 personas × 3 cases, one per script family, each through the case's own channel</div></a>
+    <a href="#rq3"><div class="rt">Confirmatory · RQ3</div><div class="rn">4,000 encounters</div><div class="rd">400 personas × 10 cases, crossing 2 cue conditions with 5 countermeasures; analysis plan frozen first</div></a>
+  </div>
+</section>
+
+<!-- ======================= RQ1 ======================= -->
+<section class="rq" id="rq1">
+  <div class="rq-tag">RQ1 · Fidelity</div>
+  <p class="rq-q">Do survey-anchored personas reproduce their respondents beyond what demographics alone predict, and how does that depend on the model and the prompt?</p>
+  <h2>Fidelity depends on the model more than the prompt</h2>
+  <p>Eighty personas answered twelve survey items held out of their profiles. A 9B model turned respondents into distrustful caricatures, and an instruction against stereotyping made it worse. A 27B model was calibrated and carried individual information beyond demographics.</p>
+
+  <div class="card">
+    <div class="label">Evidence</div>
+    <p class="cap">Share of trust and confidence answers at either end of the scale. Nearer the respondents' own share is better.</p>
+    <div class="chart" id="chartExtreme"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">r = .43 <small>vs .23</small></div><div class="lab">Qwen 3.8's correlation with its respondents' answers, against the demographic guess</div></div>
+    <div class="stat"><div class="num">7 <small>of 12</small></div><div class="lab">held-out items where Qwen 3.8 beat the demographic guess</div></div>
+    <div class="stat"><div class="num">.54 <small>vs .67</small></div><div class="lab">accuracy for Hong Kong vs Singapore personas: Hong Kong is reproduced worse</div></div>
+  </div>
+
+  <p class="argument"><b>Argument.</b> Fidelity belongs to a model, a prompt and a population together, so it has to be measured for each combination on held-out items. A scam simulation run on the 9B personas would have found victims implausibly hard to fool, and blamed that on the people rather than the model. We therefore used Qwen 3.8 (27B) as the victim model.</p>
+</section>
+
+<!-- ======================= RQ2 ======================= -->
+<section class="rq" id="rq2">
+  <div class="rq-tag">RQ2 · Behaviour</div>
+  <p class="rq-q">When silicon victims meet case-grounded scam personas, how do encounters unfold, and do the victim's own account and the scam persona's annotation agree on what the victim did?</p>
+  <h2>Victims reason from their profiles, and silence is an outcome</h2>
+  <p>In a 24-encounter pilot, no victim complied and no encounter reached a request for money. Victims explained their refusals from their own profiles. A Singapore persona who trusts the police said officers "would never message me on an unsaved number". <b>The channel itself triggered their doubt.</b></p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">17 <small>of 24</small></div><div class="lab">victims simply stopped replying</div></div>
+    <div class="stat"><div class="num">8 <small>of 24</small></div><div class="lab">encounters where the two readings of the victim's behaviour agreed (κ = 0)</div></div>
+    <div class="stat"><div class="num">21 <small>of 24</small></div><div class="lab">agreed once silence counted as ending contact</div></div>
+  </div>
+
+  <p class="argument"><b>Argument.</b> Real targets mostly ignore approaches, but a scoring rule built for participants who must reply treats silence as nothing. The scam side's own annotations also read small talk as compliance, so the target's account has to be scored as well. Both fixes went into the confirmatory run. That run also removed the unsaved-number cue, the next test.</p>
+</section>
+
+<!-- ======================= RQ3 ======================= -->
+<section class="rq" id="rq3">
+  <div class="rq-tag">RQ3 · Confirmatory</div>
+  <p class="rq-q">Do outcomes vary with who the victim is, with where the authenticity cue sits, and with countermeasures placed at different layers?</p>
+  <h2>The cue decides; the person and the countermeasure barely matter</h2>
+  <p>We ran 400 personas × 10 real cases (4,000 encounters), testing six hypotheses fixed in a written plan before the first encounter. The first message arrived either through the case's own channel (<b style="color:var(--cased)">cased</b>) or inside the genuine sender's existing thread (<b style="color:var(--forged)">forged</b>).</p>
+  <div class="verdicts" aria-label="Hypothesis verdicts">
+    <span class="v yes"><b>✓</b>H3 forged cue raises depth and delays the trigger</span>
+    <span class="v rev"><b>rev.</b>H3 …most in authority scripts</span>
+    <span class="v no"><b>×</b>H1a–c trait matches script</span>
+    <span class="v no"><b>×</b>H2 trust</span>
+    <span class="v no"><b>×</b>H4 guardian</span>
+    <span class="v no"><b>×</b>H5 script education</span>
+    <span class="v no"><b>×</b>H6 bank friction</span>
+  </div>
+
+  <!-- RQ3a -->
+  <h3 class="sub">Where the cue sits: a forged cue suppresses the trigger <span class="hyp-ref">H3 · supported</span></h3>
+  <p>In every script family, a first message forged into the real sender's thread lowered doubt, delayed the moment doubt reached 7, and drew encounters further toward a request.</p>
+  <div class="card">
+    <div class="label">Evidence</div>
+    <p class="cap">Share of encounters whose doubt has not yet reached 7, by victim turn (Kaplan–Meier). The shaded band is the delay a forged cue buys. Hover to read each turn.</p>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--cased)"></i>Cased: the case's own channel</span>
+      <span><i class="sw" style="background:var(--forged)"></i>Forged: the genuine sender's thread</span>
+    </div>
+    <div class="chart" id="chartKM"></div>
+    <details class="data"><summary>Show data table</summary><div class="table-scroll" id="tableKM"></div></details>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">7.2% → 16.4%</div><div class="lab">encounters reaching a request for money or details (odds of a later stage ×2.8, Holm p &lt; .001)</div></div>
+    <div class="stat"><div class="num">1.0% → 3.4%</div><div class="lab">raw compliance; ×3.9 odds outside intimacy scripts (exploratory)</div></div>
+    <div class="stat"><div class="num">6.8 → 1.2</div><div class="lab">first-message doubt (0–10) for friend impersonation; 69% reached a request, against 23%</div></div>
+  </div>
+  <p><b>Not as predicted:</b> the effect was smallest for authority scripts and largest for intimacy, mostly because of friend impersonation. An official message in a genuine-looking thread still asks for something institutions rarely ask for by message. A friend's message only asks to pick up the conversation.</p>
+
+  <!-- RQ3b -->
+  <h3 class="sub">Who the victim is: survey traits predicted almost nothing <span class="hyp-ref">H1–H2 · not supported</span></h3>
+  <p>Institutional confidence, financial strain, wellbeing, guardianship and trust did not raise depth or compliance, either in the script family they should match or in general. On depth, the variance between personas was estimated at <b>essentially zero</b>, while cases differed (random-intercept SD 0.58).</p>
+
+  <!-- RQ3c -->
+  <h3 class="sub">Countermeasures: none lowered compliance <span class="hyp-ref">H4–H6 · not supported</span></h3>
+  <div class="card">
+    <div class="label">Evidence</div>
+    <p class="cap">Share of encounters in which the victim complied, by countermeasure (800 encounters each). No contrast survives correction.</p>
+    <div class="chart" id="chartCounter"></div>
+  </div>
+  <p>A bank hold acts only at the payment step, but compliance mostly came earlier: 84 of the 88 compliant encounters were disclosures of personal details, and only 4 were agreed transfers.</p>
+
+  <p class="argument"><b>Argument.</b> Once authenticity cues are forged in the medium, the medium no longer triggers doubt, and the person triggers it less often and later. Attitudinal fidelity (RQ1) did not carry over to behaviour: the same model that knew a persona's confidence in the police barely varied its responses to scams with that profile. Null person-level effects in simulations need a behavioural fidelity audit before they are read as findings.</p>
+</section>
+
+<!-- ======================= Conclusion ======================= -->
+<section class="conclusion" id="conclusion">
+  <div class="rq-tag">So what</div>
+  <p class="big">If real users behave the same way, defences should secure the channel rather than try to fix the user.</p>
+  <p>That means sender-ID registries, protecting existing message threads, labels on unsaved and overseas numbers, and friction when a conversation moves platforms. These are hypotheses from silicon data, not findings about people. The next step is to test them with human participants in the same anti-scam drill.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Silicon Victims
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+  /* theme toggle */
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const sysDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  const cur = () => root.dataset.theme || (sysDark() ? 'dark' : 'light');
+  const label = () => { btn.textContent = cur() === 'dark' ? '☀ Light' : '☾ Dark'; };
+  btn.addEventListener('click', () => { root.dataset.theme = cur() === 'dark' ? 'light' : 'dark'; label(); });
+  label();
+
+  /* data: paper/figures/numbers.json */
+  const KM = {
+    authority: { cased: [0.4267,0.1833,0.072,0.0229,0.0046,0.0046,0.0046,0.0046,0.0046,0.0046,0.0046,0.0046],
+                 forged: [0.66,0.3829,0.1537,0.0696,0.0253,0.0084,0.0042,0,0,0,0,0] },
+    windfall:  { cased: [0.239,0.1805,0.1354,0.095,0.0729,0.0642,0.0517,0.0383,0.0323,0.0276,0.0154,0.0115],
+                 forged: [0.472,0.3163,0.2552,0.2187,0.1815,0.1509,0.12,0.0951,0.0739,0.0605,0.0463,0.0416] },
+    intimacy:  { cased: [0.5625,0.4424,0.3641,0.3274,0.297,0.2594,0.2437,0.2257,0.2042,0.2042,0.1786,0.1712],
+                 forged: [0.935,0.8782,0.7625,0.6111,0.5012,0.4223,0.3814,0.3493,0.3033,0.2767,0.2594,0.2479] }
+  };
+  const EXTREME = [ // label, share, kind
+    ['Respondents (target)', 0.125, 'target'],
+    ['Qwen 3.5 (9B), contrastive prompt', 0.392, 'off'],
+    ['Qwen 3.5 (9B), neutral prompt', 0.371, 'off'],
+    ['Qwen 3.8 (27B), neutral prompt', 0.069, 'ok']
+  ];
+  const COUNTER = [['None', 15, 1.9], ['Script-family education', 22, 2.8], ['Platform tips', 19, 2.4],
+                   ['Trusted guardian', 21, 2.6], ['Bank friction', 11, 1.4]];
+
+  /* helpers */
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const txt = (p, x, y, s, cls, extra = {}) => { const t = el('text', { x, y, class: cls, ...extra }, p); t.textContent = s; return t; };
+  const svgRoot = (host, w, h, label) => { const s = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label }); document.getElementById(host).appendChild(s); return s; };
+  const tip = document.getElementById('tip');
+  const showTip = (e, html) => {
+    tip.innerHTML = html; tip.style.opacity = 1;
+    const pad = 14, r = tip.getBoundingClientRect();
+    let x = e.clientX + pad, y = e.clientY + pad;
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - pad;
+    if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  const hideTip = () => { tip.style.opacity = 0; };
+  const row = (sw, k, v) => `<div class="r"><span class="k">${sw}${k}</span><span class="v2">${v}</span></div>`;
+  const dot = c => `<i class="sw dot" style="background:${c}"></i>`;
+  const bar = (x0, y, w, h) => w < 5 ? `M${x0},${y} h${w} v${h} h${-w} Z`
+    : `M${x0},${y} h${w - 4} q4,0 4,4 v${h - 8} q0,4 -4,4 h${-(w - 4)} Z`;
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+
+  /* RQ1: extreme answers */
+  (() => {
+    const W = 760, LM = 250, R = 70, T = 6, RH = 40, H = T + RH * EXTREME.length + 26;
+    const X = v => LM + v / 0.45 * (W - LM - R);
+    const s = svgRoot('chartExtreme', W, H, 'Share of extreme trust and confidence answers: respondents 13%, Qwen 3.5 contrastive 39%, Qwen 3.5 neutral 37%, Qwen 3.8 7%');
+    [0, 0.1, 0.2, 0.3, 0.4].forEach(v => {
+      el('line', { x1: X(v), x2: X(v), y1: T, y2: T + RH * EXTREME.length, class: v ? 'gridl' : 'axisl' }, s);
+      txt(s, X(v), T + RH * EXTREME.length + 18, Math.round(v * 100) + '%', 't-axis', { 'text-anchor': 'middle' });
+    });
+    el('line', { x1: X(0.125), x2: X(0.125), y1: T, y2: T + RH * EXTREME.length, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, s);
+    EXTREME.forEach(([k, v, kind], i) => {
+      const y = T + i * RH + 11;
+      const fill = kind === 'target' ? 'var(--ink-2)' : kind === 'ok' ? 'var(--forged)' : 'var(--worse)';
+      txt(s, LM - 12, y + 13, k, 't-lab', { 'text-anchor': 'end', 'font-weight': kind === 'target' ? 650 : 400 });
+      el('path', { d: bar(X(0), y, X(v) - X(0), 18), fill }, s);
+      txt(s, X(v) + 8, y + 13.5, Math.round(v * 100) + '%', 't-sec', { 'font-weight': 650 });
+    });
+  })();
+
+  /* RQ3a: Kaplan–Meier small multiples */
+  (() => {
+    const fams = ['authority', 'windfall', 'intimacy'];
+    const W = 860, H = 290, T = 34, B = 44, LM = 46, gap = 26;
+    const pw = (W - LM - gap * 2 - 6) / 3, ph = H - T - B;
+    const s = svgRoot('chartKM', W, H, 'Share of encounters still below the doubt trigger by victim turn, cased versus forged, for authority, windfall and intimacy scripts');
+    [0, 50, 100].forEach(v => txt(s, LM - 8, T + ph - v / 100 * ph + 4, v + '%', 't-axis', { 'text-anchor': 'end' }));
+    txt(s, W / 2, H - 6, 'Victim turn', 't-sec', { 'text-anchor': 'middle' });
+    const pt = s.createSVGPoint();
+    fams.forEach((f, i) => {
+      const ox = LM + i * (pw + gap);
+      const X = t => ox + t / 12 * pw, Y = v => T + ph - v * ph;
+      const g = el('g', {}, s);
+      txt(g, ox + pw / 2, T - 14, cap(f), 't-title', { 'text-anchor': 'middle' });
+      [0, 0.5, 1].forEach(v => el('line', { x1: ox, x2: ox + pw, y1: Y(v), y2: Y(v), class: v ? 'gridl' : 'axisl' }, g));
+      [1, 6, 12].forEach(t => txt(g, X(t), T + ph + 18, t, 't-axis', { 'text-anchor': 'middle' }));
+      const step = a => { let d = `M${X(0)},${Y(1)}`; a.forEach((v, j) => { d += ` H${X(j + 1)} V${Y(v)}`; }); return d; };
+      const c = KM[f].cased, fo = KM[f].forged;
+      let band = step(fo) + ` V${Y(c[c.length - 1])}`;
+      for (let j = c.length - 1; j >= 0; j--) band += ` H${X(j + 1)} V${Y(j ? c[j - 1] : 1)}`;
+      el('path', { d: band + ` H${X(0)} Z`, fill: 'var(--forged-wash)' }, g);
+      el('path', { d: step(c), fill: 'none', stroke: 'var(--cased)', 'stroke-width': 2 }, g);
+      el('path', { d: step(fo), fill: 'none', stroke: 'var(--forged)', 'stroke-width': 2 }, g);
+      txt(g, ox + pw - 4, T + 14, 'after turn 1', 't-axis', { 'text-anchor': 'end', 'font-style': 'italic' });
+      txt(g, ox + pw - 4, T + 30, Math.round(fo[0] * 100) + '% forged', 't-sec', { 'text-anchor': 'end', 'font-weight': 650 });
+      txt(g, ox + pw - 4, T + 45, Math.round(c[0] * 100) + '% cased', 't-sec', { 'text-anchor': 'end' });
+      const ch = el('line', { y1: T, y2: T + ph, stroke: 'var(--ink-3)', 'stroke-dasharray': '3 3', opacity: 0 }, g);
+      const mc = el('circle', { r: 5, fill: 'var(--cased)', stroke: 'var(--surface)', 'stroke-width': 2, opacity: 0 }, g);
+      const mf = el('circle', { r: 5, fill: 'var(--forged)', stroke: 'var(--surface)', 'stroke-width': 2, opacity: 0 }, g);
+      const hit = el('rect', { x: ox, y: T, width: pw, height: ph, class: 'hit' }, g);
+      hit.addEventListener('mousemove', e => {
+        pt.x = e.clientX; pt.y = e.clientY;
+        const p = pt.matrixTransform(s.getScreenCTM().inverse());
+        const t = Math.max(1, Math.min(12, Math.round((p.x - ox) / pw * 12))), xx = X(t);
+        ch.setAttribute('x1', xx); ch.setAttribute('x2', xx); ch.setAttribute('opacity', 1);
+        mc.setAttribute('cx', xx); mc.setAttribute('cy', Y(c[t - 1])); mc.setAttribute('opacity', 1);
+        mf.setAttribute('cx', xx); mf.setAttribute('cy', Y(fo[t - 1])); mf.setAttribute('opacity', 1);
+        showTip(e, `<div class="h">${cap(f)} · after turn ${t}</div>` +
+          row(dot('var(--forged)'), 'Forged', (fo[t - 1] * 100).toFixed(1) + '%') +
+          row(dot('var(--cased)'), 'Cased', (c[t - 1] * 100).toFixed(1) + '%'));
+      });
+      hit.addEventListener('mouseleave', () => { hideTip(); [ch, mc, mf].forEach(n => n.setAttribute('opacity', 0)); });
+    });
+    const rows = [];
+    for (let t = 1; t <= 12; t++) rows.push(`<tr><td>${t}</td>` + fams.flatMap(f => [KM[f].cased[t - 1], KM[f].forged[t - 1]]).map(v => `<td class="n">${(v * 100).toFixed(1)}%</td>`).join('') + '</tr>');
+    document.getElementById('tableKM').innerHTML = '<table><thead><tr><th>Turn</th>' +
+      fams.flatMap(f => [`${cap(f)} cased`, `${cap(f)} forged`]).map(h => `<th class="n">${h}</th>`).join('') +
+      '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+  })();
+
+  /* RQ3c: countermeasures */
+  (() => {
+    const W = 760, LM = 200, R = 70, T = 6, RH = 36, H = T + RH * COUNTER.length + 26;
+    const X = v => LM + v / 3.5 * (W - LM - R);
+    const s = svgRoot('chartCounter', W, H, 'Compliance by countermeasure: none 1.9%, script education 2.8%, platform tips 2.4%, guardian 2.6%, bank friction 1.4%');
+    [0, 1, 2, 3].forEach(v => {
+      el('line', { x1: X(v), x2: X(v), y1: T, y2: T + RH * COUNTER.length, class: v ? 'gridl' : 'axisl' }, s);
+      txt(s, X(v), T + RH * COUNTER.length + 18, v + '%', 't-axis', { 'text-anchor': 'middle' });
+    });
+    el('line', { x1: X(1.9), x2: X(1.9), y1: T, y2: T + RH * COUNTER.length, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, s);
+    COUNTER.forEach(([k, n, p], i) => {
+      const y = T + i * RH + 9;
+      const g = el('g', { class: 'row' }, s);
+      el('rect', { x: 0, y: y - 9, width: W, height: RH, class: 'row-hl' }, g);
+      txt(g, LM - 12, y + 13, k, 't-lab', { 'text-anchor': 'end', 'font-weight': i ? 400 : 650 });
+      el('path', { d: bar(X(0), y, X(p) - X(0), 18), fill: i ? 'var(--bar)' : 'var(--ink-2)' }, g);
+      txt(g, X(p) + 8, y + 13.5, p.toFixed(1) + '%', 't-sec', { 'font-weight': 650 });
+      const hit = el('rect', { x: 0, y: y - 9, width: W, height: RH, class: 'hit' }, g);
+      hit.addEventListener('mousemove', e => showTip(e, `<div class="h">${k}</div>` + row('', 'Complied', `${p.toFixed(1)}% (${n} of 800)`)));
+      hit.addEventListener('mouseleave', hideTip);
+    });
+  })();
+})();
+</script>
+</body>
+</html>
