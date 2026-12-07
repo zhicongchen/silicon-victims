@@ -1,0 +1,9 @@
+# WVS microdata and anything derived from it: not redistributable
+# wvs_rawdata/
+# wvs_persona/*.jsonl
+# wvs_persona/describe/
+# wvs_persona/validate/
+# runs/
+
+__pycache__/
+*.pyc

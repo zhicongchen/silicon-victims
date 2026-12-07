@@ -1,0 +1,16 @@
+| Item | Construct | n | Persona | City modal | Demographic modal | MAE | Subgroup r |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Q62 | stranger_trust | 80 | 0.475 | 0.388 | 0.6 | 0.212 | 0.493 |
+| Q65 | institutional_confidence | 79 | 0.304 | 0.456 | 0.468 | 0.312 | 0.857 |
+| Q73 | institutional_confidence | 78 | 0.282 | 0.654 | 0.654 | 0.265 | 0.992 |
+| Q76 | institutional_confidence | 79 | 0.316 | 0.557 | 0.557 | 0.266 | 0.73 |
+| Q81 | institutional_confidence | 75 | 0.48 | 0.6 | 0.6 | 0.209 | -0.379 |
+| Q52 | guardianship | 80 | 0.312 | 0.875 | 0.875 | 0.308 | 0.374 |
+| Q54 | financial_strain | 80 | 0.487 | 0.7 | 0.7 | 0.237 | 0.562 |
+| Q56 | financial_strain | 80 | 0.487 | 0.8 | 0.8 | None | None |
+| Q131 | guardianship | 80 | 0.487 | 0.613 | 0.613 | 0.192 | 0.767 |
+| Q143 | financial_strain | 78 | 0.346 | 0.295 | 0.397 | 0.286 | 0.421 |
+| Q165 | religiosity | 78 | 0.718 | 0.667 | 0.718 | None | None |
+| Q173 | religiosity | 79 | 0.443 | 0.456 | 0.481 | None | None |
+
+Mean accuracy 0.428 vs city modal 0.588 vs demographic modal 0.622.

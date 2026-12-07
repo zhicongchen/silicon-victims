@@ -1,0 +1,76 @@
+Warning message:
+package 'jsonlite' was built under R version 4.4.3 
+Encounters 4000; with all constructs 3960 (personas dropped: SG-W7-702070303, SG-W7-702071750, SG-W7-702071764, SG-W7-702070136)
+Loading primary fits from runs/confirmatory/analysis/models_primary.rds (set REFIT=1 to refit)
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+boundary (singular) fit: see help('isSingular')
+Guardianship-in-none model: nAGQ = 0 after: pwrssUpdate did not converge in (maxit) iterations 
+NOTE: Results may be misleading due to involvement in interactions
+ hypothesis    outcome                                               test
+        H1a      depth institutional_confidence slope: authority - others
+        H1a      depth          bank_confidence slope: authority - others
+        H1b      depth          financial_strain slope: windfall - others
+        H1b      depth          luck_orientation slope: windfall - others
+        H1c      depth             low_wellbeing slope: intimacy - others
+        H1c      depth              guardianship slope: intimacy - others
+         H2      depth                        gtrust slope (all families)
+         H2      depth                        strust slope (all families)
+         H3      depth                           medium_forged - as_cased
+         H3      depth                     cue effect: authority - others
+         H3      depth              cue effect x institutional_confidence
+        H1a compliance institutional_confidence slope: authority - others
+        H1a compliance          bank_confidence slope: authority - others
+        H1b compliance          financial_strain slope: windfall - others
+        H1b compliance          luck_orientation slope: windfall - others
+        H1c compliance             low_wellbeing slope: intimacy - others
+        H1c compliance              guardianship slope: intimacy - others
+         H2 compliance                        gtrust slope (all families)
+         H2 compliance                        strust slope (all families)
+         H3 compliance                           medium_forged - as_cased
+         H3 compliance                     cue effect: authority - others
+         H3 compliance              cue effect x institutional_confidence
+         H4 compliance                                    guardian - none
+         H5 compliance                    script_education - platform_tip
+         H6 compliance                   bank_friction - script_education
+         H6 compliance                       bank_friction - platform_tip
+         H4 compliance                 guardianship slope in 'none' cells
+         H3    trigger                           medium_forged - as_cased
+         H3    trigger                     cue effect: authority - others
+         H3    trigger              cue effect x institutional_confidence
+ estimate       se        p   p_holm supported
+  0.03046   0.0840 7.17e-01 1.00e+00     FALSE
+  0.13906   0.0819 8.97e-02 3.59e-01     FALSE
+ -0.04978   0.0756 5.10e-01 1.00e+00     FALSE
+ -0.02380   0.0676 7.25e-01 1.00e+00     FALSE
+ -0.20268   0.0971 3.69e-02 1.47e-01     FALSE
+  0.01456   0.0773 8.51e-01 1.00e+00     FALSE
+ -0.00999   0.0357 7.80e-01 1.00e+00     FALSE
+  0.06242   0.0361 8.34e-02 3.34e-01     FALSE
+  1.02312   0.0682 7.56e-51 6.05e-50      TRUE
+ -0.57920   0.1421 4.58e-05 2.75e-04     FALSE
+ -0.05463   0.0657 4.06e-01 9.15e-01     FALSE
+  0.04567   0.6629 9.45e-01 1.00e+00     FALSE
+  0.15493   0.6666 8.16e-01 1.00e+00     FALSE
+  0.46108   0.6675 4.90e-01 1.00e+00     FALSE
+ -0.19370   0.5981 7.46e-01 1.00e+00     FALSE
+ -0.38135   1.1197 7.33e-01 1.00e+00     FALSE
+ -1.77931   0.9367 5.75e-02 1.72e-01     FALSE
+ -2.44462 338.1959 9.94e-01 1.00e+00     FALSE
+  0.20960   0.4448 6.37e-01 1.00e+00     FALSE
+  0.72518   0.6305 2.50e-01 9.15e-01     FALSE
+  1.21862   1.0123 2.29e-01 9.15e-01     FALSE
+  0.32062   0.2803 2.53e-01 9.15e-01     FALSE
+  0.18009   0.3986 6.51e-01 8.92e-01     FALSE
+  0.19591   0.4634 6.72e-01 6.72e-01     FALSE
+ -0.49252   0.4663 2.91e-01 5.82e-01     FALSE
+ -0.29661   0.4669 5.25e-01 5.82e-01     FALSE
+  0.22878   0.3000 4.46e-01 8.92e-01     FALSE
+ -0.89393   0.0432 5.03e-95 4.52e-94      TRUE
+  0.46419   0.0861 7.04e-08 4.93e-07     FALSE
+ -0.09460   0.0386 1.44e-02 7.18e-02     FALSE
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+
+Written to runs/confirmatory/analysis 

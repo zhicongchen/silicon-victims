@@ -1,0 +1,19 @@
+{
+  "panel": "runs\\pilot\\panel_smoke.jsonl",
+  "cases": [
+    "gov_impersonation"
+  ],
+  "cues": [
+    "as_cased"
+  ],
+  "interventions": [
+    "none"
+  ],
+  "design": "within",
+  "reps": 1,
+  "seed": 20261106,
+  "max_turns": 12,
+  "localise": true,
+  "scammer": "ollama:gemma4:latest",
+  "victim": "ollama:qwen3.8:latest"
+}

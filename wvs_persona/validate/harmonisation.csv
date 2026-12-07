@@ -1,0 +1,152 @@
+country,item,code,label,published,weighted,unweighted,diff_weighted,diff_unweighted
+HK,Q46,1,Very happy,12.5,12.5,10.99,0.0,1.51
+HK,Q46,2,Quite happy,68.1,68.09,69.45,0.01,1.35
+HK,Q46,3,Not very happy,16.7,16.69,17.25,0.01,0.55
+HK,Q46,4,Not at all happy,2.4,2.42,2.12,0.02,0.28
+HK,Q57,1,Most people can be trusted,36.4,36.37,39.33,0.03,2.93
+HK,Q57,2,Need to be very careful,63.1,63.1,60.24,0.0,2.86
+HK,Q69,1,A great deal,14.4,14.41,11.76,0.01,2.64
+HK,Q69,2,Quite a lot,53.0,52.99,53.01,0.01,0.01
+HK,Q69,3,Not very much,25.9,25.88,28.29,0.02,2.39
+HK,Q69,4,None at all,6.1,6.05,6.46,0.05,0.36
+HK,Q71,1,A great deal,11.8,11.78,10.02,0.02,1.78
+HK,Q71,2,Quite a lot,43.2,43.23,42.12,0.03,1.08
+HK,Q71,3,Not very much,33.3,33.26,35.23,0.04,1.93
+HK,Q71,4,None at all,11.4,11.36,12.34,0.04,0.94
+HK,Q78,1,A great deal,18.2,18.22,15.52,0.02,2.68
+HK,Q78,2,Quite a lot,63.4,63.42,65.64,0.02,2.24
+HK,Q78,3,Not very much,16.0,16.05,16.77,0.05,0.77
+HK,Q78,4,None at all,1.5,1.54,1.54,0.04,0.04
+HK,Q207,1,Daily,55.5,55.46,61.16,0.04,5.66
+HK,Q207,2,Weekly,10.3,10.34,10.99,0.04,0.69
+HK,Q207,3,Monthly,5.1,5.11,5.16,0.01,0.06
+HK,Q207,4,Less than monthly,4.9,4.91,4.92,0.01,0.02
+HK,Q207,5,Never,24.2,24.17,17.78,0.03,6.42
+HK,Q260,1,Male,47.3,47.31,45.88,0.01,1.42
+HK,Q260,2,Female,52.7,52.69,54.12,0.01,1.42
+HK,Q272,790,Cantonese,95.2,95.23,95.37,0.03,0.17
+HK,Q272,1240,English,0.9,0.94,1.25,0.04,0.35
+HK,Q272,2870,Standard Chinese; Mandarin; Putonghua; Guoyu,1.6,1.65,1.64,0.05,0.04
+HK,Q272,9000,Other,0.3,0.27,0.29,0.03,0.01
+HK,Q272,9060,Other Chinese dialects,1.9,1.91,1.45,0.01,0.45
+HK,Q273,1,Married,56.3,56.28,56.87,0.02,0.57
+HK,Q273,2,Living together as married,2.4,2.37,2.41,0.03,0.01
+HK,Q273,3,Divorced,4.9,4.86,4.29,0.04,0.61
+HK,Q273,4,Separated,0.6,0.64,0.58,0.04,0.02
+HK,Q273,5,Widowed,6.8,6.81,4.72,0.01,2.08
+HK,Q273,6,Single,28.9,28.87,30.99,0.03,2.09
+HK,Q279,1,Full time (30 hours a week or more),52.7,52.66,59.47,0.04,6.77
+HK,Q279,2,Part time (less than 30 hours a week),6.5,6.46,6.41,0.04,0.09
+HK,Q279,3,Self employed,2.9,2.86,3.13,0.04,0.23
+HK,Q279,4,Retired/pensioned,21.9,21.93,16.96,0.03,4.94
+HK,Q279,5,Homemaker not otherwise employed,7.9,7.91,6.8,0.01,1.1
+HK,Q279,6,Student,5.2,5.23,4.53,0.03,0.67
+HK,Q279,7,Unemployed,2.8,2.84,2.55,0.04,0.25
+HK,Q279,8,Other,0.0,0.03,0.05,0.03,0.05
+HK,Q286,1,Save money,40.2,40.23,45.69,0.03,5.49
+HK,Q286,2,Just get by,36.7,36.73,33.64,0.03,3.06
+HK,Q286,3,Spent some savings,19.0,19.0,17.06,0.0,1.94
+HK,Q286,4,Spent savings and borrowed money,3.5,3.52,3.23,0.02,0.27
+HK,Q288,1,Lower step,8.3,8.3,5.73,0.0,2.57
+HK,Q288,2,Second step,6.0,5.99,4.87,0.01,1.13
+HK,Q288,3,Third step,15.4,15.4,13.73,0.0,1.67
+HK,Q288,4,Fourth step,14.8,14.85,14.46,0.05,0.34
+HK,Q288,5,Fifth step,23.7,23.7,23.71,0.0,0.01
+HK,Q288,6,Sixth step,17.9,17.93,20.39,0.03,2.49
+HK,Q288,7,Seventh step,10.0,10.04,12.87,0.04,2.87
+HK,Q288,8,Eight  step,2.7,2.71,3.23,0.01,0.53
+HK,Q288,9,Nineth step,0.3,0.28,0.39,0.02,0.09
+HK,Q288,10,Tenth step,0.3,0.32,0.29,0.02,0.01
+HK,Q289,0,Do not belong to a denomination,71.3,71.31,69.88,0.01,1.42
+HK,Q289,1,Roman Catholic,4.1,4.1,4.29,0.0,0.19
+HK,Q289,2,Protestant,14.5,14.48,16.05,0.02,1.55
+HK,Q289,3,Orthodox (Russian/Greek/etc.),0.1,0.07,0.1,0.03,0.0
+HK,Q289,4,Jew,0.0,0.03,0.05,0.03,0.05
+HK,Q289,5,Muslim,0.3,0.27,0.34,0.03,0.04
+HK,Q289,6,Hindu,0.3,0.3,0.24,0.0,0.06
+HK,Q289,7,Buddhist,8.5,8.51,8.19,0.01,0.31
+HK,Q289,9,Other,0.0,0.73,0.72,0.73,0.72
+HK,Q290,344001,HK: Chinese,98.1,98.08,98.17,0.02,0.07
+HK,Q290,344002,HK: Filipino,0.2,0.16,0.14,0.04,0.06
+HK,Q290,344003,HK: Indonesian,0.1,0.07,0.1,0.03,0.0
+HK,Q290,344004,HK: White,0.3,0.3,0.29,0.0,0.01
+HK,Q290,344005,HK: Indian,0.2,0.24,0.24,0.04,0.04
+HK,Q290,344006,HK: Nepalese,0.1,0.14,0.14,0.04,0.04
+HK,Q290,344007,HK: Pakistani,0.1,0.12,0.1,0.02,0.0
+HK,Q290,344008,HK: Thai,0.0,0.05,0.05,0.05,0.05
+HK,Q290,344998,HK: Other Asian,0.7,0.73,0.63,0.03,0.07
+HK,Q290,344999,HK: Other,0.1,0.11,0.14,0.01,0.04
+SG,Q46,1,Very happy,25.8,25.84,25.84,0.04,0.04
+SG,Q46,2,Quite happy,63.1,63.15,63.22,0.05,0.12
+SG,Q46,3,Not very happy,9.9,9.87,9.74,0.03,0.16
+SG,Q46,4,Not at all happy,1.0,1.02,1.04,0.02,0.04
+SG,Q57,1,Most people can be trusted,34.4,34.39,33.75,0.01,0.65
+SG,Q57,2,Need to be very careful,64.9,64.94,65.56,0.04,0.66
+SG,Q69,1,A great deal,24.5,24.49,24.4,0.01,0.1
+SG,Q69,2,Quite a lot,61.7,61.7,61.68,0.0,0.02
+SG,Q69,3,Not very much,11.5,11.46,11.58,0.04,0.08
+SG,Q69,4,None at all,1.4,1.37,1.34,0.03,0.06
+SG,Q71,1,A great deal,20.9,20.9,21.22,0.0,0.32
+SG,Q71,2,Quite a lot,59.7,59.74,59.69,0.04,0.01
+SG,Q71,3,Not very much,15.8,15.76,15.56,0.04,0.24
+SG,Q71,4,None at all,2.5,2.46,2.39,0.04,0.11
+SG,Q78,1,A great deal,14.3,14.32,14.46,0.02,0.16
+SG,Q78,2,Quite a lot,64.2,64.2,64.07,0.0,0.13
+SG,Q78,3,Not very much,18.6,18.57,18.49,0.03,0.11
+SG,Q78,4,None at all,1.9,1.88,1.89,0.02,0.01
+SG,Q207,1,Daily,55.6,55.63,54.77,0.03,0.83
+SG,Q207,2,Weekly,13.4,13.4,13.22,0.0,0.18
+SG,Q207,3,Monthly,3.8,3.79,3.78,0.01,0.02
+SG,Q207,4,Less than monthly,6.2,6.23,6.21,0.03,0.01
+SG,Q207,5,Never,20.7,20.66,21.72,0.04,1.02
+SG,Q260,1,Male,48.5,48.54,45.92,0.04,2.58
+SG,Q260,2,Female,51.5,51.46,54.08,0.04,2.58
+SG,Q272,1240,English,42.9,42.93,42.59,0.03,0.31
+SG,Q272,2810,Malay; Malaysian,9.4,9.4,9.0,0.0,0.4
+SG,Q272,2870,Standard Chinese; Mandarin; Putonghua; Guoyu,34.0,33.97,34.39,0.03,0.39
+SG,Q272,4190,Tamil,3.9,3.91,4.27,0.01,0.37
+SG,Q272,9000,Other,1.6,1.61,1.29,0.01,0.31
+SG,Q272,9060,Other Chinese dialects,8.2,8.18,8.45,0.02,0.25
+SG,Q273,1,Married,59.6,59.65,59.05,0.05,0.55
+SG,Q273,2,Living together as married,1.2,1.16,1.04,0.04,0.16
+SG,Q273,3,Divorced,4.3,4.26,4.37,0.04,0.07
+SG,Q273,4,Separated,0.9,0.88,0.89,0.02,0.01
+SG,Q273,5,Widowed,4.4,4.44,4.77,0.04,0.37
+SG,Q273,6,Single,29.6,29.63,29.87,0.03,0.27
+SG,Q279,1,Full time (30 hours a week or more),50.4,50.35,48.26,0.05,2.14
+SG,Q279,2,Part time (less than 30 hours a week),8.7,8.74,9.24,0.04,0.54
+SG,Q279,3,Self employed,6.9,6.91,6.71,0.01,0.19
+SG,Q279,4,Retired/pensioned,12.7,12.72,13.47,0.02,0.77
+SG,Q279,5,Homemaker not otherwise employed,10.0,9.97,10.74,0.03,0.74
+SG,Q279,6,Student,4.3,4.27,4.42,0.03,0.12
+SG,Q279,7,Unemployed,6.3,6.32,6.36,0.02,0.06
+SG,Q279,8,Other,0.7,0.72,0.8,0.02,0.1
+SG,Q286,1,Save money,56.3,56.31,55.86,0.01,0.44
+SG,Q286,2,Just get by,28.3,28.32,28.48,0.02,0.18
+SG,Q286,3,Spent some savings,11.3,11.25,11.53,0.05,0.23
+SG,Q286,4,Spent savings and borrowed money,2.5,2.52,2.49,0.02,0.01
+SG,Q288,1,Lower step,3.8,3.83,3.93,0.03,0.13
+SG,Q288,2,Second step,3.8,3.76,3.83,0.04,0.03
+SG,Q288,3,Third step,11.2,11.25,11.33,0.05,0.13
+SG,Q288,4,Fourth step,11.9,11.88,11.88,0.02,0.02
+SG,Q288,5,Fifth step,28.8,28.75,29.22,0.05,0.42
+SG,Q288,6,Sixth step,20.2,20.15,20.13,0.05,0.07
+SG,Q288,7,Seventh step,13.1,13.06,12.43,0.04,0.67
+SG,Q288,8,Eight  step,3.8,3.79,3.68,0.01,0.12
+SG,Q288,9,Nineth step,0.3,0.3,0.3,0.0,0.0
+SG,Q288,10,Tenth step,0.5,0.53,0.5,0.03,0.0
+SG,Q289,0,Do not belong to a denomination,23.8,23.77,23.46,0.03,0.34
+SG,Q289,1,Roman Catholic,6.8,6.83,6.26,0.03,0.54
+SG,Q289,2,Protestant,16.8,16.82,17.25,0.02,0.45
+SG,Q289,3,Orthodox (Russian/Greek/etc.),0.0,0.0,0.0,0.0,0.0
+SG,Q289,4,Jew,0.2,0.18,0.1,0.02,0.1
+SG,Q289,5,Muslim,14.0,13.98,13.67,0.02,0.33
+SG,Q289,6,Hindu,5.0,5.03,5.52,0.03,0.52
+SG,Q289,7,Buddhist,25.8,25.84,26.09,0.04,0.29
+SG,Q289,9,Other,7.5,7.55,7.65,0.05,0.15
+SG,Q290,702001,SG: Caucasian white,0.4,0.41,0.3,0.01,0.1
+SG,Q290,702003,"SG: South Asian Indian, Pakistan, etc.",8.6,8.62,9.44,0.02,0.84
+SG,Q290,702004,SG: Chinese,76.1,76.11,76.99,0.01,0.89
+SG,Q290,702006,SG: Malay,12.2,12.21,11.73,0.01,0.47
+SG,Q290,702008,SG: Eurasian,0.9,0.9,0.5,0.0,0.4
+SG,Q290,702999,SG: Others,1.7,1.75,1.04,0.05,0.66

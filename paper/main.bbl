@@ -1,0 +1,271 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{26}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Aher et~al\mbox{.}(2023)]%
+        {aher2023using}
+\bibfield{author}{\bibinfo{person}{Gati~V. Aher}, \bibinfo{person}{Rosa~I. Arriaga}, {and} \bibinfo{person}{Adam~Tauman Kalai}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Using Large Language Models to Simulate Multiple Humans and Replicate Human Subject Studies}. In \bibinfo{booktitle}{\emph{Proceedings of the 40th International Conference on Machine Learning}} \emph{(\bibinfo{series}{Proceedings of Machine Learning Research}, Vol.~\bibinfo{volume}{202})}. \bibinfo{publisher}{PMLR}, \bibinfo{address}{Honolulu, HI, USA}, \bibinfo{pages}{337--371}.
+\newblock
+
+
+\bibitem[Anonymous(2026)]%
+        {anon2027companion}
+\bibfield{author}{\bibinfo{person}{Anonymous}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Rehearsing the Figuration: A Platform for Online Scam-Inoculation Experiments with Corpus-Grounded {LLM} Personas}.
+\newblock
+\newblock
+\shownote{Under review. Details withheld for double-blind review}.
+
+
+\bibitem[Argyle et~al\mbox{.}(2023)]%
+        {argyle2023out}
+\bibfield{author}{\bibinfo{person}{Lisa~P. Argyle}, \bibinfo{person}{Ethan~C. Busby}, \bibinfo{person}{Nancy Fulda}, \bibinfo{person}{Joshua~R. Gubler}, \bibinfo{person}{Christopher Rytting}, {and} \bibinfo{person}{David Wingate}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Out of One, Many: Using Language Models to Simulate Human Samples}.
+\newblock \bibinfo{journal}{\emph{Political Analysis}} \bibinfo{volume}{31}, \bibinfo{number}{3} (\bibinfo{year}{2023}), \bibinfo{pages}{337--351}.
+\newblock
+\href{https://doi.org/10.1017/pan.2023.2}{doi:\nolinkurl{10.1017/pan.2023.2}}
+
+
+\bibitem[Bisbee et~al\mbox{.}(2024)]%
+        {bisbee2024synthetic}
+\bibfield{author}{\bibinfo{person}{James Bisbee}, \bibinfo{person}{Joshua~D. Clinton}, \bibinfo{person}{Cassy Dorff}, \bibinfo{person}{Brenton Kenkel}, {and} \bibinfo{person}{Jennifer~M. Larson}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Synthetic Replacements for Human Survey Data? The Perils of Large Language Models}.
+\newblock \bibinfo{journal}{\emph{Political Analysis}} \bibinfo{volume}{32}, \bibinfo{number}{4} (\bibinfo{year}{2024}), \bibinfo{pages}{401--416}.
+\newblock
+\href{https://doi.org/10.1017/pan.2024.5}{doi:\nolinkurl{10.1017/pan.2024.5}}
+
+
+\bibitem[Burnes et~al\mbox{.}(2017)]%
+        {burnes2017prevalence}
+\bibfield{author}{\bibinfo{person}{David Burnes}, \bibinfo{person}{Charles~R. Henderson}, \bibinfo{person}{Christine Sheppard}, \bibinfo{person}{Rebecca Zhao}, \bibinfo{person}{Karl Pillemer}, {and} \bibinfo{person}{Mark~S. Lachs}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Prevalence of Financial Fraud and Scams Among Older Adults in the {United States}: A Systematic Review and Meta-Analysis}.
+\newblock \bibinfo{journal}{\emph{American Journal of Public Health}} \bibinfo{volume}{107}, \bibinfo{number}{8} (\bibinfo{year}{2017}), \bibinfo{pages}{e13--e21}.
+\newblock
+\href{https://doi.org/10.2105/AJPH.2017.303821}{doi:\nolinkurl{10.2105/AJPH.2017.303821}}
+
+
+\bibitem[Button et~al\mbox{.}(2014)]%
+        {button2014online}
+\bibfield{author}{\bibinfo{person}{Mark Button}, \bibinfo{person}{Carol~McNaughton Nicholls}, \bibinfo{person}{Jane Kerr}, {and} \bibinfo{person}{Rachael Owen}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Online Frauds: Learning from Victims Why They Fall for These Scams}.
+\newblock \bibinfo{journal}{\emph{Australian \& New Zealand Journal of Criminology}} \bibinfo{volume}{47}, \bibinfo{number}{3} (\bibinfo{year}{2014}), \bibinfo{pages}{391--408}.
+\newblock
+\href{https://doi.org/10.1177/0004865814521224}{doi:\nolinkurl{10.1177/0004865814521224}}
+
+
+\bibitem[Cohen(1960)]%
+        {cohen1960coefficient}
+\bibfield{author}{\bibinfo{person}{Jacob Cohen}.} \bibinfo{year}{1960}\natexlab{}.
+\newblock \showarticletitle{A Coefficient of Agreement for Nominal Scales}.
+\newblock \bibinfo{journal}{\emph{Educational and Psychological Measurement}} \bibinfo{volume}{20}, \bibinfo{number}{1} (\bibinfo{year}{1960}), \bibinfo{pages}{37--46}.
+\newblock
+\href{https://doi.org/10.1177/001316446002000104}{doi:\nolinkurl{10.1177/001316446002000104}}
+
+
+\bibitem[Couldry and Hepp(2017)]%
+        {couldry2017mediated}
+\bibfield{author}{\bibinfo{person}{Nick Couldry} {and} \bibinfo{person}{Andreas Hepp}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{The Mediated Construction of Reality}}.
+\newblock \bibinfo{publisher}{Polity}, \bibinfo{address}{Cambridge}.
+\newblock
+
+
+\bibitem[Cross(2015)]%
+        {cross2015laughing}
+\bibfield{author}{\bibinfo{person}{Cassandra Cross}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{No Laughing Matter: Blaming the Victim of Online Fraud}.
+\newblock \bibinfo{journal}{\emph{International Review of Victimology}} \bibinfo{volume}{21}, \bibinfo{number}{2} (\bibinfo{year}{2015}), \bibinfo{pages}{187--204}.
+\newblock
+\href{https://doi.org/10.1177/0269758015571471}{doi:\nolinkurl{10.1177/0269758015571471}}
+
+
+\bibitem[DeLiema et~al\mbox{.}(2020)]%
+        {deliema2020financial}
+\bibfield{author}{\bibinfo{person}{Marguerite DeLiema}, \bibinfo{person}{Martha Deevy}, \bibinfo{person}{Annamaria Lusardi}, {and} \bibinfo{person}{Olivia~S. Mitchell}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Financial Fraud Among Older {Americans}: Evidence and Implications}.
+\newblock \bibinfo{journal}{\emph{The Journals of Gerontology: Series B}} \bibinfo{volume}{75}, \bibinfo{number}{4} (\bibinfo{year}{2020}), \bibinfo{pages}{861--868}.
+\newblock
+\href{https://doi.org/10.1093/geronb/gby151}{doi:\nolinkurl{10.1093/geronb/gby151}}
+
+
+\bibitem[Deng et~al\mbox{.}(2026)]%
+        {deng2026role}
+\bibfield{author}{\bibinfo{person}{Yue Deng}, \bibinfo{person}{Xiaowei Chen}, \bibinfo{person}{Junxiang Liao}, \bibinfo{person}{Bo Li}, {and} \bibinfo{person}{Yixin Zou}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Experiencer, Helper, or Observer: Online Fraud Intervention for Older Adults Through a Role-based Simulation Approach}. In \bibinfo{booktitle}{\emph{Proceedings of the 2026 {CHI} Conference on Human Factors in Computing Systems}} \emph{(\bibinfo{series}{CHI '26})}. \bibinfo{publisher}{Association for Computing Machinery}, \bibinfo{address}{Barcelona, Spain}, \bibinfo{numpages}{27}~pages.
+\newblock
+\href{https://doi.org/10.1145/3772318.3791003}{doi:\nolinkurl{10.1145/3772318.3791003}}
+
+
+\bibitem[Dillion et~al\mbox{.}(2023)]%
+        {dillion2023can}
+\bibfield{author}{\bibinfo{person}{Danica Dillion}, \bibinfo{person}{Niket Tandon}, \bibinfo{person}{Yuling Gu}, {and} \bibinfo{person}{Kurt Gray}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Can {AI} Language Models Replace Human Participants?}
+\newblock \bibinfo{journal}{\emph{Trends in Cognitive Sciences}} \bibinfo{volume}{27}, \bibinfo{number}{7} (\bibinfo{year}{2023}), \bibinfo{pages}{597--600}.
+\newblock
+\href{https://doi.org/10.1016/j.tics.2023.04.008}{doi:\nolinkurl{10.1016/j.tics.2023.04.008}}
+
+
+\bibitem[Efraimidis and Spirakis(2006)]%
+        {efraimidis2006weighted}
+\bibfield{author}{\bibinfo{person}{Pavlos~S. Efraimidis} {and} \bibinfo{person}{Paul~G. Spirakis}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{Weighted Random Sampling with a Reservoir}.
+\newblock \bibinfo{journal}{\emph{Inform. Process. Lett.}} \bibinfo{volume}{97}, \bibinfo{number}{5} (\bibinfo{year}{2006}), \bibinfo{pages}{181--185}.
+\newblock
+\href{https://doi.org/10.1016/j.ipl.2005.11.003}{doi:\nolinkurl{10.1016/j.ipl.2005.11.003}}
+
+
+\bibitem[Haerpfer et~al\mbox{.}(2024)]%
+        {haerpfer2024wvs}
+\bibfield{author}{\bibinfo{person}{Christian Haerpfer}, \bibinfo{person}{Ronald Inglehart}, \bibinfo{person}{Alejandro Moreno}, \bibinfo{person}{Christian Welzel}, \bibinfo{person}{Kseniya Kizilova}, \bibinfo{person}{Jaime Diez-Medrano}, \bibinfo{person}{Marta Lagos}, \bibinfo{person}{Pippa Norris}, \bibinfo{person}{Eduard Ponarin}, {and} \bibinfo{person}{Bi Puranen}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{World Values Survey Wave 7 (2017--2022) Cross-National Data-Set}.
+\newblock \bibinfo{howpublished}{JD Systems Institute and WVSA Secretariat}.
+\newblock
+\href{https://doi.org/10.14281/18241.20}{doi:\nolinkurl{10.14281/18241.20}}
+\newblock
+\shownote{Version 6.0.0}.
+
+
+\bibitem[Hazell(2023)]%
+        {hazell2023spear}
+\bibfield{author}{\bibinfo{person}{Julian Hazell}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Spear Phishing With Large Language Models}.
+\newblock
+\showeprint[arxiv]{2305.06972}~[cs.CY]
+
+
+\bibitem[Heiding et~al\mbox{.}(2024)]%
+        {heiding2024devising}
+\bibfield{author}{\bibinfo{person}{Fredrik Heiding}, \bibinfo{person}{Bruce Schneier}, \bibinfo{person}{Arun Vishwanath}, \bibinfo{person}{Jeremy Bernstein}, {and} \bibinfo{person}{Peter~S. Park}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Devising and Detecting Phishing Emails Using Large Language Models}.
+\newblock \bibinfo{journal}{\emph{IEEE Access}}  \bibinfo{volume}{12} (\bibinfo{year}{2024}), \bibinfo{pages}{42131--42146}.
+\newblock
+\href{https://doi.org/10.1109/ACCESS.2024.3375882}{doi:\nolinkurl{10.1109/ACCESS.2024.3375882}}
+
+
+\bibitem[Herley(2012)]%
+        {herley2012why}
+\bibfield{author}{\bibinfo{person}{Cormac Herley}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \bibinfo{title}{Why Do {Nigerian} Scammers Say They Are from {Nigeria}?}
+\newblock \bibinfo{howpublished}{Paper presented at the 11th Workshop on the Economics of Information Security (WEIS 2012), Berlin, Germany}.
+\newblock
+
+
+\bibitem[Hoffman et~al\mbox{.}(2026)]%
+        {hoffman2026scampilot}
+\bibfield{author}{\bibinfo{person}{Owen Hoffman}, \bibinfo{person}{Kangze Peng}, \bibinfo{person}{Sajid Kamal}, \bibinfo{person}{Zehua You}, {and} \bibinfo{person}{Sukrit Venkatagiri}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{ScamPilot}: Simulating Conversations with {LLMs} to Protect Against Online Scams}. In \bibinfo{booktitle}{\emph{Proceedings of the 2026 {CHI} Conference on Human Factors in Computing Systems}} \emph{(\bibinfo{series}{CHI '26})}. \bibinfo{publisher}{Association for Computing Machinery}, \bibinfo{address}{Barcelona, Spain}, \bibinfo{numpages}{28}~pages.
+\newblock
+\href{https://doi.org/10.1145/3772318.3791313}{doi:\nolinkurl{10.1145/3772318.3791313}}
+
+
+\bibitem[{Hong Kong Police Force}(2026)]%
+        {hkpf2026law}
+\bibfield{author}{\bibinfo{person}{{Hong Kong Police Force}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Law and Order Situation in {Hong Kong} in 2025}.
+\newblock \bibinfo{howpublished}{\url{https://police.gov.hk/ppp_en/01_about_us/cp_ye.html}}.
+\newblock
+\newblock
+\shownote{43{,}212 deception cases; losses of about HK\$8.1 billion}.
+
+
+\bibitem[Levine(2014)]%
+        {levine2014truth}
+\bibfield{author}{\bibinfo{person}{Timothy~R. Levine}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Truth-Default Theory ({TDT}): A Theory of Human Deception and Deception Detection}.
+\newblock \bibinfo{journal}{\emph{Journal of Language and Social Psychology}} \bibinfo{volume}{33}, \bibinfo{number}{4} (\bibinfo{year}{2014}), \bibinfo{pages}{378--392}.
+\newblock
+\href{https://doi.org/10.1177/0261927X14535916}{doi:\nolinkurl{10.1177/0261927X14535916}}
+
+
+\bibitem[Norris et~al\mbox{.}(2019)]%
+        {norris2019psychology}
+\bibfield{author}{\bibinfo{person}{Gareth Norris}, \bibinfo{person}{Alexandra Brookes}, {and} \bibinfo{person}{David Dowell}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{The Psychology of Internet Fraud Victimisation: A Systematic Review}.
+\newblock \bibinfo{journal}{\emph{Journal of Police and Criminal Psychology}} \bibinfo{volume}{34}, \bibinfo{number}{3} (\bibinfo{year}{2019}), \bibinfo{pages}{231--245}.
+\newblock
+\href{https://doi.org/10.1007/s11896-019-09334-5}{doi:\nolinkurl{10.1007/s11896-019-09334-5}}
+
+
+\bibitem[Park et~al\mbox{.}(2024)]%
+        {park2024generative}
+\bibfield{author}{\bibinfo{person}{Joon~Sung Park}, \bibinfo{person}{Carolyn~Q. Zou}, \bibinfo{person}{Aaron Shaw}, \bibinfo{person}{Benjamin~Mako Hill}, \bibinfo{person}{Carrie Cai}, \bibinfo{person}{Meredith~Ringel Morris}, \bibinfo{person}{Robb Willer}, \bibinfo{person}{Percy Liang}, {and} \bibinfo{person}{Michael~S. Bernstein}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Generative Agent Simulations of 1,000 People}.
+\newblock
+\showeprint[arxiv]{2411.10109}~[cs.AI]
+
+
+\bibitem[Santurkar et~al\mbox{.}(2023)]%
+        {santurkar2023whose}
+\bibfield{author}{\bibinfo{person}{Shibani Santurkar}, \bibinfo{person}{Esin Durmus}, \bibinfo{person}{Faisal Ladhak}, \bibinfo{person}{Cinoo Lee}, \bibinfo{person}{Percy Liang}, {and} \bibinfo{person}{Tatsunori Hashimoto}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Whose Opinions Do Language Models Reflect?}. In \bibinfo{booktitle}{\emph{Proceedings of the 40th International Conference on Machine Learning}} \emph{(\bibinfo{series}{Proceedings of Machine Learning Research}, Vol.~\bibinfo{volume}{202})}. \bibinfo{publisher}{PMLR}, \bibinfo{address}{Honolulu, HI, USA}, \bibinfo{pages}{29971--30004}.
+\newblock
+
+
+\bibitem[{Singapore Police Force}(2025)]%
+        {spf2025brief}
+\bibfield{author}{\bibinfo{person}{{Singapore Police Force}}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Annual Scams and Cybercrime Brief 2024}.
+\newblock \bibinfo{howpublished}{\url{https://www.scamshield.gov.sg/archive/2024-scams-and-cybercrime-briefs/}}.
+\newblock
+\newblock
+\shownote{Published 25 February 2025. Reports 51{,}501 scam cases and losses of at least S\$1.1 billion}.
+
+
+\bibitem[Wang et~al\mbox{.}(2025)]%
+        {wang2025large}
+\bibfield{author}{\bibinfo{person}{Angelina Wang}, \bibinfo{person}{Jamie Morgenstern}, {and} \bibinfo{person}{John~P. Dickerson}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Large Language Models That Replace Human Participants Can Harmfully Misportray and Flatten Identity Groups}.
+\newblock \bibinfo{journal}{\emph{Nature Machine Intelligence}} \bibinfo{volume}{7}, \bibinfo{number}{3} (\bibinfo{year}{2025}), \bibinfo{pages}{400--411}.
+\newblock
+\href{https://doi.org/10.1038/s42256-025-00986-z}{doi:\nolinkurl{10.1038/s42256-025-00986-z}}
+
+
+\bibitem[Whitty(2013)]%
+        {whitty2013scammers}
+\bibfield{author}{\bibinfo{person}{Monica~T. Whitty}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{The Scammers Persuasive Techniques Model: Development of a Stage Model to Explain the Online Dating Romance Scam}.
+\newblock \bibinfo{journal}{\emph{British Journal of Criminology}} \bibinfo{volume}{53}, \bibinfo{number}{4} (\bibinfo{year}{2013}), \bibinfo{pages}{665--684}.
+\newblock
+\href{https://doi.org/10.1093/bjc/azt009}{doi:\nolinkurl{10.1093/bjc/azt009}}
+
+
+\end{thebibliography}

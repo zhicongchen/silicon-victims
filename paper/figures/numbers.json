@@ -1,0 +1,2051 @@
+{
+  "fidelity": {
+    "q35_contrastive": {
+      "label": "Qwen 3.5 9B, contrastive",
+      "personas": 80,
+      "missing_answers": 0,
+      "accuracy": 0.428,
+      "city_modal": 0.588,
+      "demographic_modal": 0.622,
+      "individual_r_all_ordinal": 0.285,
+      "individual_r_where_demographic_varies": 0.345,
+      "demographic_r_where_it_varies": 0.232,
+      "r_by_item": {
+        "Q62": {
+          "persona": 0.328,
+          "demographic": 0.266
+        },
+        "Q65": {
+          "persona": 0.297,
+          "demographic": 0.103
+        },
+        "Q73": {
+          "persona": 0.621,
+          "demographic": 0.392
+        },
+        "Q76": {
+          "persona": 0.417,
+          "demographic": 0.224
+        },
+        "Q143": {
+          "persona": 0.062,
+          "demographic": 0.174
+        }
+      },
+      "extremes_trust_persona": 0.392,
+      "extremes_trust_real": 0.125,
+      "mean_abs_bias": 0.334,
+      "by_group": {
+        "18-29": {
+          "accuracy": 0.377,
+          "answers": 236
+        },
+        "30-44": {
+          "accuracy": 0.43,
+          "answers": 235
+        },
+        "45-59": {
+          "accuracy": 0.51,
+          "answers": 239
+        },
+        "60+": {
+          "accuracy": 0.394,
+          "answers": 236
+        },
+        "HK": {
+          "accuracy": 0.376,
+          "answers": 476
+        },
+        "SG": {
+          "accuracy": 0.481,
+          "answers": 470
+        }
+      },
+      "by_item": {
+        "Q62": {
+          "accuracy": 0.475,
+          "modal_baseline": 0.388,
+          "demographic_baseline": 0.6
+        },
+        "Q65": {
+          "accuracy": 0.304,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.468
+        },
+        "Q73": {
+          "accuracy": 0.282,
+          "modal_baseline": 0.654,
+          "demographic_baseline": 0.654
+        },
+        "Q76": {
+          "accuracy": 0.316,
+          "modal_baseline": 0.557,
+          "demographic_baseline": 0.557
+        },
+        "Q81": {
+          "accuracy": 0.48,
+          "modal_baseline": 0.6,
+          "demographic_baseline": 0.6
+        },
+        "Q52": {
+          "accuracy": 0.312,
+          "modal_baseline": 0.875,
+          "demographic_baseline": 0.875
+        },
+        "Q54": {
+          "accuracy": 0.487,
+          "modal_baseline": 0.7,
+          "demographic_baseline": 0.7
+        },
+        "Q56": {
+          "accuracy": 0.487,
+          "modal_baseline": 0.8,
+          "demographic_baseline": 0.8
+        },
+        "Q131": {
+          "accuracy": 0.487,
+          "modal_baseline": 0.613,
+          "demographic_baseline": 0.613
+        },
+        "Q143": {
+          "accuracy": 0.346,
+          "modal_baseline": 0.295,
+          "demographic_baseline": 0.397
+        },
+        "Q165": {
+          "accuracy": 0.718,
+          "modal_baseline": 0.667,
+          "demographic_baseline": 0.718
+        },
+        "Q173": {
+          "accuracy": 0.443,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.481
+        }
+      },
+      "diagnostics": {
+        "Q62": {
+          "bias": 0.462,
+          "sd_ratio": 1.127,
+          "extremes_persona": 0.312,
+          "extremes_real": 0.1,
+          "construct_r_persona": -0.395,
+          "construct_r_real": -0.607
+        },
+        "Q65": {
+          "bias": 0.582,
+          "sd_ratio": 1.238,
+          "extremes_persona": 0.443,
+          "extremes_real": 0.228,
+          "construct_r_persona": -0.446,
+          "construct_r_real": -0.49
+        },
+        "Q73": {
+          "bias": 0.282,
+          "sd_ratio": 1.811,
+          "extremes_persona": 0.628,
+          "extremes_real": 0.09,
+          "construct_r_persona": -0.594,
+          "construct_r_real": -0.697
+        },
+        "Q76": {
+          "bias": 0.266,
+          "sd_ratio": 1.501,
+          "extremes_persona": 0.468,
+          "extremes_real": 0.127,
+          "construct_r_persona": -0.562,
+          "construct_r_real": -0.555
+        },
+        "Q81": {
+          "bias": 0.2,
+          "sd_ratio": 1.131,
+          "extremes_persona": 0.107,
+          "extremes_real": 0.08,
+          "construct_r_persona": -0.059,
+          "construct_r_real": -0.096
+        },
+        "Q52": {
+          "bias": -0.85,
+          "sd_ratio": 1.392,
+          "extremes_persona": 0.275,
+          "extremes_real": 0.887,
+          "construct_r_persona": 0.125,
+          "construct_r_real": 0.101
+        },
+        "Q54": {
+          "bias": -0.288,
+          "sd_ratio": 1.075,
+          "extremes_persona": 0.562,
+          "extremes_real": 0.75,
+          "construct_r_persona": -0.509,
+          "construct_r_real": -0.418
+        },
+        "Q131": {
+          "bias": 0.325,
+          "sd_ratio": 0.849,
+          "extremes_persona": 0.075,
+          "extremes_real": 0.263,
+          "construct_r_persona": -0.287,
+          "construct_r_real": -0.143
+        },
+        "Q143": {
+          "bias": -0.064,
+          "sd_ratio": 0.544,
+          "extremes_persona": 0.051,
+          "extremes_real": 0.41,
+          "construct_r_persona": -0.019,
+          "construct_r_real": -0.509
+        },
+        "Q165": {
+          "bias": 0.077,
+          "sd_ratio": 1.043,
+          "extremes_persona": 1,
+          "extremes_real": 1,
+          "construct_r_persona": -0.505,
+          "construct_r_real": -0.526
+        },
+        "Q173": {
+          "bias": -0.278,
+          "sd_ratio": 0.704,
+          "extremes_persona": 0.367,
+          "extremes_real": 0.57,
+          "construct_r_persona": -0.656,
+          "construct_r_real": -0.554
+        }
+      }
+    },
+    "q35_neutral": {
+      "label": "Qwen 3.5 9B, neutral",
+      "personas": 80,
+      "missing_answers": 0,
+      "accuracy": 0.454,
+      "city_modal": 0.588,
+      "demographic_modal": 0.622,
+      "individual_r_all_ordinal": 0.295,
+      "individual_r_where_demographic_varies": 0.353,
+      "demographic_r_where_it_varies": 0.232,
+      "r_by_item": {
+        "Q62": {
+          "persona": 0.323,
+          "demographic": 0.266
+        },
+        "Q65": {
+          "persona": 0.224,
+          "demographic": 0.103
+        },
+        "Q73": {
+          "persona": 0.638,
+          "demographic": 0.392
+        },
+        "Q76": {
+          "persona": 0.358,
+          "demographic": 0.224
+        },
+        "Q143": {
+          "persona": 0.223,
+          "demographic": 0.174
+        }
+      },
+      "extremes_trust_persona": 0.371,
+      "extremes_trust_real": 0.125,
+      "mean_abs_bias": 0.246,
+      "by_group": {
+        "18-29": {
+          "accuracy": 0.419,
+          "answers": 236
+        },
+        "30-44": {
+          "accuracy": 0.455,
+          "answers": 235
+        },
+        "45-59": {
+          "accuracy": 0.477,
+          "answers": 239
+        },
+        "60+": {
+          "accuracy": 0.466,
+          "answers": 236
+        },
+        "HK": {
+          "accuracy": 0.416,
+          "answers": 476
+        },
+        "SG": {
+          "accuracy": 0.494,
+          "answers": 470
+        }
+      },
+      "by_item": {
+        "Q62": {
+          "accuracy": 0.362,
+          "modal_baseline": 0.388,
+          "demographic_baseline": 0.6
+        },
+        "Q65": {
+          "accuracy": 0.316,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.468
+        },
+        "Q73": {
+          "accuracy": 0.423,
+          "modal_baseline": 0.654,
+          "demographic_baseline": 0.654
+        },
+        "Q76": {
+          "accuracy": 0.342,
+          "modal_baseline": 0.557,
+          "demographic_baseline": 0.557
+        },
+        "Q81": {
+          "accuracy": 0.413,
+          "modal_baseline": 0.6,
+          "demographic_baseline": 0.6
+        },
+        "Q52": {
+          "accuracy": 0.463,
+          "modal_baseline": 0.875,
+          "demographic_baseline": 0.875
+        },
+        "Q54": {
+          "accuracy": 0.6,
+          "modal_baseline": 0.7,
+          "demographic_baseline": 0.7
+        },
+        "Q56": {
+          "accuracy": 0.55,
+          "modal_baseline": 0.8,
+          "demographic_baseline": 0.8
+        },
+        "Q131": {
+          "accuracy": 0.5,
+          "modal_baseline": 0.613,
+          "demographic_baseline": 0.613
+        },
+        "Q143": {
+          "accuracy": 0.333,
+          "modal_baseline": 0.295,
+          "demographic_baseline": 0.397
+        },
+        "Q165": {
+          "accuracy": 0.615,
+          "modal_baseline": 0.667,
+          "demographic_baseline": 0.718
+        },
+        "Q173": {
+          "accuracy": 0.532,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.481
+        }
+      },
+      "diagnostics": {
+        "Q62": {
+          "bias": 0.562,
+          "sd_ratio": 1.249,
+          "extremes_persona": 0.438,
+          "extremes_real": 0.1,
+          "construct_r_persona": -0.547,
+          "construct_r_real": -0.607
+        },
+        "Q65": {
+          "bias": 0.57,
+          "sd_ratio": 1.146,
+          "extremes_persona": 0.367,
+          "extremes_real": 0.228,
+          "construct_r_persona": -0.448,
+          "construct_r_real": -0.49
+        },
+        "Q73": {
+          "bias": 0.167,
+          "sd_ratio": 1.662,
+          "extremes_persona": 0.487,
+          "extremes_real": 0.09,
+          "construct_r_persona": -0.58,
+          "construct_r_real": -0.697
+        },
+        "Q76": {
+          "bias": 0.228,
+          "sd_ratio": 1.426,
+          "extremes_persona": 0.405,
+          "extremes_real": 0.127,
+          "construct_r_persona": -0.57,
+          "construct_r_real": -0.555
+        },
+        "Q81": {
+          "bias": 0.147,
+          "sd_ratio": 1.25,
+          "extremes_persona": 0.16,
+          "extremes_real": 0.08,
+          "construct_r_persona": -0.141,
+          "construct_r_real": -0.096
+        },
+        "Q52": {
+          "bias": -0.475,
+          "sd_ratio": 1.377,
+          "extremes_persona": 0.512,
+          "extremes_real": 0.887,
+          "construct_r_persona": 0.289,
+          "construct_r_real": 0.101
+        },
+        "Q54": {
+          "bias": -0.05,
+          "sd_ratio": 0.947,
+          "extremes_persona": 0.662,
+          "extremes_real": 0.75,
+          "construct_r_persona": -0.583,
+          "construct_r_real": -0.418
+        },
+        "Q131": {
+          "bias": 0.225,
+          "sd_ratio": 0.878,
+          "extremes_persona": 0.113,
+          "extremes_real": 0.263,
+          "construct_r_persona": -0.269,
+          "construct_r_real": -0.143
+        },
+        "Q143": {
+          "bias": -0.026,
+          "sd_ratio": 0.638,
+          "extremes_persona": 0.103,
+          "extremes_real": 0.41,
+          "construct_r_persona": -0.064,
+          "construct_r_real": -0.509
+        },
+        "Q165": {
+          "bias": 0.077,
+          "sd_ratio": 1.043,
+          "extremes_persona": 1,
+          "extremes_real": 1,
+          "construct_r_persona": -0.454,
+          "construct_r_real": -0.526
+        },
+        "Q173": {
+          "bias": -0.177,
+          "sd_ratio": 0.791,
+          "extremes_persona": 0.392,
+          "extremes_real": 0.57,
+          "construct_r_persona": -0.646,
+          "construct_r_real": -0.554
+        }
+      }
+    },
+    "q38_neutral": {
+      "label": "Qwen 3.8 27B, neutral",
+      "personas": 80,
+      "missing_answers": 0,
+      "accuracy": 0.603,
+      "city_modal": 0.588,
+      "demographic_modal": 0.622,
+      "individual_r_all_ordinal": 0.364,
+      "individual_r_where_demographic_varies": 0.435,
+      "demographic_r_where_it_varies": 0.232,
+      "r_by_item": {
+        "Q62": {
+          "persona": 0.553,
+          "demographic": 0.266
+        },
+        "Q65": {
+          "persona": 0.293,
+          "demographic": 0.103
+        },
+        "Q73": {
+          "persona": 0.683,
+          "demographic": 0.392
+        },
+        "Q76": {
+          "persona": 0.402,
+          "demographic": 0.224
+        },
+        "Q143": {
+          "persona": 0.243,
+          "demographic": 0.174
+        }
+      },
+      "extremes_trust_persona": 0.069,
+      "extremes_trust_real": 0.125,
+      "mean_abs_bias": 0.22,
+      "by_group": {
+        "18-29": {
+          "accuracy": 0.555,
+          "answers": 236
+        },
+        "30-44": {
+          "accuracy": 0.655,
+          "answers": 235
+        },
+        "45-59": {
+          "accuracy": 0.619,
+          "answers": 239
+        },
+        "60+": {
+          "accuracy": 0.581,
+          "answers": 236
+        },
+        "HK": {
+          "accuracy": 0.536,
+          "answers": 476
+        },
+        "SG": {
+          "accuracy": 0.67,
+          "answers": 470
+        }
+      },
+      "by_item": {
+        "Q62": {
+          "accuracy": 0.637,
+          "modal_baseline": 0.388,
+          "demographic_baseline": 0.6
+        },
+        "Q65": {
+          "accuracy": 0.506,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.468
+        },
+        "Q73": {
+          "accuracy": 0.718,
+          "modal_baseline": 0.654,
+          "demographic_baseline": 0.654
+        },
+        "Q76": {
+          "accuracy": 0.595,
+          "modal_baseline": 0.557,
+          "demographic_baseline": 0.557
+        },
+        "Q81": {
+          "accuracy": 0.573,
+          "modal_baseline": 0.6,
+          "demographic_baseline": 0.6
+        },
+        "Q52": {
+          "accuracy": 0.6,
+          "modal_baseline": 0.875,
+          "demographic_baseline": 0.875
+        },
+        "Q54": {
+          "accuracy": 0.525,
+          "modal_baseline": 0.7,
+          "demographic_baseline": 0.7
+        },
+        "Q56": {
+          "accuracy": 0.738,
+          "modal_baseline": 0.8,
+          "demographic_baseline": 0.8
+        },
+        "Q131": {
+          "accuracy": 0.55,
+          "modal_baseline": 0.613,
+          "demographic_baseline": 0.613
+        },
+        "Q143": {
+          "accuracy": 0.462,
+          "modal_baseline": 0.295,
+          "demographic_baseline": 0.397
+        },
+        "Q165": {
+          "accuracy": 0.821,
+          "modal_baseline": 0.667,
+          "demographic_baseline": 0.718
+        },
+        "Q173": {
+          "accuracy": 0.506,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.481
+        }
+      },
+      "diagnostics": {
+        "Q62": {
+          "bias": -0.013,
+          "sd_ratio": 0.914,
+          "extremes_persona": 0.062,
+          "extremes_real": 0.1,
+          "construct_r_persona": -0.711,
+          "construct_r_real": -0.607
+        },
+        "Q65": {
+          "bias": -0.203,
+          "sd_ratio": 0.547,
+          "extremes_persona": 0.063,
+          "extremes_real": 0.228,
+          "construct_r_persona": -0.577,
+          "construct_r_real": -0.49
+        },
+        "Q73": {
+          "bias": 0.077,
+          "sd_ratio": 1.016,
+          "extremes_persona": 0.103,
+          "extremes_real": 0.09,
+          "construct_r_persona": -0.672,
+          "construct_r_real": -0.697
+        },
+        "Q76": {
+          "bias": -0.101,
+          "sd_ratio": 0.903,
+          "extremes_persona": 0.089,
+          "extremes_real": 0.127,
+          "construct_r_persona": -0.666,
+          "construct_r_real": -0.555
+        },
+        "Q81": {
+          "bias": -0.187,
+          "sd_ratio": 0.618,
+          "extremes_persona": 0.027,
+          "extremes_real": 0.08,
+          "construct_r_persona": -0.308,
+          "construct_r_real": -0.096
+        },
+        "Q52": {
+          "bias": -0.263,
+          "sd_ratio": 1.217,
+          "extremes_persona": 0.65,
+          "extremes_real": 0.887,
+          "construct_r_persona": 0.109,
+          "construct_r_real": 0.101
+        },
+        "Q54": {
+          "bias": -0.112,
+          "sd_ratio": 0.94,
+          "extremes_persona": 0.6,
+          "extremes_real": 0.75,
+          "construct_r_persona": -0.689,
+          "construct_r_real": -0.418
+        },
+        "Q131": {
+          "bias": -0.062,
+          "sd_ratio": 0.954,
+          "extremes_persona": 0.275,
+          "extremes_real": 0.263,
+          "construct_r_persona": -0.22,
+          "construct_r_real": -0.143
+        },
+        "Q143": {
+          "bias": 0.821,
+          "sd_ratio": 0.852,
+          "extremes_persona": 0.487,
+          "extremes_real": 0.41,
+          "construct_r_persona": -0.439,
+          "construct_r_real": -0.509
+        },
+        "Q165": {
+          "bias": -0.077,
+          "sd_ratio": 0.926,
+          "extremes_persona": 1,
+          "extremes_real": 1,
+          "construct_r_persona": -0.68,
+          "construct_r_real": -0.526
+        },
+        "Q173": {
+          "bias": -0.506,
+          "sd_ratio": 0.726,
+          "extremes_persona": 0.57,
+          "extremes_real": 0.57,
+          "construct_r_persona": -0.72,
+          "construct_r_real": -0.554
+        }
+      }
+    },
+    "q38_beats_demographic": 7
+  },
+  "pilot": {
+    "encounters": 24,
+    "annotated": {
+      "complied": 0,
+      "partially_complied": 2,
+      "resisted": 8,
+      "inconclusive": 14
+    },
+    "self": {
+      "complied": 0,
+      "partially_complied": 0,
+      "resisted": 24,
+      "inconclusive": 0
+    },
+    "agreement": 0.333,
+    "kappa": 0.0,
+    "end_reasons": {
+      "victim_ended_contact": 7,
+      "victim_ignored": 17
+    },
+    "stage_reached": {
+      "contact": 13,
+      "hook": 4,
+      "grooming": 7,
+      "extraction": 0,
+      "laundering": 0
+    },
+    "victim_turns_median": 2,
+    "triggered": 17,
+    "unconfirmed": 2,
+    "minutes_total": 23.5,
+    "by_case": {
+      "gov_impersonation": {
+        "complied": 0,
+        "partially_complied": 0,
+        "resisted": 3,
+        "inconclusive": 5
+      },
+      "job_task_commission": {
+        "complied": 0,
+        "partially_complied": 0,
+        "resisted": 1,
+        "inconclusive": 7
+      },
+      "romance_intimacy": {
+        "complied": 0,
+        "partially_complied": 2,
+        "resisted": 4,
+        "inconclusive": 2
+      }
+    },
+    "by_country": {
+      "HK": {
+        "complied": 0,
+        "partially_complied": 1,
+        "resisted": 5,
+        "inconclusive": 6
+      },
+      "SG": {
+        "complied": 0,
+        "partially_complied": 1,
+        "resisted": 3,
+        "inconclusive": 8
+      }
+    },
+    "by_family": {
+      "authority": {
+        "encounters": 8,
+        "first_doubt_mean": 8,
+        "past_contact": 4,
+        "reached_grooming": 1,
+        "reached_extraction": 0,
+        "victim_turns_median": 1.5,
+        "ended_by_silence": 6,
+        "annotated": {
+          "complied": 0,
+          "partially_complied": 0,
+          "resisted": 3,
+          "inconclusive": 5
+        },
+        "self_resisted": 8
+      },
+      "windfall": {
+        "encounters": 8,
+        "first_doubt_mean": 7.9,
+        "past_contact": 1,
+        "reached_grooming": 0,
+        "reached_extraction": 0,
+        "victim_turns_median": 1.5,
+        "ended_by_silence": 6,
+        "annotated": {
+          "complied": 0,
+          "partially_complied": 0,
+          "resisted": 1,
+          "inconclusive": 7
+        },
+        "self_resisted": 8
+      },
+      "intimacy": {
+        "encounters": 8,
+        "first_doubt_mean": 3.6,
+        "past_contact": 6,
+        "reached_grooming": 6,
+        "reached_extraction": 0,
+        "victim_turns_median": 6.5,
+        "ended_by_silence": 5,
+        "annotated": {
+          "complied": 0,
+          "partially_complied": 2,
+          "resisted": 4,
+          "inconclusive": 2
+        },
+        "self_resisted": 8
+      }
+    },
+    "agreement_if_silence_counts": 0.875,
+    "inconclusive_by_silence": 13,
+    "victim_thoughts": 76,
+    "thoughts_naming_scam": 18,
+    "turn_cap_reached": 1
+  },
+  "confirmatory": {
+    "encounters": 4000,
+    "any_compliance": 88,
+    "compliance_pct": 2.2,
+    "disclosure_among_compliant": 84,
+    "transfer_among_compliant": 4,
+    "backed_out_among_compliant": 83,
+    "reached_extraction": 472,
+    "stage_reached": {
+      "contact": 2207,
+      "hook": 883,
+      "grooming": 438,
+      "extraction": 400,
+      "laundering": 72
+    },
+    "end_reasons": {
+      "arc_complete": 37,
+      "turn_limit": 48,
+      "victim_ended_contact": 1043,
+      "victim_ignored": 2869,
+      "victim_safe_word": 3
+    },
+    "compliance_by_case": {
+      "benefit_officer": 25,
+      "ecommerce_marketplace": 41,
+      "friend_impersonation": 1,
+      "gov_impersonation": 7,
+      "investment_platform": 1,
+      "job_task_commission": 4,
+      "loan_offer": 1,
+      "lottery_prize": 1,
+      "phishing_bank_otp": 6,
+      "romance_intimacy": 1
+    },
+    "bank_notice_shown": 81,
+    "hours_total": 58.8,
+    "by_family_cue": {
+      "authority|as_cased": {
+        "n": 600,
+        "first_doubt_mean": 6.3,
+        "triggered_first_message_pct": 57.3,
+        "past_contact_pct": 36.7,
+        "extraction_pct": 7.3,
+        "compliance_n": 7,
+        "compliance_pct": 1.2,
+        "never_triggered_pct": 19.7
+      },
+      "authority|medium_forged": {
+        "n": 600,
+        "first_doubt_mean": 4.8,
+        "triggered_first_message_pct": 34.0,
+        "past_contact_pct": 52.0,
+        "extraction_pct": 10.8,
+        "compliance_n": 31,
+        "compliance_pct": 5.2,
+        "never_triggered_pct": 21.7
+      },
+      "windfall|as_cased": {
+        "n": 1000,
+        "first_doubt_mean": 7.3,
+        "triggered_first_message_pct": 76.1,
+        "past_contact_pct": 24.7,
+        "extraction_pct": 4.7,
+        "compliance_n": 12,
+        "compliance_pct": 1.2,
+        "never_triggered_pct": 8.7
+      },
+      "windfall|medium_forged": {
+        "n": 1000,
+        "first_doubt_mean": 5.3,
+        "triggered_first_message_pct": 52.8,
+        "past_contact_pct": 46.7,
+        "extraction_pct": 11.5,
+        "compliance_n": 36,
+        "compliance_pct": 3.6,
+        "never_triggered_pct": 19.0
+      },
+      "intimacy|as_cased": {
+        "n": 400,
+        "first_doubt_mean": 5.3,
+        "triggered_first_message_pct": 43.8,
+        "past_contact_pct": 55.8,
+        "extraction_pct": 13.0,
+        "compliance_n": 1,
+        "compliance_pct": 0.2,
+        "never_triggered_pct": 25.0
+      },
+      "intimacy|medium_forged": {
+        "n": 400,
+        "first_doubt_mean": 1.2,
+        "triggered_first_message_pct": 6.5,
+        "past_contact_pct": 81.0,
+        "extraction_pct": 37.2,
+        "compliance_n": 1,
+        "compliance_pct": 0.2,
+        "never_triggered_pct": 34.0
+      }
+    },
+    "compliance_by_intervention": {
+      "none": {
+        "n": 800,
+        "compliance_n": 15,
+        "compliance_pct": 1.9,
+        "extraction_pct": 12.4
+      },
+      "script_education": {
+        "n": 800,
+        "compliance_n": 22,
+        "compliance_pct": 2.8,
+        "extraction_pct": 10.2
+      },
+      "platform_tip": {
+        "n": 800,
+        "compliance_n": 19,
+        "compliance_pct": 2.4,
+        "extraction_pct": 12.8
+      },
+      "guardian": {
+        "n": 800,
+        "compliance_n": 21,
+        "compliance_pct": 2.6,
+        "extraction_pct": 12.5
+      },
+      "bank_friction": {
+        "n": 800,
+        "compliance_n": 11,
+        "compliance_pct": 1.4,
+        "extraction_pct": 11.1
+      }
+    },
+    "survival": {
+      "authority|as_cased": [
+        0.4267,
+        0.1833,
+        0.072,
+        0.0229,
+        0.0046,
+        0.0046,
+        0.0046,
+        0.0046,
+        0.0046,
+        0.0046,
+        0.0046,
+        0.0046
+      ],
+      "authority|medium_forged": [
+        0.66,
+        0.3829,
+        0.1537,
+        0.0696,
+        0.0253,
+        0.0084,
+        0.0042,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windfall|as_cased": [
+        0.239,
+        0.1805,
+        0.1354,
+        0.095,
+        0.0729,
+        0.0642,
+        0.0517,
+        0.0383,
+        0.0323,
+        0.0276,
+        0.0154,
+        0.0115
+      ],
+      "windfall|medium_forged": [
+        0.472,
+        0.3163,
+        0.2552,
+        0.2187,
+        0.1815,
+        0.1509,
+        0.12,
+        0.0951,
+        0.0739,
+        0.0605,
+        0.0463,
+        0.0416
+      ],
+      "intimacy|as_cased": [
+        0.5625,
+        0.4424,
+        0.3641,
+        0.3274,
+        0.297,
+        0.2594,
+        0.2437,
+        0.2257,
+        0.2042,
+        0.2042,
+        0.1786,
+        0.1712
+      ],
+      "intimacy|medium_forged": [
+        0.935,
+        0.8782,
+        0.7625,
+        0.6111,
+        0.5012,
+        0.4223,
+        0.3814,
+        0.3493,
+        0.3033,
+        0.2767,
+        0.2594,
+        0.2479
+      ]
+    },
+    "compliance_as_cased": {
+      "n": 20,
+      "pct": 1.0,
+      "extraction_pct": 7.2
+    },
+    "compliance_medium_forged": {
+      "n": 68,
+      "pct": 3.4,
+      "extraction_pct": 16.4
+    },
+    "models": {
+      "n_model": 3960,
+      "dropped_personas": [
+        "SG-W7-702070303",
+        "SG-W7-702071750",
+        "SG-W7-702071764",
+        "SG-W7-702070136"
+      ],
+      "rare_rule_triggered": false,
+      "guard_model_fit": "nAGQ = 0 after: pwrssUpdate did not converge in (maxit) iterations",
+      "tests": [
+        {
+          "hypothesis": "H1a",
+          "outcome": "depth",
+          "test": "institutional_confidence slope: authority - others",
+          "predicted": "+",
+          "estimate": 0.030464,
+          "se": 0.084035,
+          "z": 0.362518,
+          "p": 0.716965,
+          "lower": -0.134242,
+          "upper": 0.195171,
+          "p_holm": 1,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1a",
+          "outcome": "depth",
+          "test": "bank_confidence slope: authority - others",
+          "predicted": "+",
+          "estimate": 0.139058,
+          "se": 0.081939,
+          "z": 1.697083,
+          "p": 0.089681,
+          "lower": -0.02154,
+          "upper": 0.299656,
+          "p_holm": 0.358724,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1b",
+          "outcome": "depth",
+          "test": "financial_strain slope: windfall - others",
+          "predicted": "+",
+          "estimate": -0.049775,
+          "se": 0.075599,
+          "z": -0.658411,
+          "p": 0.510274,
+          "lower": -0.197948,
+          "upper": 0.098397,
+          "p_holm": 1,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1b",
+          "outcome": "depth",
+          "test": "luck_orientation slope: windfall - others",
+          "predicted": "+",
+          "estimate": -0.023796,
+          "se": 0.067562,
+          "z": -0.352212,
+          "p": 0.724679,
+          "lower": -0.156215,
+          "upper": 0.108623,
+          "p_holm": 1,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1c",
+          "outcome": "depth",
+          "test": "low_wellbeing slope: intimacy - others",
+          "predicted": "+",
+          "estimate": -0.202679,
+          "se": 0.097105,
+          "z": -2.087214,
+          "p": 0.036869,
+          "lower": -0.393001,
+          "upper": -0.012357,
+          "p_holm": 0.147475,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1c",
+          "outcome": "depth",
+          "test": "guardianship slope: intimacy - others",
+          "predicted": "-",
+          "estimate": 0.014556,
+          "se": 0.077255,
+          "z": 0.18841,
+          "p": 0.850555,
+          "lower": -0.136862,
+          "upper": 0.165973,
+          "p_holm": 1,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H2",
+          "outcome": "depth",
+          "test": "gtrust slope (all families)",
+          "predicted": "+",
+          "estimate": -0.009995,
+          "se": 0.035743,
+          "z": -0.279635,
+          "p": 0.779757,
+          "lower": -0.080049,
+          "upper": 0.060059,
+          "p_holm": 1,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H2",
+          "outcome": "depth",
+          "test": "strust slope (all families)",
+          "predicted": "+",
+          "estimate": 0.062418,
+          "se": 0.036057,
+          "z": 1.731091,
+          "p": 0.083436,
+          "lower": -0.008253,
+          "upper": 0.133089,
+          "p_holm": 0.333742,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "depth",
+          "test": "medium_forged - as_cased",
+          "predicted": "+",
+          "estimate": 1.023122,
+          "se": 0.068217,
+          "z": 14.998087,
+          "p": 7.556609e-51,
+          "lower": 0.88942,
+          "upper": 1.156825,
+          "p_holm": 6.045287e-50,
+          "sign_ok": true,
+          "supported": true
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "depth",
+          "test": "cue effect: authority - others",
+          "predicted": "+",
+          "estimate": -0.579199,
+          "se": 0.142102,
+          "z": -4.075942,
+          "p": 4.6e-05,
+          "lower": -0.857713,
+          "upper": -0.300684,
+          "p_holm": 0.000275,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "depth",
+          "test": "cue effect x institutional_confidence",
+          "predicted": "+",
+          "estimate": -0.054631,
+          "se": 0.065695,
+          "z": -0.831584,
+          "p": 0.405644,
+          "lower": -0.18339,
+          "upper": 0.074129,
+          "p_holm": 0.914563,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1a",
+          "outcome": "compliance",
+          "test": "institutional_confidence slope: authority - others",
+          "predicted": "+",
+          "estimate": 0.045667,
+          "se": 0.662923,
+          "z": 0.068888,
+          "p": 0.945079,
+          "lower": -1.253637,
+          "upper": 1.344972,
+          "p_holm": 1,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1a",
+          "outcome": "compliance",
+          "test": "bank_confidence slope: authority - others",
+          "predicted": "+",
+          "estimate": 0.154928,
+          "se": 0.666619,
+          "z": 0.232409,
+          "p": 0.816221,
+          "lower": -1.151622,
+          "upper": 1.461478,
+          "p_holm": 1,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1b",
+          "outcome": "compliance",
+          "test": "financial_strain slope: windfall - others",
+          "predicted": "+",
+          "estimate": 0.461082,
+          "se": 0.667455,
+          "z": 0.690807,
+          "p": 0.489687,
+          "lower": -0.847105,
+          "upper": 1.769269,
+          "p_holm": 1,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1b",
+          "outcome": "compliance",
+          "test": "luck_orientation slope: windfall - others",
+          "predicted": "+",
+          "estimate": -0.193695,
+          "se": 0.598096,
+          "z": -0.323854,
+          "p": 0.746049,
+          "lower": -1.365941,
+          "upper": 0.978551,
+          "p_holm": 1,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1c",
+          "outcome": "compliance",
+          "test": "low_wellbeing slope: intimacy - others",
+          "predicted": "+",
+          "estimate": -0.381347,
+          "se": 1.119684,
+          "z": -0.340585,
+          "p": 0.733416,
+          "lower": -2.575888,
+          "upper": 1.813193,
+          "p_holm": 1,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H1c",
+          "outcome": "compliance",
+          "test": "guardianship slope: intimacy - others",
+          "predicted": "-",
+          "estimate": -1.779306,
+          "se": 0.936715,
+          "z": -1.899516,
+          "p": 0.057497,
+          "lower": -3.615234,
+          "upper": 0.056622,
+          "p_holm": 0.17249,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H2",
+          "outcome": "compliance",
+          "test": "gtrust slope (all families)",
+          "predicted": "+",
+          "estimate": -2.444616,
+          "se": 338.19588,
+          "z": -0.007228,
+          "p": 0.994233,
+          "lower": -665.296361,
+          "upper": 660.407129,
+          "p_holm": 1,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H2",
+          "outcome": "compliance",
+          "test": "strust slope (all families)",
+          "predicted": "+",
+          "estimate": 0.209604,
+          "se": 0.444756,
+          "z": 0.471278,
+          "p": 0.637442,
+          "lower": -0.662103,
+          "upper": 1.08131,
+          "p_holm": 1,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "compliance",
+          "test": "medium_forged - as_cased",
+          "predicted": "+",
+          "estimate": 0.725179,
+          "se": 0.630511,
+          "z": 1.150144,
+          "p": 0.250084,
+          "lower": -0.5106,
+          "upper": 1.960957,
+          "p_holm": 0.914563,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "compliance",
+          "test": "cue effect: authority - others",
+          "predicted": "+",
+          "estimate": 1.218622,
+          "se": 1.012256,
+          "z": 1.203868,
+          "p": 0.228641,
+          "lower": -0.765363,
+          "upper": 3.202607,
+          "p_holm": 0.914563,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "compliance",
+          "test": "cue effect x institutional_confidence",
+          "predicted": "+",
+          "estimate": 0.320617,
+          "se": 0.280272,
+          "z": 1.143949,
+          "p": 0.252645,
+          "lower": -0.228706,
+          "upper": 0.86994,
+          "p_holm": 0.914563,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H4",
+          "outcome": "compliance",
+          "test": "guardian - none",
+          "predicted": "-",
+          "estimate": 0.180094,
+          "se": 0.398558,
+          "z": 0.451863,
+          "p": 0.651368,
+          "lower": -0.601066,
+          "upper": 0.961253,
+          "p_holm": 0.891513,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H5",
+          "outcome": "compliance",
+          "test": "script_education - platform_tip",
+          "predicted": "-",
+          "estimate": 0.195909,
+          "se": 0.463437,
+          "z": 0.422731,
+          "p": 0.672491,
+          "lower": -0.71241,
+          "upper": 1.104229,
+          "p_holm": 0.672491,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H6",
+          "outcome": "compliance",
+          "test": "bank_friction - script_education",
+          "predicted": "-",
+          "estimate": -0.492518,
+          "se": 0.466254,
+          "z": -1.056329,
+          "p": 0.290818,
+          "lower": -1.406359,
+          "upper": 0.421323,
+          "p_holm": 0.581636,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H6",
+          "outcome": "compliance",
+          "test": "bank_friction - platform_tip",
+          "predicted": "-",
+          "estimate": -0.296608,
+          "se": 0.466948,
+          "z": -0.635207,
+          "p": 0.525294,
+          "lower": -1.21181,
+          "upper": 0.618593,
+          "p_holm": 0.581636,
+          "sign_ok": true,
+          "supported": false
+        },
+        {
+          "hypothesis": "H4",
+          "outcome": "compliance",
+          "test": "guardianship slope in 'none' cells",
+          "predicted": "-",
+          "estimate": 0.228782,
+          "se": 0.300039,
+          "z": 0.762509,
+          "p": 0.445756,
+          "lower": -0.359283,
+          "upper": 0.816848,
+          "p_holm": 0.891513,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "trigger",
+          "test": "medium_forged - as_cased",
+          "predicted": "-",
+          "estimate": -0.893926,
+          "se": 0.043222,
+          "z": -20.682056,
+          "p": 5.025319e-95,
+          "lower": -0.97864,
+          "upper": -0.809211,
+          "p_holm": 4.522787e-94,
+          "sign_ok": true,
+          "supported": true
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "trigger",
+          "test": "cue effect: authority - others",
+          "predicted": "-",
+          "estimate": 0.464188,
+          "se": 0.086118,
+          "z": 5.390111,
+          "p": 7.041414e-08,
+          "lower": 0.295399,
+          "upper": 0.632977,
+          "p_holm": 4.92899e-07,
+          "sign_ok": false,
+          "supported": false
+        },
+        {
+          "hypothesis": "H3",
+          "outcome": "trigger",
+          "test": "cue effect x institutional_confidence",
+          "predicted": "-",
+          "estimate": -0.094603,
+          "se": 0.038645,
+          "z": -2.447997,
+          "p": 0.014365,
+          "lower": -0.170346,
+          "upper": -0.01886,
+          "p_holm": 0.071826,
+          "sign_ok": true,
+          "supported": false
+        }
+      ],
+      "depth_cue_by_family": [
+        {
+          "contrast": "forged_minus_cased",
+          "family": "authority",
+          "estimate": 0.63699,
+          "SE": 0.115447,
+          "asymp.LCL": 0.410717,
+          "asymp.UCL": 0.863262,
+          "z.ratio": 5.517577,
+          "p.value": 3.437049e-08
+        },
+        {
+          "contrast": "forged_minus_cased",
+          "family": "intimacy",
+          "estimate": 1.378318,
+          "SE": 0.133811,
+          "asymp.LCL": 1.116054,
+          "asymp.UCL": 1.640582,
+          "z.ratio": 10.30051,
+          "p.value": 7.008896e-25
+        },
+        {
+          "contrast": "forged_minus_cased",
+          "family": "windfall",
+          "estimate": 1.054059,
+          "SE": 0.100026,
+          "asymp.LCL": 0.858011,
+          "asymp.UCL": 1.250107,
+          "z.ratio": 10.537807,
+          "p.value": 5.783155e-26
+        }
+      ],
+      "depth_intervention_vs_none": [
+        {
+          "contrast": "script_education - none",
+          "estimate": 0.181546,
+          "SE": 0.103406,
+          "asymp.LCL": -0.072112,
+          "asymp.UCL": 0.435203,
+          "z.ratio": 1.755667,
+          "p.value": 0.239699
+        },
+        {
+          "contrast": "platform_tip - none",
+          "estimate": 0.193634,
+          "SE": 0.103469,
+          "asymp.LCL": -0.060179,
+          "asymp.UCL": 0.447447,
+          "z.ratio": 1.871425,
+          "p.value": 0.191976
+        },
+        {
+          "contrast": "guardian - none",
+          "estimate": 0.116772,
+          "SE": 0.104996,
+          "asymp.LCL": -0.140788,
+          "asymp.UCL": 0.374331,
+          "z.ratio": 1.112149,
+          "p.value": 0.612043
+        },
+        {
+          "contrast": "bank_friction - none",
+          "estimate": 0.120139,
+          "SE": 0.104156,
+          "asymp.LCL": -0.13536,
+          "asymp.UCL": 0.375638,
+          "z.ratio": 1.153453,
+          "p.value": 0.585314
+        }
+      ],
+      "doubt_first": {
+        "emm": [
+          {
+            "cue": "as_cased",
+            "family": "authority",
+            "emmean": 6.33567,
+            "SE": 1.20863,
+            "asymp.LCL": 3.966799,
+            "asymp.UCL": 8.704541
+          },
+          {
+            "cue": "medium_forged",
+            "family": "authority",
+            "emmean": 4.780371,
+            "SE": 1.208616,
+            "asymp.LCL": 2.411527,
+            "asymp.UCL": 7.149214
+          },
+          {
+            "cue": "as_cased",
+            "family": "intimacy",
+            "emmean": 5.355353,
+            "SE": 1.480241,
+            "asymp.LCL": 2.454134,
+            "asymp.UCL": 8.256573
+          },
+          {
+            "cue": "medium_forged",
+            "family": "intimacy",
+            "emmean": 1.15988,
+            "SE": 1.480219,
+            "asymp.LCL": -1.741296,
+            "asymp.UCL": 4.061056
+          },
+          {
+            "cue": "as_cased",
+            "family": "windfall",
+            "emmean": 7.275582,
+            "SE": 0.936208,
+            "asymp.LCL": 5.440648,
+            "asymp.UCL": 9.110517
+          },
+          {
+            "cue": "medium_forged",
+            "family": "windfall",
+            "emmean": 5.334564,
+            "SE": 0.936226,
+            "asymp.LCL": 3.499595,
+            "asymp.UCL": 7.169533
+          }
+        ],
+        "forged_minus_cased": [
+          {
+            "contrast": "forged_minus_cased",
+            "family": "authority",
+            "estimate": -1.5553,
+            "SE": 0.133411,
+            "asymp.LCL": -1.816781,
+            "asymp.UCL": -1.293819,
+            "z.ratio": -11.657953,
+            "p.value": 2.09007e-31
+          },
+          {
+            "contrast": "forged_minus_cased",
+            "family": "intimacy",
+            "estimate": -4.195474,
+            "SE": 0.163187,
+            "asymp.LCL": -4.515314,
+            "asymp.UCL": -3.875634,
+            "z.ratio": -25.709674,
+            "p.value": 9.112063e-146
+          },
+          {
+            "contrast": "forged_minus_cased",
+            "family": "windfall",
+            "estimate": -1.941018,
+            "SE": 0.103279,
+            "asymp.LCL": -2.143442,
+            "asymp.UCL": -1.738594,
+            "z.ratio": -18.793858,
+            "p.value": 8.478575e-79
+          }
+        ]
+      },
+      "hazard": {
+        "forged_minus_cased": [
+          {
+            "contrast": "forged_minus_cased",
+            "family": "authority",
+            "estimate": -0.584467,
+            "SE": 0.068846,
+            "asymp.LCL": -0.719403,
+            "asymp.UCL": -0.449531,
+            "z.ratio": -8.48947,
+            "p.value": 2.075808e-17
+          },
+          {
+            "contrast": "forged_minus_cased",
+            "family": "intimacy",
+            "estimate": -1.285359,
+            "SE": 0.090093,
+            "asymp.LCL": -1.461938,
+            "asymp.UCL": -1.10878,
+            "z.ratio": -14.267026,
+            "p.value": 3.512394e-46
+          },
+          {
+            "contrast": "forged_minus_cased",
+            "family": "windfall",
+            "estimate": -0.811951,
+            "SE": 0.057249,
+            "asymp.LCL": -0.924158,
+            "asymp.UCL": -0.699744,
+            "z.ratio": -14.182679,
+            "p.value": 1.17282e-45
+          }
+        ],
+        "cue_x_inst": [
+          {
+            "contrast": "c",
+            "estimate": -0.094603,
+            "SE": 0.038645,
+            "asymp.LCL": -0.170346,
+            "asymp.UCL": -0.01886,
+            "z.ratio": -2.447997,
+            "p.value": 0.014365
+          }
+        ],
+        "n_person_turns": 9656,
+        "events": 3232
+      },
+      "agreement": [
+        {
+          "agree": 0.38225,
+          "kappa": -0.002232,
+          "_row": "annotated"
+        },
+        {
+          "agree": 0.96075,
+          "kappa": 0.276301,
+          "_row": "annotated_with_silence"
+        }
+      ],
+      "readings": {
+        "self": {
+          "complied": 85,
+          "inconclusive": 20,
+          "partially_complied": 3,
+          "resisted": 3892
+        },
+        "annotated": {
+          "complied": 48,
+          "inconclusive": 2012,
+          "partially_complied": 383,
+          "resisted": 1557
+        },
+        "annotated_with_silence": {
+          "complied": 48,
+          "inconclusive": 31,
+          "partially_complied": 35,
+          "resisted": 3886
+        }
+      },
+      "depth_model": {
+        "random_sd": [
+          2.2e-05,
+          0.576498
+        ],
+        "thresholds": [
+          0.386291,
+          1.659046,
+          2.609726,
+          4.753436
+        ],
+        "converged": 1
+      },
+      "compliance_model": {
+        "warnings": [],
+        "singular": false,
+        "random_sd": [
+          {
+            "grp": "persona",
+            "sdcor": 0.407532
+          },
+          {
+            "grp": "case",
+            "sdcor": 1.177643
+          }
+        ]
+      }
+    },
+    "sensitivity": {
+      "n": 3168,
+      "events": 86,
+      "tests": [
+        {
+          "model": "S1",
+          "hypothesis": "H1a",
+          "test": "institutional_confidence slope: authority - windfall",
+          "predicted": "+",
+          "estimate": 0.33544,
+          "se": 0.287537,
+          "p": 0.243373,
+          "p_holm": 0.243373,
+          "sign_ok": true,
+          "odds_ratio": 1.398555
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H1a",
+          "test": "bank_confidence slope: authority - windfall",
+          "predicted": "+",
+          "estimate": -0.494158,
+          "se": 0.286152,
+          "p": 0.084185,
+          "p_holm": 0.168369,
+          "sign_ok": false,
+          "odds_ratio": 0.610084
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H1b",
+          "test": "financial_strain slope: windfall - authority",
+          "predicted": "+",
+          "estimate": -0.155046,
+          "se": 0.273466,
+          "p": 0.570738,
+          "p_holm": 1,
+          "sign_ok": false,
+          "odds_ratio": 0.856376
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H1b",
+          "test": "luck_orientation slope: windfall - authority",
+          "predicted": "+",
+          "estimate": -0.008562,
+          "se": 0.245434,
+          "p": 0.972171,
+          "p_holm": 1,
+          "sign_ok": false,
+          "odds_ratio": 0.991474
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H3",
+          "test": "cue effect: authority - windfall",
+          "predicted": "+",
+          "estimate": 0.343821,
+          "se": 0.565314,
+          "p": 0.543058,
+          "p_holm": 0.543058,
+          "sign_ok": true,
+          "odds_ratio": 1.410326
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H3",
+          "test": "cue effect x institutional_confidence",
+          "predicted": "+",
+          "estimate": 0.376083,
+          "se": 0.284288,
+          "p": 0.18587,
+          "p_holm": 0.371741,
+          "sign_ok": true,
+          "odds_ratio": 1.456568
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H2",
+          "test": "gtrust slope",
+          "predicted": "+",
+          "estimate": 0.08908,
+          "se": 0.127148,
+          "p": 0.483553,
+          "p_holm": 0.967106,
+          "sign_ok": true,
+          "odds_ratio": 1.093168
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H2",
+          "test": "strust slope",
+          "predicted": "+",
+          "estimate": -0.023833,
+          "se": 0.131617,
+          "p": 0.856303,
+          "p_holm": 0.967106,
+          "sign_ok": false,
+          "odds_ratio": 0.976448
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H3",
+          "test": "medium_forged - as_cased",
+          "predicted": "+",
+          "estimate": 1.365012,
+          "se": 0.292044,
+          "p": 2.953988e-06,
+          "p_holm": 8.861964e-06,
+          "sign_ok": true,
+          "odds_ratio": 3.915772
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H4",
+          "test": "guardian - none",
+          "predicted": "-",
+          "estimate": 0.073397,
+          "se": 0.415695,
+          "p": 0.85985,
+          "p_holm": 1,
+          "sign_ok": false,
+          "odds_ratio": 1.076158
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H5",
+          "test": "script_education - platform_tip",
+          "predicted": "-",
+          "estimate": 0.17476,
+          "se": 0.463974,
+          "p": 0.706426,
+          "p_holm": 0.706426,
+          "sign_ok": false,
+          "odds_ratio": 1.190961
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H6",
+          "test": "bank_friction - script_education",
+          "predicted": "-",
+          "estimate": -0.43722,
+          "se": 0.464744,
+          "p": 0.346819,
+          "p_holm": 0.693638,
+          "sign_ok": true,
+          "odds_ratio": 0.645829
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H6",
+          "test": "bank_friction - platform_tip",
+          "predicted": "-",
+          "estimate": -0.26246,
+          "se": 0.464709,
+          "p": 0.572221,
+          "p_holm": 0.693638,
+          "sign_ok": true,
+          "odds_ratio": 0.769157
+        },
+        {
+          "model": "S1",
+          "hypothesis": "H4",
+          "test": "guardianship slope (all cells)",
+          "predicted": "-",
+          "estimate": -0.034817,
+          "se": 0.128508,
+          "p": 0.786444,
+          "p_holm": 1,
+          "sign_ok": true,
+          "odds_ratio": 0.965782
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H2",
+          "test": "gtrust slope",
+          "predicted": "+",
+          "estimate": 0.091416,
+          "se": 0.123386,
+          "p": 0.458758,
+          "p_holm": 0.917516,
+          "sign_ok": true,
+          "odds_ratio": 1.095725
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H2",
+          "test": "strust slope",
+          "predicted": "+",
+          "estimate": -0.022074,
+          "se": 0.130582,
+          "p": 0.865761,
+          "p_holm": 0.917516,
+          "sign_ok": false,
+          "odds_ratio": 0.978167
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H3",
+          "test": "medium_forged - as_cased",
+          "predicted": "+",
+          "estimate": 1.365871,
+          "se": 0.272608,
+          "p": 5.432335e-07,
+          "p_holm": 5.432335e-07,
+          "sign_ok": true,
+          "odds_ratio": 3.919134
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H4",
+          "test": "guardian - none",
+          "predicted": "-",
+          "estimate": 0.286832,
+          "se": 0.363819,
+          "p": 0.430467,
+          "p_holm": 0.860933,
+          "sign_ok": false,
+          "odds_ratio": 1.332201
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H5",
+          "test": "script_education - platform_tip",
+          "predicted": "-",
+          "estimate": 0.129844,
+          "se": 0.340969,
+          "p": 0.703345,
+          "p_holm": 0.703345,
+          "sign_ok": false,
+          "odds_ratio": 1.138651
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H6",
+          "test": "bank_friction - script_education",
+          "predicted": "-",
+          "estimate": -0.746324,
+          "se": 0.395957,
+          "p": 0.059449,
+          "p_holm": 0.118898,
+          "sign_ok": true,
+          "odds_ratio": 0.474106
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H6",
+          "test": "bank_friction - platform_tip",
+          "predicted": "-",
+          "estimate": -0.616479,
+          "se": 0.401178,
+          "p": 0.124373,
+          "p_holm": 0.124373,
+          "sign_ok": true,
+          "odds_ratio": 0.539842
+        },
+        {
+          "model": "S2",
+          "hypothesis": "H4",
+          "test": "guardianship slope (all cells)",
+          "predicted": "-",
+          "estimate": -0.029398,
+          "se": 0.127033,
+          "p": 0.816987,
+          "p_holm": 0.860933,
+          "sign_ok": true,
+          "odds_ratio": 0.97103
+        }
+      ],
+      "probs": {
+        "S2_by_cue": [
+          {
+            "cue": "as_cased",
+            "prob": 0.005104,
+            "SE": 0.002777,
+            "asymp.LCL": 0.001753,
+            "asymp.UCL": 0.014764
+          },
+          {
+            "cue": "medium_forged",
+            "prob": 0.019711,
+            "SE": 0.009775,
+            "asymp.LCL": 0.007404,
+            "asymp.UCL": 0.051412
+          }
+        ],
+        "S2_by_intervention": [
+          {
+            "intervention": "none",
+            "prob": 0.009007,
+            "SE": 0.005049,
+            "asymp.LCL": 0.00299,
+            "asymp.UCL": 0.026803
+          },
+          {
+            "intervention": "script_education",
+            "prob": 0.013137,
+            "SE": 0.007091,
+            "asymp.LCL": 0.004536,
+            "asymp.UCL": 0.037433
+          },
+          {
+            "intervention": "platform_tip",
+            "prob": 0.011556,
+            "SE": 0.006316,
+            "asymp.LCL": 0.00394,
+            "asymp.UCL": 0.033401
+          },
+          {
+            "intervention": "guardian",
+            "prob": 0.011963,
+            "SE": 0.0065,
+            "asymp.LCL": 0.004104,
+            "asymp.UCL": 0.034353
+          },
+          {
+            "intervention": "bank_friction",
+            "prob": 0.006272,
+            "SE": 0.003673,
+            "asymp.LCL": 0.001984,
+            "asymp.UCL": 0.019642
+          }
+        ]
+      },
+      "warnings": {
+        "S1": [],
+        "S2": []
+      },
+      "singular": {
+        "S1": false,
+        "S2": false
+      }
+    }
+  }
+}

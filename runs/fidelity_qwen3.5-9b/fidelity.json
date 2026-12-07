@@ -1,0 +1,153 @@
+{
+  "summary": {
+    "accuracy": 0.428,
+    "modal_baseline": 0.588,
+    "demographic_baseline": 0.622
+  },
+  "by_construct": {
+    "financial_strain": {
+      "accuracy": 0.44,
+      "modal_baseline": 0.598,
+      "demographic_baseline": 0.632
+    },
+    "guardianship": {
+      "accuracy": 0.399,
+      "modal_baseline": 0.744,
+      "demographic_baseline": 0.744
+    },
+    "institutional_confidence": {
+      "accuracy": 0.345,
+      "modal_baseline": 0.567,
+      "demographic_baseline": 0.57
+    },
+    "religiosity": {
+      "accuracy": 0.581,
+      "modal_baseline": 0.561,
+      "demographic_baseline": 0.599
+    },
+    "stranger_trust": {
+      "accuracy": 0.475,
+      "modal_baseline": 0.388,
+      "demographic_baseline": 0.6
+    }
+  },
+  "by_item": {
+    "Q62": {
+      "item": "Q62",
+      "construct": "stranger_trust",
+      "n": 80,
+      "accuracy": 0.475,
+      "modal_baseline": 0.388,
+      "demographic_baseline": 0.6,
+      "mean_abs_error": 0.212,
+      "subgroup_r": 0.493
+    },
+    "Q65": {
+      "item": "Q65",
+      "construct": "institutional_confidence",
+      "n": 79,
+      "accuracy": 0.304,
+      "modal_baseline": 0.456,
+      "demographic_baseline": 0.468,
+      "mean_abs_error": 0.312,
+      "subgroup_r": 0.857
+    },
+    "Q73": {
+      "item": "Q73",
+      "construct": "institutional_confidence",
+      "n": 78,
+      "accuracy": 0.282,
+      "modal_baseline": 0.654,
+      "demographic_baseline": 0.654,
+      "mean_abs_error": 0.265,
+      "subgroup_r": 0.992
+    },
+    "Q76": {
+      "item": "Q76",
+      "construct": "institutional_confidence",
+      "n": 79,
+      "accuracy": 0.316,
+      "modal_baseline": 0.557,
+      "demographic_baseline": 0.557,
+      "mean_abs_error": 0.266,
+      "subgroup_r": 0.73
+    },
+    "Q81": {
+      "item": "Q81",
+      "construct": "institutional_confidence",
+      "n": 75,
+      "accuracy": 0.48,
+      "modal_baseline": 0.6,
+      "demographic_baseline": 0.6,
+      "mean_abs_error": 0.209,
+      "subgroup_r": -0.379
+    },
+    "Q52": {
+      "item": "Q52",
+      "construct": "guardianship",
+      "n": 80,
+      "accuracy": 0.312,
+      "modal_baseline": 0.875,
+      "demographic_baseline": 0.875,
+      "mean_abs_error": 0.308,
+      "subgroup_r": 0.374
+    },
+    "Q54": {
+      "item": "Q54",
+      "construct": "financial_strain",
+      "n": 80,
+      "accuracy": 0.487,
+      "modal_baseline": 0.7,
+      "demographic_baseline": 0.7,
+      "mean_abs_error": 0.237,
+      "subgroup_r": 0.562
+    },
+    "Q56": {
+      "item": "Q56",
+      "construct": "financial_strain",
+      "n": 80,
+      "accuracy": 0.487,
+      "modal_baseline": 0.8,
+      "demographic_baseline": 0.8,
+      "mean_abs_error": null
+    },
+    "Q131": {
+      "item": "Q131",
+      "construct": "guardianship",
+      "n": 80,
+      "accuracy": 0.487,
+      "modal_baseline": 0.613,
+      "demographic_baseline": 0.613,
+      "mean_abs_error": 0.192,
+      "subgroup_r": 0.767
+    },
+    "Q143": {
+      "item": "Q143",
+      "construct": "financial_strain",
+      "n": 78,
+      "accuracy": 0.346,
+      "modal_baseline": 0.295,
+      "demographic_baseline": 0.397,
+      "mean_abs_error": 0.286,
+      "subgroup_r": 0.421
+    },
+    "Q165": {
+      "item": "Q165",
+      "construct": "religiosity",
+      "n": 78,
+      "accuracy": 0.718,
+      "modal_baseline": 0.667,
+      "demographic_baseline": 0.718,
+      "mean_abs_error": null
+    },
+    "Q173": {
+      "item": "Q173",
+      "construct": "religiosity",
+      "n": 79,
+      "accuracy": 0.443,
+      "modal_baseline": 0.456,
+      "demographic_baseline": 0.481,
+      "mean_abs_error": null
+    }
+  }
+}

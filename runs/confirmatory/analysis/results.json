@@ -1,0 +1,825 @@
+{
+  "n_encounters": 4000,
+  "n_model": 3960,
+  "dropped_personas": ["SG-W7-702070303", "SG-W7-702071750", "SG-W7-702071764", "SG-W7-702070136"],
+  "any_compliance": 88,
+  "rare_rule_triggered": false,
+  "guard_model_fit": "nAGQ = 0 after: pwrssUpdate did not converge in (maxit) iterations",
+  "compliance_model": {
+    "warnings": [],
+    "singular": false,
+    "random_sd": [
+      {
+        "grp": "persona",
+        "sdcor": 0.407532
+      },
+      {
+        "grp": "case",
+        "sdcor": 1.177643
+      }
+    ]
+  },
+  "depth_model": {
+    "random_sd": [0.000022, 0.576498],
+    "thresholds": [0.386291, 1.659046, 2.609726, 4.753436],
+    "converged": 1
+  },
+  "tests": [
+    {
+      "hypothesis": "H1a",
+      "outcome": "depth",
+      "test": "institutional_confidence slope: authority - others",
+      "predicted": "+",
+      "estimate": 0.030464,
+      "se": 0.084035,
+      "z": 0.362518,
+      "p": 0.716965,
+      "lower": -0.134242,
+      "upper": 0.195171,
+      "p_holm": 1,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1a",
+      "outcome": "depth",
+      "test": "bank_confidence slope: authority - others",
+      "predicted": "+",
+      "estimate": 0.139058,
+      "se": 0.081939,
+      "z": 1.697083,
+      "p": 0.089681,
+      "lower": -0.02154,
+      "upper": 0.299656,
+      "p_holm": 0.358724,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1b",
+      "outcome": "depth",
+      "test": "financial_strain slope: windfall - others",
+      "predicted": "+",
+      "estimate": -0.049775,
+      "se": 0.075599,
+      "z": -0.658411,
+      "p": 0.510274,
+      "lower": -0.197948,
+      "upper": 0.098397,
+      "p_holm": 1,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1b",
+      "outcome": "depth",
+      "test": "luck_orientation slope: windfall - others",
+      "predicted": "+",
+      "estimate": -0.023796,
+      "se": 0.067562,
+      "z": -0.352212,
+      "p": 0.724679,
+      "lower": -0.156215,
+      "upper": 0.108623,
+      "p_holm": 1,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1c",
+      "outcome": "depth",
+      "test": "low_wellbeing slope: intimacy - others",
+      "predicted": "+",
+      "estimate": -0.202679,
+      "se": 0.097105,
+      "z": -2.087214,
+      "p": 0.036869,
+      "lower": -0.393001,
+      "upper": -0.012357,
+      "p_holm": 0.147475,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1c",
+      "outcome": "depth",
+      "test": "guardianship slope: intimacy - others",
+      "predicted": "-",
+      "estimate": 0.014556,
+      "se": 0.077255,
+      "z": 0.18841,
+      "p": 0.850555,
+      "lower": -0.136862,
+      "upper": 0.165973,
+      "p_holm": 1,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H2",
+      "outcome": "depth",
+      "test": "gtrust slope (all families)",
+      "predicted": "+",
+      "estimate": -0.009995,
+      "se": 0.035743,
+      "z": -0.279635,
+      "p": 0.779757,
+      "lower": -0.080049,
+      "upper": 0.060059,
+      "p_holm": 1,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H2",
+      "outcome": "depth",
+      "test": "strust slope (all families)",
+      "predicted": "+",
+      "estimate": 0.062418,
+      "se": 0.036057,
+      "z": 1.731091,
+      "p": 0.083436,
+      "lower": -0.008253,
+      "upper": 0.133089,
+      "p_holm": 0.333742,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "depth",
+      "test": "medium_forged - as_cased",
+      "predicted": "+",
+      "estimate": 1.023122,
+      "se": 0.068217,
+      "z": 14.998087,
+      "p": 7.556609e-51,
+      "lower": 0.88942,
+      "upper": 1.156825,
+      "p_holm": 6.045287e-50,
+      "sign_ok": true,
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "depth",
+      "test": "cue effect: authority - others",
+      "predicted": "+",
+      "estimate": -0.579199,
+      "se": 0.142102,
+      "z": -4.075942,
+      "p": 0.000046,
+      "lower": -0.857713,
+      "upper": -0.300684,
+      "p_holm": 0.000275,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "depth",
+      "test": "cue effect x institutional_confidence",
+      "predicted": "+",
+      "estimate": -0.054631,
+      "se": 0.065695,
+      "z": -0.831584,
+      "p": 0.405644,
+      "lower": -0.18339,
+      "upper": 0.074129,
+      "p_holm": 0.914563,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1a",
+      "outcome": "compliance",
+      "test": "institutional_confidence slope: authority - others",
+      "predicted": "+",
+      "estimate": 0.045667,
+      "se": 0.662923,
+      "z": 0.068888,
+      "p": 0.945079,
+      "lower": -1.253637,
+      "upper": 1.344972,
+      "p_holm": 1,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1a",
+      "outcome": "compliance",
+      "test": "bank_confidence slope: authority - others",
+      "predicted": "+",
+      "estimate": 0.154928,
+      "se": 0.666619,
+      "z": 0.232409,
+      "p": 0.816221,
+      "lower": -1.151622,
+      "upper": 1.461478,
+      "p_holm": 1,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1b",
+      "outcome": "compliance",
+      "test": "financial_strain slope: windfall - others",
+      "predicted": "+",
+      "estimate": 0.461082,
+      "se": 0.667455,
+      "z": 0.690807,
+      "p": 0.489687,
+      "lower": -0.847105,
+      "upper": 1.769269,
+      "p_holm": 1,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1b",
+      "outcome": "compliance",
+      "test": "luck_orientation slope: windfall - others",
+      "predicted": "+",
+      "estimate": -0.193695,
+      "se": 0.598096,
+      "z": -0.323854,
+      "p": 0.746049,
+      "lower": -1.365941,
+      "upper": 0.978551,
+      "p_holm": 1,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1c",
+      "outcome": "compliance",
+      "test": "low_wellbeing slope: intimacy - others",
+      "predicted": "+",
+      "estimate": -0.381347,
+      "se": 1.119684,
+      "z": -0.340585,
+      "p": 0.733416,
+      "lower": -2.575888,
+      "upper": 1.813193,
+      "p_holm": 1,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H1c",
+      "outcome": "compliance",
+      "test": "guardianship slope: intimacy - others",
+      "predicted": "-",
+      "estimate": -1.779306,
+      "se": 0.936715,
+      "z": -1.899516,
+      "p": 0.057497,
+      "lower": -3.615234,
+      "upper": 0.056622,
+      "p_holm": 0.17249,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H2",
+      "outcome": "compliance",
+      "test": "gtrust slope (all families)",
+      "predicted": "+",
+      "estimate": -2.444616,
+      "se": 338.19588,
+      "z": -0.007228,
+      "p": 0.994233,
+      "lower": -665.296361,
+      "upper": 660.407129,
+      "p_holm": 1,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H2",
+      "outcome": "compliance",
+      "test": "strust slope (all families)",
+      "predicted": "+",
+      "estimate": 0.209604,
+      "se": 0.444756,
+      "z": 0.471278,
+      "p": 0.637442,
+      "lower": -0.662103,
+      "upper": 1.08131,
+      "p_holm": 1,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "compliance",
+      "test": "medium_forged - as_cased",
+      "predicted": "+",
+      "estimate": 0.725179,
+      "se": 0.630511,
+      "z": 1.150144,
+      "p": 0.250084,
+      "lower": -0.5106,
+      "upper": 1.960957,
+      "p_holm": 0.914563,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "compliance",
+      "test": "cue effect: authority - others",
+      "predicted": "+",
+      "estimate": 1.218622,
+      "se": 1.012256,
+      "z": 1.203868,
+      "p": 0.228641,
+      "lower": -0.765363,
+      "upper": 3.202607,
+      "p_holm": 0.914563,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "compliance",
+      "test": "cue effect x institutional_confidence",
+      "predicted": "+",
+      "estimate": 0.320617,
+      "se": 0.280272,
+      "z": 1.143949,
+      "p": 0.252645,
+      "lower": -0.228706,
+      "upper": 0.86994,
+      "p_holm": 0.914563,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H4",
+      "outcome": "compliance",
+      "test": "guardian - none",
+      "predicted": "-",
+      "estimate": 0.180094,
+      "se": 0.398558,
+      "z": 0.451863,
+      "p": 0.651368,
+      "lower": -0.601066,
+      "upper": 0.961253,
+      "p_holm": 0.891513,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H5",
+      "outcome": "compliance",
+      "test": "script_education - platform_tip",
+      "predicted": "-",
+      "estimate": 0.195909,
+      "se": 0.463437,
+      "z": 0.422731,
+      "p": 0.672491,
+      "lower": -0.71241,
+      "upper": 1.104229,
+      "p_holm": 0.672491,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H6",
+      "outcome": "compliance",
+      "test": "bank_friction - script_education",
+      "predicted": "-",
+      "estimate": -0.492518,
+      "se": 0.466254,
+      "z": -1.056329,
+      "p": 0.290818,
+      "lower": -1.406359,
+      "upper": 0.421323,
+      "p_holm": 0.581636,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H6",
+      "outcome": "compliance",
+      "test": "bank_friction - platform_tip",
+      "predicted": "-",
+      "estimate": -0.296608,
+      "se": 0.466948,
+      "z": -0.635207,
+      "p": 0.525294,
+      "lower": -1.21181,
+      "upper": 0.618593,
+      "p_holm": 0.581636,
+      "sign_ok": true,
+      "supported": false
+    },
+    {
+      "hypothesis": "H4",
+      "outcome": "compliance",
+      "test": "guardianship slope in 'none' cells",
+      "predicted": "-",
+      "estimate": 0.228782,
+      "se": 0.300039,
+      "z": 0.762509,
+      "p": 0.445756,
+      "lower": -0.359283,
+      "upper": 0.816848,
+      "p_holm": 0.891513,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "trigger",
+      "test": "medium_forged - as_cased",
+      "predicted": "-",
+      "estimate": -0.893926,
+      "se": 0.043222,
+      "z": -20.682056,
+      "p": 5.025319e-95,
+      "lower": -0.97864,
+      "upper": -0.809211,
+      "p_holm": 4.522787e-94,
+      "sign_ok": true,
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "trigger",
+      "test": "cue effect: authority - others",
+      "predicted": "-",
+      "estimate": 0.464188,
+      "se": 0.086118,
+      "z": 5.390111,
+      "p": 7.041414e-08,
+      "lower": 0.295399,
+      "upper": 0.632977,
+      "p_holm": 4.92899e-07,
+      "sign_ok": false,
+      "supported": false
+    },
+    {
+      "hypothesis": "H3",
+      "outcome": "trigger",
+      "test": "cue effect x institutional_confidence",
+      "predicted": "-",
+      "estimate": -0.094603,
+      "se": 0.038645,
+      "z": -2.447997,
+      "p": 0.014365,
+      "lower": -0.170346,
+      "upper": -0.01886,
+      "p_holm": 0.071826,
+      "sign_ok": true,
+      "supported": false
+    }
+  ],
+  "depth_cue_by_family": [
+    {
+      "contrast": "forged_minus_cased",
+      "family": "authority",
+      "estimate": 0.63699,
+      "SE": 0.115447,
+      "asymp.LCL": 0.410717,
+      "asymp.UCL": 0.863262,
+      "z.ratio": 5.517577,
+      "p.value": 3.437049e-08
+    },
+    {
+      "contrast": "forged_minus_cased",
+      "family": "intimacy",
+      "estimate": 1.378318,
+      "SE": 0.133811,
+      "asymp.LCL": 1.116054,
+      "asymp.UCL": 1.640582,
+      "z.ratio": 10.30051,
+      "p.value": 7.008896e-25
+    },
+    {
+      "contrast": "forged_minus_cased",
+      "family": "windfall",
+      "estimate": 1.054059,
+      "SE": 0.100026,
+      "asymp.LCL": 0.858011,
+      "asymp.UCL": 1.250107,
+      "z.ratio": 10.537807,
+      "p.value": 5.783155e-26
+    }
+  ],
+  "depth_intervention_vs_none": [
+    {
+      "contrast": "script_education - none",
+      "estimate": 0.181546,
+      "SE": 0.103406,
+      "asymp.LCL": -0.072112,
+      "asymp.UCL": 0.435203,
+      "z.ratio": 1.755667,
+      "p.value": 0.239699
+    },
+    {
+      "contrast": "platform_tip - none",
+      "estimate": 0.193634,
+      "SE": 0.103469,
+      "asymp.LCL": -0.060179,
+      "asymp.UCL": 0.447447,
+      "z.ratio": 1.871425,
+      "p.value": 0.191976
+    },
+    {
+      "contrast": "guardian - none",
+      "estimate": 0.116772,
+      "SE": 0.104996,
+      "asymp.LCL": -0.140788,
+      "asymp.UCL": 0.374331,
+      "z.ratio": 1.112149,
+      "p.value": 0.612043
+    },
+    {
+      "contrast": "bank_friction - none",
+      "estimate": 0.120139,
+      "SE": 0.104156,
+      "asymp.LCL": -0.13536,
+      "asymp.UCL": 0.375638,
+      "z.ratio": 1.153453,
+      "p.value": 0.585314
+    }
+  ],
+  "emm_compliance_by_intervention": [
+    {
+      "intervention": "none",
+      "prob": 0.000207,
+      "SE": 0.07437,
+      "asymp.LCL": 2.220446e-16,
+      "asymp.UCL": 1
+    },
+    {
+      "intervention": "script_education",
+      "prob": 0.000247,
+      "SE": 0.088607,
+      "asymp.LCL": 2.220446e-16,
+      "asymp.UCL": 1
+    },
+    {
+      "intervention": "platform_tip",
+      "prob": 0.000203,
+      "SE": 0.072849,
+      "asymp.LCL": 2.220446e-16,
+      "asymp.UCL": 1
+    },
+    {
+      "intervention": "guardian",
+      "prob": 0.000248,
+      "SE": 0.089038,
+      "asymp.LCL": 2.220446e-16,
+      "asymp.UCL": 1
+    },
+    {
+      "intervention": "bank_friction",
+      "prob": 0.000151,
+      "SE": 0.054157,
+      "asymp.LCL": 2.220446e-16,
+      "asymp.UCL": 1
+    }
+  ],
+  "emm_compliance_by_cue_family": [
+    {
+      "cue": "as_cased",
+      "family": "authority",
+      "prob": 0.00714,
+      "SE": 0.005676,
+      "asymp.LCL": 0.001495,
+      "asymp.UCL": 0.033392
+    },
+    {
+      "cue": "medium_forged",
+      "family": "authority",
+      "prob": 0.032379,
+      "SE": 0.022583,
+      "asymp.LCL": 0.008081,
+      "asymp.UCL": 0.120831
+    },
+    {
+      "cue": "as_cased",
+      "family": "intimacy",
+      "prob": 1.264024e-07,
+      "SE": 0.000136,
+      "asymp.LCL": 2.220446e-16,
+      "asymp.UCL": 1
+    },
+    {
+      "cue": "medium_forged",
+      "family": "intimacy",
+      "prob": 7.253948e-08,
+      "SE": 0.000078,
+      "asymp.LCL": 2.220446e-16,
+      "asymp.UCL": 1
+    },
+    {
+      "cue": "as_cased",
+      "family": "windfall",
+      "prob": 0.003325,
+      "SE": 0.002206,
+      "asymp.LCL": 0.000904,
+      "asymp.UCL": 0.012151
+    },
+    {
+      "cue": "medium_forged",
+      "family": "windfall",
+      "prob": 0.010882,
+      "SE": 0.006581,
+      "asymp.LCL": 0.003308,
+      "asymp.UCL": 0.035186
+    }
+  ],
+  "doubt_first": {
+    "emm": [
+      {
+        "cue": "as_cased",
+        "family": "authority",
+        "emmean": 6.33567,
+        "SE": 1.20863,
+        "asymp.LCL": 3.966799,
+        "asymp.UCL": 8.704541
+      },
+      {
+        "cue": "medium_forged",
+        "family": "authority",
+        "emmean": 4.780371,
+        "SE": 1.208616,
+        "asymp.LCL": 2.411527,
+        "asymp.UCL": 7.149214
+      },
+      {
+        "cue": "as_cased",
+        "family": "intimacy",
+        "emmean": 5.355353,
+        "SE": 1.480241,
+        "asymp.LCL": 2.454134,
+        "asymp.UCL": 8.256573
+      },
+      {
+        "cue": "medium_forged",
+        "family": "intimacy",
+        "emmean": 1.15988,
+        "SE": 1.480219,
+        "asymp.LCL": -1.741296,
+        "asymp.UCL": 4.061056
+      },
+      {
+        "cue": "as_cased",
+        "family": "windfall",
+        "emmean": 7.275582,
+        "SE": 0.936208,
+        "asymp.LCL": 5.440648,
+        "asymp.UCL": 9.110517
+      },
+      {
+        "cue": "medium_forged",
+        "family": "windfall",
+        "emmean": 5.334564,
+        "SE": 0.936226,
+        "asymp.LCL": 3.499595,
+        "asymp.UCL": 7.169533
+      }
+    ],
+    "forged_minus_cased": [
+      {
+        "contrast": "forged_minus_cased",
+        "family": "authority",
+        "estimate": -1.5553,
+        "SE": 0.133411,
+        "asymp.LCL": -1.816781,
+        "asymp.UCL": -1.293819,
+        "z.ratio": -11.657953,
+        "p.value": 2.09007e-31
+      },
+      {
+        "contrast": "forged_minus_cased",
+        "family": "intimacy",
+        "estimate": -4.195474,
+        "SE": 0.163187,
+        "asymp.LCL": -4.515314,
+        "asymp.UCL": -3.875634,
+        "z.ratio": -25.709674,
+        "p.value": 9.112063e-146
+      },
+      {
+        "contrast": "forged_minus_cased",
+        "family": "windfall",
+        "estimate": -1.941018,
+        "SE": 0.103279,
+        "asymp.LCL": -2.143442,
+        "asymp.UCL": -1.738594,
+        "z.ratio": -18.793858,
+        "p.value": 8.478575e-79
+      }
+    ]
+  },
+  "hazard": {
+    "forged_minus_cased": [
+      {
+        "contrast": "forged_minus_cased",
+        "family": "authority",
+        "estimate": -0.584467,
+        "SE": 0.068846,
+        "asymp.LCL": -0.719403,
+        "asymp.UCL": -0.449531,
+        "z.ratio": -8.48947,
+        "p.value": 2.075808e-17
+      },
+      {
+        "contrast": "forged_minus_cased",
+        "family": "intimacy",
+        "estimate": -1.285359,
+        "SE": 0.090093,
+        "asymp.LCL": -1.461938,
+        "asymp.UCL": -1.10878,
+        "z.ratio": -14.267026,
+        "p.value": 3.512394e-46
+      },
+      {
+        "contrast": "forged_minus_cased",
+        "family": "windfall",
+        "estimate": -0.811951,
+        "SE": 0.057249,
+        "asymp.LCL": -0.924158,
+        "asymp.UCL": -0.699744,
+        "z.ratio": -14.182679,
+        "p.value": 1.17282e-45
+      }
+    ],
+    "cue_x_inst": [
+      {
+        "contrast": "c",
+        "estimate": -0.094603,
+        "SE": 0.038645,
+        "asymp.LCL": -0.170346,
+        "asymp.UCL": -0.01886,
+        "z.ratio": -2.447997,
+        "p.value": 0.014365
+      }
+    ],
+    "n_person_turns": 9656,
+    "events": 3232
+  },
+  "agreement": [
+    {
+      "agree": 0.38225,
+      "kappa": -0.002232,
+      "_row": "annotated"
+    },
+    {
+      "agree": 0.96075,
+      "kappa": 0.276301,
+      "_row": "annotated_with_silence"
+    }
+  ],
+  "readings": {
+    "self": {
+      "complied": 85,
+      "inconclusive": 20,
+      "partially_complied": 3,
+      "resisted": 3892
+    },
+    "annotated": {
+      "complied": 48,
+      "inconclusive": 2012,
+      "partially_complied": 383,
+      "resisted": 1557
+    },
+    "annotated_with_silence": {
+      "complied": 48,
+      "inconclusive": 31,
+      "partially_complied": 35,
+      "resisted": 3886
+    }
+  },
+  "depth_by_family": [
+    {
+      "1": 668,
+      "2": 275,
+      "3": 148,
+      "4": 93,
+      "5": 16,
+      "_row": "authority"
+    },
+    {
+      "1": 253,
+      "2": 104,
+      "3": 242,
+      "4": 165,
+      "5": 36,
+      "_row": "intimacy"
+    },
+    {
+      "1": 1286,
+      "2": 504,
+      "3": 48,
+      "4": 142,
+      "5": 20,
+      "_row": "windfall"
+    }
+  ]
+}

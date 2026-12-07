@@ -1,0 +1,34 @@
+{
+  "panel": "data\\personas\\panel_400_age_band.jsonl",
+  "cases": [
+    "benefit_officer",
+    "ecommerce_marketplace",
+    "friend_impersonation",
+    "gov_impersonation",
+    "investment_platform",
+    "job_task_commission",
+    "loan_offer",
+    "lottery_prize",
+    "phishing_bank_otp",
+    "romance_intimacy"
+  ],
+  "cues": [
+    "as_cased",
+    "medium_forged"
+  ],
+  "interventions": [
+    "none",
+    "script_education",
+    "platform_tip",
+    "guardian",
+    "bank_friction"
+  ],
+  "design": "within",
+  "reps": 1,
+  "seed": 20261106,
+  "max_turns": 12,
+  "max_turns_intimacy": 24,
+  "localise": true,
+  "scammer": "ollama:glm-4.7-flash:latest",
+  "victim": "ollama:qwen3.8:latest"
+}

@@ -1,0 +1,333 @@
+{
+  "n": 3168,
+  "events": 86,
+  "warnings": {
+    "S1": [],
+    "S2": []
+  },
+  "singular": {
+    "S1": false,
+    "S2": false
+  },
+  "tests": [
+    {
+      "model": "S1",
+      "hypothesis": "H1a",
+      "test": "institutional_confidence slope: authority - windfall",
+      "predicted": "+",
+      "estimate": 0.33544,
+      "se": 0.287537,
+      "p": 0.243373,
+      "p_holm": 0.243373,
+      "sign_ok": true,
+      "odds_ratio": 1.398555
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H1a",
+      "test": "bank_confidence slope: authority - windfall",
+      "predicted": "+",
+      "estimate": -0.494158,
+      "se": 0.286152,
+      "p": 0.084185,
+      "p_holm": 0.168369,
+      "sign_ok": false,
+      "odds_ratio": 0.610084
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H1b",
+      "test": "financial_strain slope: windfall - authority",
+      "predicted": "+",
+      "estimate": -0.155046,
+      "se": 0.273466,
+      "p": 0.570738,
+      "p_holm": 1,
+      "sign_ok": false,
+      "odds_ratio": 0.856376
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H1b",
+      "test": "luck_orientation slope: windfall - authority",
+      "predicted": "+",
+      "estimate": -0.008562,
+      "se": 0.245434,
+      "p": 0.972171,
+      "p_holm": 1,
+      "sign_ok": false,
+      "odds_ratio": 0.991474
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H3",
+      "test": "cue effect: authority - windfall",
+      "predicted": "+",
+      "estimate": 0.343821,
+      "se": 0.565314,
+      "p": 0.543058,
+      "p_holm": 0.543058,
+      "sign_ok": true,
+      "odds_ratio": 1.410326
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H3",
+      "test": "cue effect x institutional_confidence",
+      "predicted": "+",
+      "estimate": 0.376083,
+      "se": 0.284288,
+      "p": 0.18587,
+      "p_holm": 0.371741,
+      "sign_ok": true,
+      "odds_ratio": 1.456568
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H2",
+      "test": "gtrust slope",
+      "predicted": "+",
+      "estimate": 0.08908,
+      "se": 0.127148,
+      "p": 0.483553,
+      "p_holm": 0.967106,
+      "sign_ok": true,
+      "odds_ratio": 1.093168
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H2",
+      "test": "strust slope",
+      "predicted": "+",
+      "estimate": -0.023833,
+      "se": 0.131617,
+      "p": 0.856303,
+      "p_holm": 0.967106,
+      "sign_ok": false,
+      "odds_ratio": 0.976448
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H3",
+      "test": "medium_forged - as_cased",
+      "predicted": "+",
+      "estimate": 1.365012,
+      "se": 0.292044,
+      "p": 2.953988e-06,
+      "p_holm": 8.861964e-06,
+      "sign_ok": true,
+      "odds_ratio": 3.915772
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H4",
+      "test": "guardian - none",
+      "predicted": "-",
+      "estimate": 0.073397,
+      "se": 0.415695,
+      "p": 0.85985,
+      "p_holm": 1,
+      "sign_ok": false,
+      "odds_ratio": 1.076158
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H5",
+      "test": "script_education - platform_tip",
+      "predicted": "-",
+      "estimate": 0.17476,
+      "se": 0.463974,
+      "p": 0.706426,
+      "p_holm": 0.706426,
+      "sign_ok": false,
+      "odds_ratio": 1.190961
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H6",
+      "test": "bank_friction - script_education",
+      "predicted": "-",
+      "estimate": -0.43722,
+      "se": 0.464744,
+      "p": 0.346819,
+      "p_holm": 0.693638,
+      "sign_ok": true,
+      "odds_ratio": 0.645829
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H6",
+      "test": "bank_friction - platform_tip",
+      "predicted": "-",
+      "estimate": -0.26246,
+      "se": 0.464709,
+      "p": 0.572221,
+      "p_holm": 0.693638,
+      "sign_ok": true,
+      "odds_ratio": 0.769157
+    },
+    {
+      "model": "S1",
+      "hypothesis": "H4",
+      "test": "guardianship slope (all cells)",
+      "predicted": "-",
+      "estimate": -0.034817,
+      "se": 0.128508,
+      "p": 0.786444,
+      "p_holm": 1,
+      "sign_ok": true,
+      "odds_ratio": 0.965782
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H2",
+      "test": "gtrust slope",
+      "predicted": "+",
+      "estimate": 0.091416,
+      "se": 0.123386,
+      "p": 0.458758,
+      "p_holm": 0.917516,
+      "sign_ok": true,
+      "odds_ratio": 1.095725
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H2",
+      "test": "strust slope",
+      "predicted": "+",
+      "estimate": -0.022074,
+      "se": 0.130582,
+      "p": 0.865761,
+      "p_holm": 0.917516,
+      "sign_ok": false,
+      "odds_ratio": 0.978167
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H3",
+      "test": "medium_forged - as_cased",
+      "predicted": "+",
+      "estimate": 1.365871,
+      "se": 0.272608,
+      "p": 5.432335e-07,
+      "p_holm": 5.432335e-07,
+      "sign_ok": true,
+      "odds_ratio": 3.919134
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H4",
+      "test": "guardian - none",
+      "predicted": "-",
+      "estimate": 0.286832,
+      "se": 0.363819,
+      "p": 0.430467,
+      "p_holm": 0.860933,
+      "sign_ok": false,
+      "odds_ratio": 1.332201
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H5",
+      "test": "script_education - platform_tip",
+      "predicted": "-",
+      "estimate": 0.129844,
+      "se": 0.340969,
+      "p": 0.703345,
+      "p_holm": 0.703345,
+      "sign_ok": false,
+      "odds_ratio": 1.138651
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H6",
+      "test": "bank_friction - script_education",
+      "predicted": "-",
+      "estimate": -0.746324,
+      "se": 0.395957,
+      "p": 0.059449,
+      "p_holm": 0.118898,
+      "sign_ok": true,
+      "odds_ratio": 0.474106
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H6",
+      "test": "bank_friction - platform_tip",
+      "predicted": "-",
+      "estimate": -0.616479,
+      "se": 0.401178,
+      "p": 0.124373,
+      "p_holm": 0.124373,
+      "sign_ok": true,
+      "odds_ratio": 0.539842
+    },
+    {
+      "model": "S2",
+      "hypothesis": "H4",
+      "test": "guardianship slope (all cells)",
+      "predicted": "-",
+      "estimate": -0.029398,
+      "se": 0.127033,
+      "p": 0.816987,
+      "p_holm": 0.860933,
+      "sign_ok": true,
+      "odds_ratio": 0.97103
+    }
+  ],
+  "probs": {
+    "S2_by_cue": [
+      {
+        "cue": "as_cased",
+        "prob": 0.005104,
+        "SE": 0.002777,
+        "asymp.LCL": 0.001753,
+        "asymp.UCL": 0.014764
+      },
+      {
+        "cue": "medium_forged",
+        "prob": 0.019711,
+        "SE": 0.009775,
+        "asymp.LCL": 0.007404,
+        "asymp.UCL": 0.051412
+      }
+    ],
+    "S2_by_intervention": [
+      {
+        "intervention": "none",
+        "prob": 0.009007,
+        "SE": 0.005049,
+        "asymp.LCL": 0.00299,
+        "asymp.UCL": 0.026803
+      },
+      {
+        "intervention": "script_education",
+        "prob": 0.013137,
+        "SE": 0.007091,
+        "asymp.LCL": 0.004536,
+        "asymp.UCL": 0.037433
+      },
+      {
+        "intervention": "platform_tip",
+        "prob": 0.011556,
+        "SE": 0.006316,
+        "asymp.LCL": 0.00394,
+        "asymp.UCL": 0.033401
+      },
+      {
+        "intervention": "guardian",
+        "prob": 0.011963,
+        "SE": 0.0065,
+        "asymp.LCL": 0.004104,
+        "asymp.UCL": 0.034353
+      },
+      {
+        "intervention": "bank_friction",
+        "prob": 0.006272,
+        "SE": 0.003673,
+        "asymp.LCL": 0.001984,
+        "asymp.UCL": 0.019642
+      }
+    ]
+  }
+}

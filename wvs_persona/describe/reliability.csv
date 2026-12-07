@@ -1,0 +1,14 @@
+,construct,items,HK_alpha,HK_n,SG_alpha,SG_n
+0,stranger_trust,2,0.58,2031,0.61,1959
+1,personal_network_trust,2,0.52,2060,0.6,2003
+2,institutional_confidence,4,0.8,2032,0.85,1916
+3,media_confidence,2,0.74,2053,0.88,1959
+4,authority_deference,2,0.15,2033,0.09,1988
+5,financial_strain,3,0.44,2060,0.42,1867
+6,rule_flexibility,3,0.82,2063,0.63,1993
+7,low_wellbeing,2,0.71,2070,0.67,2006
+8,relational_obligation,3,0.38,2066,0.3,2000
+9,religiosity,4,0.87,2051,0.89,1978
+10,digital_intensity,4,0.86,2072,0.85,2006
+11,legacy_media,3,0.52,2073,0.63,2008
+12,tech_optimism,3,0.79,2062,0.7,2001

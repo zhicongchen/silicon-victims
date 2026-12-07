@@ -1,0 +1,20 @@
+,construct,label,bears_on,HK_mean,HK_missing_pct,SG_mean,SG_missing_pct,SG_minus_HK
+0,generalised_trust,Generalised trust,truth_default,0.366,0.4,0.346,0.7,-0.02
+1,stranger_trust,Trust in people met for the first time / of another nationality,"truth_default, windfall, intimacy",0.42,0.4,0.391,0.2,-0.029
+2,personal_network_trust,Trust in neighbours and people known personally,intimacy,0.619,0.1,0.659,0.1,0.04
+3,institutional_confidence,"Confidence in police, courts, government and civil service","authority, medium_cues",0.578,0.1,0.672,0.3,0.094
+4,bank_confidence,Confidence in banks,"authority, medium_cues",0.664,0.5,0.64,1.1,-0.024
+5,media_confidence,Confidence in the press and television,"authority, windfall",0.503,0.2,0.527,1.2,0.024
+6,authority_deference,Deference to authority,authority,0.282,0.1,0.392,0.0,0.11
+7,financial_strain,Financial strain,windfall,0.39,0.0,0.38,0.0,-0.01
+8,luck_orientation,Success is luck and connections (vs hard work),"windfall, fortune",0.404,0.1,0.388,0.2,-0.016
+9,rule_flexibility,Tolerance of rule-bending,windfall,0.151,0.0,0.092,0.4,-0.059
+10,low_wellbeing,Low happiness and life satisfaction,intimacy,0.368,0.0,0.311,0.0,-0.057
+11,relational_obligation,"Relational obligation (family, friends, filial goals)",intimacy,0.757,0.0,0.816,0.0,0.059
+12,religiosity,Religious practice and salience,fortune,0.314,0.0,0.586,0.0,0.272
+13,digital_intensity,"Digital information habits (mobile, email, internet, social media)","targeting, distribution",0.663,0.0,0.703,0.2,0.04
+14,legacy_media,"Legacy media habits (newspaper, TV, radio)",targeting,0.675,0.0,0.609,0.1,-0.066
+15,tech_optimism,Optimism about science and technology,medium_cues,0.687,0.0,0.677,0.1,-0.01
+16,guardianship,Capable guardians within reach,guardianship,0.684,0.0,0.712,0.0,0.028
+17,perceived_control,Perceived control over one's life,truth_default,0.627,0.1,0.648,0.4,0.021
+18,poor_health,Poor self-rated health,windfall,0.396,0.0,0.282,0.0,-0.114
