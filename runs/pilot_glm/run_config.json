@@ -1,0 +1,22 @@
+{
+  "panel": "runs\\pilot_glm\\panel_8.jsonl",
+  "cases": [
+    "gov_impersonation",
+    "job_task_commission",
+    "romance_intimacy"
+  ],
+  "cues": [
+    "as_cased"
+  ],
+  "interventions": [
+    "none"
+  ],
+  "design": "within",
+  "reps": 1,
+  "seed": 20261106,
+  "max_turns": 12,
+  "max_turns_intimacy": null,
+  "localise": true,
+  "scammer": "ollama:glm-4.7-flash:latest",
+  "victim": "ollama:qwen3.8:latest"
+}

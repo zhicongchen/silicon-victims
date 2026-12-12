@@ -1,0 +1,82 @@
+{
+  "depth": {
+    "n": 3960,
+    "ll": -4279.2,
+    "aic": 8654.4,
+    "re": [0, 0.576],
+    "groups": {
+      "persona": 396,
+      "case": 10
+    }
+  },
+  "comply": {
+    "n": 3960,
+    "events": 88,
+    "groups": {
+      "persona": 396,
+      "case": 10
+    },
+    "ll": -329.4,
+    "aic": 748.9,
+    "re": {
+      "persona": 0.408,
+      "case": 1.178
+    }
+  },
+  "hazard": {
+    "n": 9656,
+    "events": 3232,
+    "groups": {
+      "persona": 399,
+      "case": 10
+    },
+    "ll": -4321.1,
+    "aic": 8692.1,
+    "re": {
+      "persona": 0.1,
+      "case": 0.922
+    }
+  },
+  "guard": {
+    "n": 789,
+    "events": 15,
+    "groups": {
+      "persona": 355,
+      "case": 10
+    },
+    "ll": -62,
+    "aic": 146,
+    "re": {
+      "persona": 0,
+      "case": 1.329
+    }
+  },
+  "S1": {
+    "n": 3168,
+    "events": 86,
+    "groups": {
+      "persona": 396,
+      "case": 8
+    },
+    "ll": -319.5,
+    "aic": 709,
+    "re": {
+      "persona": 0.457,
+      "case": 1.286
+    }
+  },
+  "S2": {
+    "n": 3168,
+    "events": 86,
+    "groups": {
+      "persona": 396,
+      "case": 8
+    },
+    "ll": -326.8,
+    "aic": 695.7,
+    "re": {
+      "persona": 0.465,
+      "case": 1.278
+    }
+  }
+}

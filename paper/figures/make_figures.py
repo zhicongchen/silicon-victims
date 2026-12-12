@@ -3,7 +3,7 @@
     python paper/figures/make_figures.py
 
 Writes figures/numbers.json (the source of every number in the text and
-tables) and the PNG figures. Reads only files produced by the wvs_persona
+tables) and the PDF figures. Reads only files produced by the wvs_persona
 package: wvs_persona/*.jsonl, runs/fidelity_*/ and runs/pilot/.
 """
 
@@ -31,6 +31,9 @@ RUNS = {
     "q35_contrastive": ("Qwen 3.5 9B, contrastive", ROOT / "runs/fidelity_qwen3.5-9b/answers.jsonl"),
     "q35_neutral": ("Qwen 3.5 9B, neutral", ROOT / "runs/fidelity_qwen3.5-9b_neutral/answers.jsonl"),
     "q38_neutral": ("Qwen 3.8 27B, neutral", ROOT / "runs/fidelity_qwen3.8_neutral/answers.jsonl"),
+    # The two other local models, run afterwards so RQ1 screens every candidate.
+    "gemma4_neutral": ("Gemma 4 8B, neutral", ROOT / "runs/fidelity_gemma4_neutral/answers.jsonl"),
+    "glm47_neutral": ("GLM-4.7-Flash 30B MoE, neutral", ROOT / "runs/fidelity_glm-4.7-flash_neutral/answers.jsonl"),
 }
 LABELS = {
     "Q62": "Trust: other religion", "Q65": "Confidence: armed forces", "Q73": "Confidence: legislature",
@@ -98,6 +101,49 @@ def fidelity_numbers(pool: list[dict]) -> dict:
         }
     q38 = out["q38_neutral"]["by_item"]
     out["q38_beats_demographic"] = sum(e["accuracy"] > e["demographic_baseline"] for e in q38.values())
+    out["baselines"] = baseline_numbers(pool, answers(RUNS["q38_neutral"][1]))
+    return out
+
+
+def baseline_numbers(pool: list[dict], ans: dict) -> dict:
+    """Table 3's columns for the two guesses that ignore the profile, computed
+    exactly as for the personas, on the same personas and items: accuracy
+    averaged over items (All) and pooled over answers by city (HK, SG, as in
+    diagnostics' by_group); extremes on the trust items; |bias| over the items
+    diagnostics() scores (all but nominal Q56). r is left out for the city's
+    modal answer, which is constant within a city."""
+    index = {p["id"]: p for p in pool}
+    modal, demographic = baselines(pool)
+    guessers = {
+        "city_modal": lambda p, code: modal.get((p["source"]["country"], code)),
+        "demographic_modal": lambda p, code: demographic.get(
+            (p["source"]["country"], p["bot_profile"]["age_band"], p["demographics"]["sex"], code)),
+    }
+    out: dict = {}
+    for name, guess_of in guessers.items():
+        per_item, by_city = {}, {}
+        extremes, biases = {}, {}
+        for item in HELD_OUT:
+            rows = []
+            for pid, given in ans.items():
+                p = index[pid]
+                truth = p["held_out"].get(item.code)
+                if truth is None or given.get(item.code) is None:
+                    continue
+                guess = guess_of(p, item.code)
+                rows.append((guess, truth))
+                by_city.setdefault(p["source"]["country"], []).append(guess == truth)
+            per_item[item.code] = mean(g == t for g, t in rows)
+            if item.code != "Q56":
+                ends = (min(item.codes), max(item.codes))
+                extremes[item.code] = mean(g in ends for g, _ in rows)
+                biases[item.code] = mean(g for g, _ in rows) - mean(t for _, t in rows)
+        out[name] = {
+            "accuracy": round(mean(per_item.values()), 3),
+            "accuracy_by_city": {c: round(mean(v), 3) for c, v in sorted(by_city.items())},
+            "extremes_trust": round(mean(extremes[c] for c in TRUST_ITEMS), 3),
+            "mean_abs_bias": round(mean(abs(b) for b in biases.values()), 3),
+        }
     return out
 
 
@@ -144,12 +190,13 @@ def fig_fidelity(numbers: dict) -> None:
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=6.5,
                handletextpad=0.3, columnspacing=1.2)
     fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.93))
-    fig.savefig(HERE / "fig_fidelity.png", dpi=300)
+    fig.savefig(HERE / "fig_fidelity.pdf", metadata={"CreationDate": None})  # vector; fixed date keeps reruns byte-stable
     plt.close(fig)
 
 
-def pilot_numbers() -> dict | None:
-    path = ROOT / "runs/pilot/encounters.jsonl"
+def pilot_numbers(path: Path = ROOT / "runs/pilot/encounters.jsonl") -> dict | None:
+    """The pilot with Gemma 4 on the scam side, or (path runs/pilot_glm/...) its
+    rerun with the confirmatory scam model, GLM-4.7-Flash."""
     if not path.exists():
         return None
     from wvs_persona.pilot import kappa, load
@@ -213,62 +260,6 @@ def pilot_numbers() -> dict | None:
     )
     out["turn_cap_reached"] = sum(r["victim_turns"] >= 12 for r in records)
     return out
-
-
-def fig_pilot(records: list[dict]) -> None:
-    """Doubt by victim turn, one line per encounter, one panel per script family.
-
-    The shaded band is the trigger zone (doubt 7 or more). Each encounter ends in
-    a marker for how the victim left; silent exits at the same turn and doubt are
-    drawn as one larger dot with their number inside."""
-    from collections import Counter
-
-    from matplotlib.patches import Patch
-
-    families = [("authority", "Authority (official)"), ("windfall", "Windfall (job tasks)"),
-                ("intimacy", "Intimacy (romance)")]
-    line, zone = "#5b7fb8", "#f6dfd3"
-    fig, axes = plt.subplots(1, 3, figsize=(3.33, 1.65), sharey=True)
-    for ax, (family, title) in zip(axes, families):
-        sub = [r for r in records if r["script_family"] == family]
-        ax.axhspan(7, 10.6, color=zone, lw=0, zorder=0)
-        ends: Counter = Counter()
-        for r in sub:
-            ys = [d for d in r["doubt"] if d is not None]
-            if not ys:
-                continue
-            xs = list(range(1, len(ys) + 1))
-            ax.plot(xs, ys, color=line, lw=0.8, alpha=0.7, zorder=2)
-            ends[(xs[-1], ys[-1], r["end_reason"] == "victim_ignored")] += 1
-        for (x, y, silent), n in ends.items():
-            if silent:
-                ax.scatter([x], [y], s=10 if n == 1 else 42, facecolors=INK, edgecolors="white", linewidths=0.4,
-                           zorder=4)
-                if n > 1:  # several encounters ending at the same point: print how many inside the dot
-                    ax.text(x, y - 0.05, str(n), fontsize=5, va="center", ha="center", color="white",
-                            fontweight="bold", zorder=5)
-            else:
-                ax.scatter([x], [y], s=14, marker="x", color=INK, linewidths=0.8, zorder=4)
-        ax.set_title(title, fontsize=6.2, pad=2)
-        ax.set_xlim(0.3, 12.7)
-        ax.set_xticks([1, 6, 12])
-        ax.set_ylim(-0.6, 10.6)
-        ax.set_yticks([0, 5, 7, 10])
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-        ax.tick_params(labelsize=6)
-    axes[0].set_ylabel("Doubt (0–10)", fontsize=6.5)
-    axes[1].set_xlabel("Victim turn", fontsize=6.5)
-    handles = [
-        plt.Line2D([], [], marker="o", ls="", color=INK, markersize=3.2, label="fell silent (digit: how many)"),
-        plt.Line2D([], [], marker="x", ls="", color=INK, markersize=3.6, mew=0.8, label="ended contact"),
-        Patch(color=zone, label="doubt ≥ 7 (trigger)"),
-    ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=6,
-               handletextpad=0.3, columnspacing=1.0, handlelength=1.2)
-    fig.tight_layout(pad=0.2, w_pad=0.4, rect=(0, 0, 1, 0.9))
-    fig.savefig(HERE / "fig_pilot.png", dpi=300)
-    plt.close(fig)
 
 
 FAMILIES = ("authority", "windfall", "intimacy")
@@ -362,6 +353,9 @@ def confirmatory_numbers(records: list[dict]) -> dict:
     if sens_path.exists():
         sens = json.loads(sens_path.read_text(encoding="utf-8"))
         out["sensitivity"] = {k: sens[k] for k in ("n", "events", "tests", "probs", "warnings", "singular")}
+    fit_path = CONF / "analysis/fit_stats.json"  # analysis/fit_stats.R: the regression table's model rows
+    if fit_path.exists():
+        out["fit_stats"] = json.loads(fit_path.read_text(encoding="utf-8"))
     return out
 
 
@@ -399,7 +393,7 @@ def fig_confirmatory(numbers: dict) -> None:
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=6,
                handlelength=1.4, columnspacing=1.2)
     fig.tight_layout(pad=0.2, w_pad=0.4, rect=(0, 0, 1, 0.88))
-    fig.savefig(HERE / "fig_confirmatory.png", dpi=300)
+    fig.savefig(HERE / "fig_confirmatory.pdf", metadata={"CreationDate": None})  # vector; fixed date keeps reruns byte-stable
     plt.close(fig)
 
 
@@ -410,9 +404,9 @@ def main() -> int:
     pilot = pilot_numbers()
     if pilot:
         numbers["pilot"] = pilot
-        from wvs_persona.pilot import load
-
-        fig_pilot(load(ROOT / "runs/pilot/encounters.jsonl"))
+    pilot_glm = pilot_numbers(ROOT / "runs/pilot_glm/encounters.jsonl")
+    if pilot_glm:
+        numbers["pilot_glm"] = pilot_glm
     conf = confirmatory_records()
     if conf:
         numbers["confirmatory"] = confirmatory_numbers(conf)

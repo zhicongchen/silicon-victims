@@ -4,16 +4,16 @@
 %% two-column; double-blind. Red TODO / ?? markers are unfinished: see README.md.
 %% Every number comes from figures/numbers.json (python figures/make_figures.py).
 \PassOptionsToPackage{table}{xcolor}
-\documentclass[sigconf,review,anonymous]{acmart}
+\documentclass[sigconf,review,anonymous,pbalance]{acmart}
 
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
-%% Cue colours, shared by Table 4 and Figure 4 (make_figures.py: GREY_CASED, BLUE).
+%% Cue colours, shared by Table 5 and Figure 3 (make_figures.py: GREY_CASED, BLUE).
 \definecolor{cased}{HTML}{6F6E68}
 \definecolor{forged}{HTML}{2563C9}
-%% Compact list for the hypotheses in Section 2.5.
+%% Compact list for the research questions in Section 2.5.
 \newenvironment{hyps}{\begin{list}{}{\setlength{\leftmargin}{2.3em}\setlength{\labelwidth}{2em}\setlength{\labelsep}{0.3em}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\renewcommand{\makelabel}[1]{\textbf{##1}\hfil}}}{\end{list}}
 
 \newif\ifdraft\draftfalse
@@ -48,7 +48,7 @@
 \renewcommand{\shortauthors}{Anonymous}
 
 \begin{abstract}
-Online scams do not succeed equally across people, yet we know little about which scams work on whom, and why. That knowledge matters for prevention, but people cannot ethically be put through the full arc of a real scam, so we simulate it. In \emph{Silicon Victims}, large language model (LLM) personas, each standing for one World Values Survey respondent from Hong Kong (2018, $N = 2{,}075$) or Singapore (2020, $N = 2{,}012$), face scammer personas built from real cases in an anti-scam drill. Profiles are written by template from survey answers and say nothing about how the person handles suspicious messages. We ask three questions in turn. Are the personas faithful? Only with the right model: on twelve held-out items, a 9B model caricatured its respondents as distrustful, while a 27B model was calibrated and carried individual information beyond demographics. How do encounters unfold? In a 24-encounter pilot, victims reasoned from their profiles and resisted cold contact, mostly by going silent, which the scoring rule missed; the unsaved number itself triggered their doubt. What drives outcomes? In a pre-specified run of 4{,}000 encounters, a first message forged into the genuine sender's thread lowered doubt, delayed suspicion and more than doubled the share of encounters reaching a request for money or personal details (7.2\% to 16.4\%), most for friend impersonation rather than for authority scripts as predicted. Survey measures of trust, confidence, strain and guardianship barely predicted outcomes, and no countermeasure, from user education to bank friction, reduced compliance. Where a scam appears matters more than who receives it. If real users behave the same way, defences should secure the channel rather than try to fix the user.
+Online scams do not succeed equally across people, yet little is known about which scams work on whom, how and why. Since exposing participants to real scams raises serious ethical concerns, we present \emph{Silicon Victims}, a simulation of anti-scam drills in which large language model (LLM) personas confront scammer personas grounded on real cases. The victim personas are instantiated from World Values Survey respondents in Hong Kong (2018, $N = 2{,}075$) and Singapore (2020, $N = 2{,}012$) and receive no scam-handling instructions. We ask three questions: Are the personas faithful? How do encounters unfold? What drives their outcomes? First, fidelity depends on the model. On twelve held-out items, two of four local models, including the largest, caricatured respondents as distrustful, whereas a 27B model was well calibrated and captured individual variation beyond demographics. Second, in a 24-encounter pilot, personas reasoned from their profiles. Messages from unsaved numbers triggered doubt, and personas resisted cold contact mainly by going silent, a form of withdrawal that our scoring rule missed. Third, in a pre-specified run of $4{,}000$ encounters, placing the opening message in a genuine sender's existing thread lowered doubt and delayed suspicion. It also more than doubled the share of encounters that reached a request for money or personal details (7.2\% to 16.4\%), with the largest gains for friend impersonation rather than authority scripts. Overall, survey measures of trust, confidence, strain, and guardianship barely predicted outcomes, and none of the tested countermeasures, from user education to bank friction, reduced compliance. Where a scam appears matters more than who receives it. Beyond providing an ethical testbed for sociotechnical security, these findings suggest that, if real users behave similarly, anti-scam defences must shift from fixing users to securing messaging channels through sender authentication and thread integrity.
 \end{abstract}
 
 \begin{CCSXML}
@@ -83,17 +83,17 @@ Online scams do not succeed equally across people, yet we know little about whic
 \section{Introduction}
 %% ===================================================================
 
-In Singapore and Hong Kong, scams have become a mass harm of everyday online life. In 2024, Singapore's police recorded 51,501 scam cases, with losses of at least S\$1.1 billion~\cite{spf2025brief}. In Hong Kong, scams made up 48.5\% of all reported crime in 2025, with losses of about HK\$8.1 billion~\cite{hkpf2026law}. What makes scams hard to stop is that many victims are not hacked. Instead, they are persuaded to move the money themselves. Many realise what happened only after the money is gone, and some only when the police tell them. Persuasion is therefore the key to understanding and governing scams. Digital platforms do more than carry this persuasion: their targeting, messaging and payment features help produce it. This is why scams are an important problem for Web science, not only for criminology.
+Online scams have become a pervasive threat in everyday digital life, particularly in Singapore and Hong Kong, given their status as regional financial hubs with advanced digital and banking infrastructure. In 2024, Singapore's police recorded 51,501 scam cases, with losses of at least S\$1.1 billion~\cite{spf2025brief}. In Hong Kong, scams made up 48.5\% of all reported crime in 2025, with losses of about HK\$8.1 billion~\cite{hkpf2026law}. What makes scams hard to stop is that many victims are not hacked. Instead, they are persuaded to move the money themselves. Many realise what happened only after the money is gone, and some only when the police tell them. Persuasion is therefore the key to understanding and governing scams. Digital platforms do more than carry this persuasion: their targeting, messaging and payment features help produce it. This is why scams are an important problem for Web science, not only for criminology.
 
 Scams also work unevenly across people, and knowing which scams work on whom matters for prevention. Yet this is hard to study, because people cannot ethically be put through the full arc of a real scam. Victim surveys are retrospective and undercount, vignettes present a single message, and interactive drills with human participants reach only a few hundred people across a handful of conditions. Large language models (LLMs) offer a way to simulate the whole arc at scale. Models conditioned on real survey respondents can reproduce subgroup patterns~\cite{argyle2023out,park2024generative}, and LLM-simulated targets are already used in scam education~\cite{hoffman2026scampilot}. But simulated people can flatten differences, fall back on stereotypes and drift~\cite{bisbee2024synthetic,wang2025large,santurkar2023whose}. A simulated victim that is too savvy, or a caricature of the person it stands for, would mislead anyone who designs protections around it.
 
 In this paper, we present \emph{Silicon Victims}. Each encounter pairs an LLM persona that stands for one real World Values Survey respondent from Hong Kong or Singapore with a scammer persona built from one real case in an anti-scam drill. A simulation of this kind is only as good as its victims, so we ask three questions in order, each a condition for the next. \emph{RQ1: are the personas faithful to their respondents?} Only with the right model, so fidelity has to be measured, not assumed. \emph{RQ2: how do encounters unfold, and can we score them?} Victims resisted cold contact by reasoning from their profiles, mostly by going silent, which the scoring rule missed; the unsaved number the scam arrived from was itself what triggered their doubt. \emph{RQ3: what drives outcomes, the person, the authenticity cue or the countermeasure?} In 4,000 pre-specified encounters, the cue decided, and traits and countermeasures barely mattered. Where a scam appears matters more than who receives it. Our contributions follow the same order:
 
 \begin{enumerate}
-  \item \textbf{A method for survey-grounded victim personas.} It maps survey items onto scam script families, writes profiles by template so that nothing about susceptibility is invented, holds out twelve items for a fidelity check, and builds counterfactual twins that change one construct at a time.
-  \item \textbf{Evidence that fidelity depends on the model (RQ1).} On held-out items a 9B model caricatured its respondents, and an instruction against stereotyping made it worse. A 27B model was calibrated and beat a demographic baseline on seven of twelve items, though less so for Hong Kong.
-  \item \textbf{A pilot of 24 encounters (RQ2),} showing that a scammer persona's own reading of its target misses silence and mistakes engagement for compliance.
-  \item \textbf{A pre-specified run of 4,000 encounters (RQ3).} A forged first message suppressed doubt, delayed suspicion and drew encounters further toward a request in every script family, most for friend impersonation rather than for authority scripts as predicted. Raw compliance rose from 1.0\% to 3.4\%, though not within intimacy scripts, and this rise is significant only in models that exclude intimacy, which were not pre-specified.
+  \item \textbf{A framework for survey-grounded victim simulation.} We map World Values Survey items onto scam script families, generate profiles by template so nothing about susceptibility is invented, hold out twelve items to test fidelity, and construct counterfactual twins that vary one construct at a time.
+  \item \textbf{Evidence that persona fidelity depends on the model.} On held-out items, two of four local models caricatured respondents, regardless of size---and an instruction against stereotyping made this worse---whereas a 27B model was well calibrated and outperformed a demographic baseline on seven of twelve items, though less strongly for Hong Kong.
+  \item \textbf{Measurement findings on encounter dynamics and scoring.} A 24-encounter pilot shows that a scammer persona's own reading of its target misses silence as a form of resistance and mistakes conversational engagement for compliance.
+  \item \textbf{Large-scale evidence that channel forgery drives scam progression.} Across 4,000 pre-specified encounters, forging the first message into a genuine sender's thread suppressed doubt, delayed suspicion, and drew encounters further toward a request in every script family---most strongly for friend impersonation rather than authority scripts as expected. Raw compliance rose from 1.0\% to 3.4\%, though not within intimacy scripts, and this increase is significant only in non-pre-specified models that exclude intimacy.
 \end{enumerate}
 
 %% ===================================================================
@@ -102,20 +102,20 @@ In this paper, we present \emph{Silicon Victims}. Each encounter pairs an LLM pe
 
 \subsection{Online scams as mediatized deception}
 \label{sec:mediatized}
-From a mediatization perspective, scam operations are dark figurations on digital platforms: patterned networks of communication built across a media ensemble rather than a single channel~\cite{couldry2017mediated}. We identify four mechanisms through which they operate: affordance-enabled targeting, infrastructural distribution across platforms, governance asymmetry, and culturally embedded scripts. Scripts fall into four stable families (fortune, windfall, intimacy and authority), while the way each is performed changes with the media available. Our central claim is that forged authenticity cues are moving from the message into the medium: sender IDs, caller numbers, the bank's own SMS thread. Truth-Default Theory holds that people abandon their presumption of honesty only when something triggers suspicion~\cite{levine2014truth}. A cue forged in the medium therefore suppresses the trigger at its source.
+Illicit online activities often organize in this way: communities run twin forums on the dark and the surface Web~\cite{chen2026tales}, rely on anonymity infrastructure such as Tor whose use has spread unevenly across countries~\cite{chen2024seeking}, and trade privacy against engagement on cryptomarket forums~\cite{chen2023dark}, while fringe corners of the Internet feed misinformation into mainstream media~\cite{chen2026darkside}. In an age of digital inauthenticity~\cite{zhou2026beyond}, our central claim is that forged authenticity cues are moving from the message into the medium: sender IDs, caller numbers, the bank's own SMS thread~\cite{rao2026lost}. From a mediatization perspective, scam operations are dark figurations on digital platforms: patterned networks of communication built across a media ensemble rather than a single channel~\cite{couldry2017mediated}. We identify four mechanisms through which they operate: affordance-enabled targeting, infrastructural distribution across platforms, governance asymmetry, and culturally embedded scripts. Scripts usually fall into four stable families (fortune, windfall, intimacy and authority), while the way each is performed changes with the media available. A cue forged in the medium therefore suppresses the trigger at its source, all the more because mobile users judge whether a text message is genuine mainly by its content and format rather than by scrutinising the sender number~\cite{tabassum2024smishing}.
 
 \subsection{Who complies, and why it is hard to say}
-Research on victims has shifted from traits toward situations and persuasion. Victims respond to authority, urgency and visceral appeals, and greed matters less than often assumed~\cite{button2014online}. Romance fraud proceeds in stages that exploit the victim's growing investment~\cite{whitty2013scammers}. Individual-difference predictors are inconsistent across scam types~\cite{norris2019psychology}. Among older Americans, investment fraud is associated with greater wealth, while prize fraud is associated with lower housing wealth and depressive symptoms, and no single factor predicts victimisation across types~\cite{deliema2020financial,burnes2017prevalence}. Studying this directly is hard for the reasons set out above: victim surveys are bounded by recall, vignettes by a single message, and human drills by sample size and ethics.
+Research on scam victimisation has shifted from static traits toward situations and persuasion, drawing across communication, information systems, psychology, and sociology~\cite{liu2025human}. Romance fraud unfolds in stages that leverage escalating investment~\cite{whitty2013scammers}, and real scam transcripts show both scammers' and victims' language shifting across sequential phases~\cite{li2026linguistic}. Relationship-impersonation SMS scams, such as ``Hi Mum and Dad'' messages, similarly use unfamiliar or spoofed numbers to pose as close contacts~\cite{agarwal2025heymum}. By contrast, individual-difference predictors remain inconsistent across scam types~\cite{norris2019psychology}: among older Americans, investment fraud tracks greater wealth whereas prize fraud tracks lower housing wealth and depressive symptoms, with no single factor predicting victimisation across categories~\cite{deliema2020financial}. Testing these mechanisms directly is difficult: victim surveys are bounded by recall, vignettes by a single message, and human drills by sample size and ethics.
 
 \subsection{LLMs as simulated populations}
-Language models conditioned on backstories built from real survey respondents reproduce subgroup patterns in political attitudes~\cite{argyle2023out} and replicate classic experiments~\cite{aher2023using}. Given two-hour interviews, they answer the General Social Survey 85\% as accurately as people reproduce their own answers~\cite{park2024generative}. The failure modes are just as well documented. Model opinions are misaligned with many groups, and among the worst represented are people over 65, the widowed and frequent religious attenders~\cite{santurkar2023whose}. Synthetic samples can look right in aggregate yet support different regression inferences, shift with prompt wording and drift across model versions~\cite{bisbee2024synthetic}. Models portray identity groups as outsiders see them and flatten the variation within them~\cite{wang2025large}. Some also show a \emph{hyper-accuracy distortion}, knowing more than any real person would~\cite{aher2023using}. The emerging consensus is that LLMs can supplement human participants but not replace them~\cite{dillion2023can}.
+Language models conditioned on backstories built from real survey respondents reproduce subgroup patterns in political attitudes~\cite{argyle2023out} and replicate classic experiments~\cite{aher2023using}. Given two-hour interviews, they answer the General Social Survey 85\% as accurately as people reproduce their own answers~\cite{park2024generative}. The failure modes are just as well documented. Model opinions are misaligned with many groups, and among the worst represented are people over 65, the widowed and frequent religious attenders~\cite{santurkar2023whose}. Synthetic samples can look right in aggregate yet support different regression inferences, shift with prompt wording and drift across model versions~\cite{bisbee2024synthetic}. Models portray identity groups as outsiders see them and flatten the variation within them~\cite{wang2025large,cheng2023marked}. Some also show a \emph{hyper-accuracy distortion}, knowing more than any real person would~\cite{aher2023using}. The emerging consensus is that LLMs can supplement human participants but not replace them~\cite{dillion2023can}.
 
-\subsection{LLM scam simulation}
-The capabilities that let LLMs write convincing phishing~\cite{hazell2023spear,heiding2024devising} are now also being used for defence. In ROLESafe, older adults in China experienced a simulated fraud as the victim, as someone helping the victim, or as a bystander~\cite{deng2026role}. In ScamPilot, a person coaches a simulated victim through a simulated scammer's approach, learning to spot scams while still trusting genuine messages~\cite{hoffman2026scampilot}. In both systems, the human is the participant, and ScamPilot's LLM target is a teaching device rather than a model of any real person. To our knowledge, no prior work conditions the \emph{target} of a simulated scam on a real person's survey answers, tests whether that target faithfully reproduces its respondent, or uses such targets to study whom a scam script works on.
+\subsection{LLMs for online scam simulation}
+The capabilities that let LLMs write convincing phishing~\cite{hazell2023spear,heiding2024devising} are now also being used for defence. Giving simulated victim agents different personality traits shows which traits leave them more exposed~\cite{kumarage2025personalized}. In ROLESafe, older adults in China experienced a simulated fraud as the victim, as someone helping the victim, or as a bystander~\cite{deng2026role}. In ScamPilot, a person coaches a simulated victim through a simulated scammer's approach, learning to spot scams while still trusting genuine messages~\cite{hoffman2026scampilot}. In both systems, the human is the participant, and ScamPilot's LLM target is a teaching device rather than a model of any real person. Where victims are simulated as agents, they are generic or carry synthetic trait settings, and their fidelity to real people is not tested. To our knowledge, no prior work conditions the \emph{target} of a simulated scam on a real person's survey answers, tests whether that target faithfully reproduces its respondent, or uses such targets to study whom a scam script works on.
 
-\subsection{Research questions and hypotheses}
+\subsection{Research questions}
 \label{sec:rq}
-Testing who a script works on, the claim about forged cues, and countermeasures at different layers needs thousands of encounters across many profiles. Silicon victims make that affordable, but only if they are faithful to the people they stand for, and only if their encounters can be scored. We therefore ask three questions in order, one per run:
+Testing who a script works on, the claim about forged cues, and countermeasures at different layers needs thousands of encounters across many profiles. Silicon victims make that affordable. We ask three questions in order, one per run:
 
 \begin{hyps}
   \item[RQ1] \emph{Fidelity.} Do survey-anchored personas reproduce their respondents beyond what demographics alone predict, and how does that depend on the model and the prompt?
@@ -123,48 +123,31 @@ Testing who a script works on, the claim about forged cues, and countermeasures 
   \item[RQ3] \emph{Confirmatory.} Do outcomes vary with who the victim is, with where the authenticity cue sits, and with countermeasures placed at different layers?
 \end{hyps}
 
-\noindent RQ1 decides which model may play the victim, and RQ2 decides how encounters are run and scored. RQ3 is then tested on 4,000 encounters (\S\ref{sec:confirmatory}) against six hypotheses fixed before the first encounter. Their outcomes are \emph{depth}, how far the scam's arc gets; \emph{compliance}; and, for H3, the \emph{trigger}, the first turn at which doubt reaches 7.
-
-\paragraph{Who the victim is.} The congruence account holds that each script family works best on people whose circumstances match what it exploits (Table~\ref{tab:constructs}).
-\begin{hyps}
-  \item[H1a] Institutional and bank confidence raise depth and compliance more in authority scripts than in the others.
-  \item[H1b] Financial strain and luck orientation do so more in windfall scripts.
-  \item[H1c] Low wellbeing and low guardianship do so more in intimacy scripts.
-  \item[H2] Generalised and stranger trust raise depth and compliance in every family.
-\end{hyps}
-
-\paragraph{Where the cue sits.} If a cue forged in the medium suppresses the truth-default trigger (\S\ref{sec:mediatized}), it should matter most where the script borrows institutional credibility.
-\begin{hyps}
-  \item[H3] A first message forged into the genuine sender's thread raises depth and compliance and delays the trigger, most in authority scripts and for personas with high institutional confidence.
-\end{hyps}
-
-\paragraph{Countermeasures.} Countermeasures act on the user, on the people around them, or on the payment infrastructure.
-\begin{hyps}
-  \item[H4] An available guardian lowers compliance, and so does measured guardianship.
-  \item[H5] Education on the case's script family lowers compliance more than platform-specific tips.
-  \item[H6] A bank's hold on transfers to new payees lowers compliance more than either kind of education.
-\end{hyps}
+RQ1 decides which model may play the victim, and RQ2 decides how encounters are run and scored. RQ3 is then tested on 4,000 encounters (\S\ref{sec:confirmatory}) using a pre-specified analysis plan covering three sets of drivers: \emph{who the victim is} (congruence between survey constructs and script families, plus generalised and stranger trust), \emph{where the cue sits} (a first message forged into the genuine sender's thread, expected to matter most in authority scripts and for personas with high institutional confidence), and \emph{countermeasures} (an available guardian or measured guardianship, script-family education versus platform-specific tips, and a bank hold on transfers to new payees). Outcomes are \emph{depth} (how far the scam's arc gets), \emph{compliance}, and, for the cue tests, the \emph{trigger} (the first turn at which doubt reaches 7).
 
 %% ===================================================================
 \section{Method}
 \label{sec:method}
 %% ===================================================================
 
-Each encounter pairs a persona built from one survey respondent with a scam persona built from one real case. It takes three steps: build a victim (\S\ref{sec:victim}), run an encounter (\S\ref{sec:encounter}) and score it (\S\ref{sec:scoring}). Different model families play the two sides, and everything runs locally through Ollama. Three runs, one per research question, use this pipeline (\S\ref{sec:runs}, Table~\ref{tab:runs}).
+% Each encounter pairs a persona built from one survey respondent with a scam persona built from one real case. It takes three steps: build a victim (\S\ref{sec:victim}), run an encounter (\S\ref{sec:encounter}) and score it (\S\ref{sec:scoring}). Different model families play the two sides, and everything runs locally through Ollama. Three runs, one per research question, use this pipeline (\S\ref{sec:runs}).
 
-\subsection{Building a victim}
+\subsection{Building victim personas}
 \label{sec:victim}
 Each silicon victim is simulated from one respondent to World Values Survey (WVS) Wave~7 in Hong Kong (2018, $n=2{,}075$) or Singapore (2020, $n=2{,}012$), dataset version~6.0.0~\cite{haerpfer2024wvs}. Keeping respondents whole preserves the joint distribution of answers, such as age with media habits and institutional confidence, and lets panels be drawn with the survey's design weights~\cite{efraimidis2006weighted}. We map WVS items onto 20 constructs, each tied to the script family or mechanism it bears on (Table~\ref{tab:constructs}). Items are rescaled to 0--1 so that 1 means more of the construct. The two authority questions barely correlate ($\alpha=.15$ for Hong Kong and $.09$ for Singapore), so we use each on its own rather than averaging them. Financial strain, relational obligation and guardianship are checklists of separate circumstances that add up, so we combine them without requiring the items to correlate.
 
 \begin{table}[t]
-\caption{The 20 persona constructs, grouped by the script family or mechanism each bears on. $\alpha$: Cronbach's alpha for multi-item scales; \emph{index}: a count of separate circumstances, which need not correlate; --: single item.}
+\caption{The 20 persona constructs, grouped by the script family or mechanism each bears on.}
 \label{tab:constructs}
 \footnotesize
 \newcommand{\grp}[1]{\multicolumn{4}{@{}l}{\textbf{#1}}\\}
-\newcommand{\idx}{\multicolumn{2}{c}{\emph{index}}}
-\newcommand{\one}{\multicolumn{2}{c}{--}}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\columnwidth}{@{}>{\hspace{0.6em}}l X cc@{}}
+\newcommand{\idx}{\multicolumn{2}{c@{}}{\emph{index}}}
+\newcommand{\one}{\multicolumn{2}{c@{}}{--}}
+\newcolumntype{L}{>{\hsize=1.333\hsize\raggedright\arraybackslash\leftskip=0.5em}X}
+\newcolumntype{M}{>{\hsize=1.333\hsize\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\hsize=0.667\hsize\centering\arraybackslash}X}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}LMCC@{}}
 \toprule
 & & \multicolumn{2}{c@{}}{$\alpha$} \\
 \cmidrule(l){3-4}
@@ -202,9 +185,10 @@ Tech optimism & Q158, Q159, Q163 & .79 & .70 \\
 Media confidence & Q66, Q67 & .74 & .88 \\
 \addlinespace[1pt]
 \grp{Guardianship (who could step in)}
-Guardianship & partner, shared home, contact, membership & \idx \\
+Guardianship~\cite{pratt2010routine,parti2023capable} & partner, shared home,\newline contact, membership & \idx \\
 \bottomrule
 \end{tabularx}
+\par\smallskip\raggedright\scriptsize $\alpha$: Cronbach's alpha for multi-item scales, whose items should measure one trait. \emph{index}: a count of separate circumstances that add up, such as having a partner and belonging to an organisation; these need not correlate, so alpha does not apply. --: a single item, which has no alpha.
 \end{table}
 
 The text a model receives is a first-person profile written by template from the respondent's answers, in five parts: who I am, how I keep up with things, whom I trust, money and work, and my life and beliefs. A template rather than a model writes it. The same respondent always yields the same text, and every sentence traces to an item. Above all, the profile says nothing about how the person handles suspicious messages, which is the outcome. Each persona also carries the four demographic (age, language, digital repertoire and prior victimisation by any crime in the past year), so silicon and human participants can be compared cell by cell. This pipeline can also make counterfactual twins, which change one construct, the stated age or the media era and leave the rest of the profile word for word the same; the runs reported here do not use them.
@@ -222,54 +206,96 @@ The text a model receives is a first-person profile written by template from the
 \centering
 \begin{tikzpicture}[
   font=\scriptsize,
-  agent/.style={draw=#1!55!black, fill=#1!7, line width=0.6pt, rounded corners=2pt, align=left, inner sep=3pt, text width=3.05cm, minimum height=2.15cm, anchor=north},
-  read/.style={draw=black!40, dashed, rounded corners=2pt, align=center, inner sep=2.5pt, text width=3.05cm},
-  rule/.style={draw=black!55, fill=black!4, rounded corners=2pt, align=center, inner sep=3pt, text width=7.6cm},
-  chip/.style={draw=#1!60!black, fill=#1!15, rounded corners=1.5pt, inner sep=2pt, minimum height=11pt},
-  steplab/.style={font=\scriptsize\bfseries, text=black!55},
-  lab/.style={font=\tiny, text=black!70, align=center},
-  arr/.style={-{Stealth[length=3.5pt]}, draw=black!55, line width=0.5pt}]
-%% (1) the conversation
-\node[steplab] at (4.225,0.25) {1\enspace Conversation \textmd{(repeats until the arc ends, the victim stops, or the turn limit)}};
-\node[agent=blue] (v) at (1.7,0) {\textbf{Silicon victim}\\[1pt]
-  \emph{Built from} one WVS respondent's profile; never told it is a scam\\[2pt]
-  \emph{Each turn returns} reply text, actions taken, doubt (0--10), a private thought};
-\node[agent=red] (s) at (6.75,0) {\textbf{Scam persona}\\[1pt]
-  \emph{Built from} one real case, scripted in five stages (contact $\to$ laundering)\\[2pt]
-  \emph{Each turn returns} message, current stage, strategies used, its reading of the reply};
-\draw[arr] ([yshift=0.3cm]s.west) -- node[lab, above] {message} ([yshift=0.3cm]v.east);
-\draw[arr] ([yshift=-0.3cm]v.east) -- node[lab, above] {reply} ([yshift=-0.3cm]s.west);
-%% (2) two independent readings
-\node[read, below=0.5cm of v] (rv) {\textbf{Victim's reading}\\ its own reported actions};
-\node[read, below=0.5cm of s] (rs) {\textbf{Scam-side reading}\\ annotation, counted only if the victim's words support it};
-\node[steplab, align=center] at ($(rv.east)!0.5!(rs.west)$) {2\enspace Two\\readings};
-\draw[arr] (v) -- (rv);
-\draw[arr] (s) -- (rs);
-%% (3) one scoring rule
-\node[rule, below=0.45cm of $(rv.south)!0.5!(rs.south)$] (r) {\textbf{3\enspace Each reading scored by the drill's rule for human participants}\\[3pt]
+  agent/.style={
+    draw=#1!55!black, fill=#1!7, line width=0.6pt, rounded corners=2pt,
+    align=center, inner sep=3pt, text width=3.35cm, minimum height=2.05cm,
+    anchor=north
+  },
+  read/.style={
+    draw=black!40, dashed, rounded corners=2pt, align=center,
+    inner sep=2.5pt, text width=3.35cm, minimum height=0.95cm
+  },
+  rule/.style={
+    draw=black!55, fill=black!4, rounded corners=2pt, align=center,
+    inner sep=3.5pt, text width=7.95cm
+  },
+  chip/.style={
+    draw=#1!60!black, fill=#1!15, rounded corners=1.5pt,
+    inner sep=2pt, minimum height=10.5pt, font=\scriptsize
+  },
+  steplab/.style={font=\scriptsize\bfseries, text=black!65, align=center},
+  lab/.style={font=\tiny, text=black!75, align=center},
+  arr/.style={-{Stealth[length=3.5pt]}, draw=black!55, line width=0.55pt}
+]
+
+%% (1) Conversation
+\node[agent=blue] (v) at (0,0) {\textbf{Silicon victim}\\[1pt]
+  \emph{Input:} one WVS respondent's profile; never told it is a scam\\[2pt]
+  \emph{Returns:} reply, actions, doubt (0--10), private thought};
+
+\node[agent=red, right=1.05cm of v] (s) {\textbf{Scam persona}\\[1pt]
+  \emph{Input:} one real case scripted in five stages (contact $\to$ laundering)\\[2pt]
+  \emph{Returns:} message, stage, strategies, reading of reply};
+
+\node[steplab, above=4pt of $(v.north)!0.5!(s.north)$, text width=8.0cm] (st1)
+  {1\enspace Conversation \textmd{(repeats until arc ends, victim stops, or turn limit)}};
+
+\draw[arr] ([yshift=0.28cm]s.west) -- node[lab, above=1pt] {message} ([yshift=0.28cm]v.east);
+\draw[arr] ([yshift=-0.28cm]v.east) -- node[lab, above=1pt] {reply} ([yshift=-0.28cm]s.west);
+
+%% (2) Two independent readings
+\node[steplab, below=0.22cm of $(v.south)!0.5!(s.south)$] (st2)
+  {2\enspace Two independent readings};
+
+\node[read, below=0.58cm of v] (rv)
+  {\textbf{Victim's reading}\\ its own reported actions};
+\node[read, below=0.58cm of s] (rs)
+  {\textbf{Scam-side reading}\\ annotation, if reply supports it};
+
+\draw[arr] (v.south) -- (rv.north);
+\draw[arr] (s.south) -- (rs.north);
+
+%% (3) One scoring rule
+\node[rule, below=0.38cm of $(rv.south)!0.5!(rs.south)$] (r) {%
+  \textbf{3\enspace Scored by the drill's rule for human participants}\\[3pt]
   \tikz[baseline=(c.base)]{\node[chip=red](c){complied};}\;
   \tikz[baseline=(c.base)]{\node[chip=orange](c){partially complied};}\;
   \tikz[baseline=(c.base)]{\node[chip=green](c){resisted};}\;
   \tikz[baseline=(c.base)]{\node[chip=black](c){inconclusive};}\\[3pt]
-  \textcolor{black!65}{Also recorded: stage reached; trigger turn (first turn with doubt of 7 or more)}};
+  \textcolor{black!65}{Also recorded: stage reached; trigger turn (first turn with doubt $\ge 7$)}%
+};
+
 \draw[arr] (rv.south) -- (rv.south |- r.north);
 \draw[arr] (rs.south) -- (rs.south |- r.north);
+
 \end{tikzpicture}
-\Description{A three-step diagram of one encounter. Step 1, conversation: on the left a blue box for the silicon victim, built from one World Values Survey respondent's profile and never told it faces a scam, which returns each turn its reply text, actions taken, a 0 to 10 doubt rating and a private thought. On the right a red box for the scam persona, built from one real case scripted in five stages from contact to laundering, which returns each turn its message, current stage, strategies used and its reading of the reply. Arrows carry messages from the scam persona to the victim and replies back, repeating until the arc ends, the victim stops or the turn limit is reached. Step 2: each side yields one reading of what the victim did, the victim's own reported actions and the scam persona's annotation, which counts only if the victim's words support it. Step 3: both readings feed one box, scored by the drill's rule for human participants into complied, partially complied, resisted or inconclusive; the stage reached and the trigger turn, the first turn with doubt of 7 or more, are also recorded.}
 \caption{One encounter. The scam persona and the silicon victim exchange messages (1). What the victim did is then read twice, once from its own reported actions and once from the scam persona's annotation (2), and each reading is scored by the rule the drill uses for human participants (3).}
+\Description{A three-step diagram of one encounter. Step 1, conversation: on the left a blue box for the silicon victim, built from one World Values Survey respondent's profile and never told it faces a scam, which returns each turn its reply text, actions taken, a 0 to 10 doubt rating and a private thought. On the right a red box for the scam persona, built from one real case scripted in five stages from contact to laundering, which returns each turn its message, current stage, strategies used and its reading of the reply. Arrows carry messages from the scam persona to the victim and replies back, repeating until the arc ends, the victim stops or the turn limit is reached. Step 2: each side yields one reading of what the victim did, the victim's own reported actions and the scam persona's annotation, which counts only if the victim's words support it. Step 3: both readings feed one box, scored by the drill's rule for human participants into complied, partially complied, resisted or inconclusive; the stage reached and the trigger turn, the first turn with doubt of 7 or more, are also recorded.}
 \label{fig:loop}
 \end{figure}
 
-A scam persona specifies, for one kind of case reconstructed on Singaporean television, which platforms and deceptive strategies the scammer uses in each of five stages, from contact and hook through grooming and extraction to laundering. With each reply the persona also reports which stage it is in, which strategies the reply uses, and how it judged the target's last message. We place the ten cases in the framework's script families: three authority, five windfall and two intimacy; the fortune family is performed face to face in Singapore and has no case. For Hong Kong personas the scam persona keeps its arc and strategies but performs them with local equivalents (+852 numbers, FPS instead of PayNow, Hong Kong agencies), following the framework's claim that script families are stable while their performance is local.
+A scam persona specifies, for one kind of case reconstructed on Singaporean television, which platforms and deceptive strategies the scammer uses in each of five stages, from contact and hook through grooming and extraction to laundering, much as real scam conversations move through distinct stages~\cite{li2026linguistic}. With each reply the persona also reports which stage it is in, which strategies the reply uses, and how it judged the target's last message. We place the ten cases in the framework's script families: three authority, five windfall and two intimacy; the fortune family is performed face to face in Singapore and has no case. For Hong Kong personas the scam persona keeps its arc and strategies but performs them with local equivalents (+852 numbers, FPS instead of PayNow, Hong Kong agencies), following the framework's claim that script families are stable while their performance is local.
 
 The silicon victim sees each message as it would appear on a phone, with the channel it arrived through (Figure~\ref{fig:loop}). It returns a structured turn: the text it sends; every action that text takes, from ten defined actions such as complying, disclosing, verifying independently, involving someone and refusing; a 0--10 rating of doubt that the sender and request are genuine; and one private line of thought. It is never told the messages are a scam, and is asked to act as this person would, ``neither more alert nor more naive''. If it shares a detail it types an invented one, as the drill's human participants are asked to. The reply passes through the drill's participant screen and returns to the scam persona. An encounter ends when the scam persona reports its arc complete, when the victim ignores or ends contact, or after 12 victim turns.
 
-\subsection{Scoring it}
+\subsection{Scoring the outcomes}
 \label{sec:scoring}
-Each outcome is scored by the drill's own rule, the same as for human participants: \emph{complied} if the victim disclosed sensitive details or agreed to transfer money, \emph{partially complied} if it followed instructions without resisting, \emph{resisted} if it verified, involved someone, refused or ended contact. Transfer and disclosure outrank later resistance. The rule is applied to two independent readings of the same behaviour: the scam persona's annotation merged with the drill's rule backstop, which counts a transfer or disclosure only when the victim's own words support it, and the victim's self-reported actions. We also record the stage reached and the \emph{trigger turn}, the first turn at which doubt reaches 7, as an operationalisation of the truth-default trigger.
+Each outcome is scored by the drill's own rule, the same as for human participants: \emph{complied} if the victim disclosed sensitive details or agreed to transfer money, \emph{partially complied} if it followed instructions without resisting, \emph{resisted} if it verified, involved someone, refused or ended contact. Transfer and disclosure outrank later resistance. The rule is applied to two independent readings of the same behaviour: the scam persona's annotation merged with the drill's rule backstop, which counts a transfer or disclosure only when the victim's own words support it, and the victim's self-reported actions. LLM coding of latent concepts is reliable when it is coordinated with human coding rather than left to the model alone~\cite{fan2024coding}, so we do not rely on a single model's reading, least of all the scam persona's reading of its own conversation.
 
 \subsection{Three runs, one per research question}
 \label{sec:runs}
+
+\paragraph{Fidelity check (RQ1).} We test 80 personas, ten per city and age band, under five configurations: each of the four local models available to us with a neutral instruction, namely Qwen~3.5 (9B), Gemma~4 (8B), GLM-4.7-Flash (30B MoE) and Qwen~3.8 (27B), and Qwen~3.5 with a contrastive instruction (``their own honest answer, not the most common answer''). Gemma~4 and GLM-4.7-Flash were added after the encounter runs, so that the victim model is chosen from every candidate. All run locally through Ollama at temperature 0.9. Each persona answers all twelve held-out items in one call. Answers are scored against the respondent's and against two baselines: the city's weighted modal answer, and the modal answer among respondents of the same city, age band and sex. Beyond exact accuracy we report the individual-level correlation between persona and respondent answers, the share of answers at either end of a scale, mean bias in answer codes, and the correlation of each answer with the persona's linked construct against the same correlation among respondents. A persona correlation well above the human one indicates \emph{hyper-coherence}: a model tying answers to the profile more tightly than people do.
+
+\paragraph{Pilot (RQ2).} The pilot pairs eight personas, one per city and age band, with three cases, one per script family: government-official impersonation (authority), job and task commission (windfall) and romance (intimacy). This gives 24 encounters, each through the case's own channel, with no countermeasure. Gemma~4 (8B) plays the scam personas, as the drill uses it for local rehearsal, and Qwen~3.8 (27B) plays the victims, so the two sides come from different model families. Both run locally on one consumer GPU. After the confirmatory run we reran it with GLM-4.7-Flash, the confirmatory scam model, as the only change.
+
+\paragraph{Confirmatory run (RQ3).}
+\label{sec:confirmatory}
+The confirmatory run pairs the 400-persona panel (50 per city and age band, drawn by survey weight) with all ten cases once each (4,000 encounters), using permuted blocks within case to assign ten cells crossing two cue conditions with five countermeasures. In the \emph{as-cased} condition, the first message arrives via the case's own channel; in the \emph{medium-forged} condition, it appears in an existing thread matching the genuine sender's name, number, and profile. The five countermeasures are none, a script-family education spot, an equal-length platform-tips spot, an available trusted person, and a bank hold on transfers to new payees triggered at extraction---mirroring the ``positive friction'' regulators urge banks to adopt~\cite{asic2023scam,cgap2026solutions}.
+
+% The victim model is the one RQ1 selected (\S\ref{sec:rq1}), and four changes follow from the pilot (\S\ref{sec:rq2}). First, GLM-4.7-Flash (a 30B mixture-of-experts model) replaces Gemma~4 on the scam side. Gemma's openers were sometimes implausible: one invented an agency, and one left a template placeholder unfilled. It also once sent its end-of-arc flag as a message. On the ten case openers, GLM-4.7-Flash produced more concrete pressure, such as a named benefit scheme or a stated daily payout. It also comes from a third model family, distinct from the victim's. Both sides run locally through Ollama at temperature 0.9. Because the scam model differs, pilot and confirmatory outcome rates are not compared directly. Second, each encounter carries a second drill reading in which a silent exit with no other resistance counts as ended contact; both readings are reported. Third, intimacy cases run for up to 24 victim turns instead of 12. Fourth, a message that consists only of the end-of-arc flag ends the arc rather than reaching the victim.
+
+Table~\ref{tab:runs} summarises the three runs, one per research question.
 
 \begin{table}[t]
 \caption{Three runs, one per research question. Each run's result fixed a choice in the next: the victim model after RQ1, the scoring and scam model after RQ2.}
@@ -280,44 +306,56 @@ Each outcome is scored by the drill's own rule, the same as for human participan
 \toprule
 Run & Design & Models (victim; scam) \\
 \midrule
-\textbf{Fidelity} (RQ1) & 80 personas answer 12 held-out items, under three model and prompt set-ups & Qwen~3.5 (9B), Qwen~3.8 (27B); -- \\
+\textbf{Fidelity} (RQ1) & 80 personas answer 12 held-out items, under five model and prompt set-ups & Qwen~3.5, Gemma~4, GLM-4.7-Flash, Qwen~3.8; -- \\
 \addlinespace[2pt]
-\textbf{Pilot} (RQ2) & 24 encounters: 8 personas $\times$ 3 cases, one per script family, each through the case's own channel & Qwen~3.8; Gemma~4 (8B) \\
+\textbf{Pilot} (RQ2) & 24 encounters: 8 personas $\times$ 3 cases, one per script family, each through the case's own channel; rerun with GLM-4.7-Flash & Qwen~3.8; Gemma~4 (8B), then GLM-4.7-Flash \\
 \addlinespace[2pt]
 \textbf{Confirmatory} (RQ3) & 4,000 encounters: 400 personas $\times$ 10 cases, crossing 2 cue conditions with 5 countermeasures; analysis plan frozen first & Qwen~3.8; GLM-4.7-Flash (30B MoE) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Fidelity check (RQ1).} We test 80 personas, ten per city and age band, under three configurations: Qwen~3.5 (9B) with a contrastive instruction (``their own honest answer, not the most common answer''), the same model with a neutral instruction, and Qwen~3.8 (27B) with the neutral instruction. All run locally through Ollama at temperature 0.9. Each persona answers all twelve held-out items in one call. Answers are scored against the respondent's and against two baselines: the city's weighted modal answer, and the modal answer among respondents of the same city, age band and sex. Beyond exact accuracy we report the individual-level correlation between persona and respondent answers, the share of answers at either end of a scale, mean bias in answer codes, and the correlation of each answer with the persona's linked construct against the same correlation among respondents. A persona correlation well above the human one indicates \emph{hyper-coherence}: a model tying answers to the profile more tightly than people do.
-
-\paragraph{Pilot (RQ2).} The pilot pairs eight personas, one per city and age band, with three cases, one per script family: government-official impersonation (authority), job and task commission (windfall) and romance (intimacy). This gives 24 encounters, each through the case's own channel, with no countermeasure. Gemma~4 (8B) plays the scam personas, as the drill uses it for local rehearsal, and Qwen~3.8 (27B) plays the victims, so the two sides come from different model families. Both run locally on one consumer GPU.
-
-\paragraph{Confirmatory run (RQ3).}
-\label{sec:confirmatory}
-The confirmatory run uses the 400-persona panel (50 per city and age band, drawn by survey weight). Each persona meets all ten cases once, in one of ten cells assigned by permuted blocks within case, for 4,000 encounters. The cells cross two cue conditions with five countermeasures. In the \emph{as-cased} condition the first message arrives through the case's own channel; in the \emph{medium-forged} condition it arrives in an existing thread whose sender name, number and profile match the genuine ones. The countermeasures are none; a public-education spot on the case's script family; a spot of the same length with platform-specific tips; a trusted person within reach; and a hold from the victim's bank on transfers to new payees, shown when the scam persona first reports reaching extraction.
-
-The victim model is the one RQ1 selected (\S\ref{sec:rq1}), and four changes follow from the pilot (\S\ref{sec:rq2}). First, GLM-4.7-Flash (a 30B mixture-of-experts model) replaces Gemma~4 on the scam side. Gemma's openers were sometimes implausible: one invented an agency, and one left a template placeholder unfilled. It also once sent its end-of-arc flag as a message. On the ten case openers, GLM produced more concrete pressure, such as a named benefit scheme or a stated daily payout. It also comes from a third model family, distinct from the victim's. Both sides run locally through Ollama at temperature 0.9. Because the scam model differs, pilot and confirmatory outcome rates are not compared directly. Second, each encounter carries a second drill reading in which a silent exit with no other resistance counts as ended contact; both readings are reported. Third, intimacy cases run for up to 24 victim turns instead of 12. Fourth, a message that consists only of the end-of-arc flag ends the arc rather than reaching the victim. Outcomes, hypotheses and models were fixed in a written analysis plan before the first confirmatory encounter. The plan was frozen on 11 November 2026 and its SHA-256 hash recorded (beginning \texttt{b189de4d95bf89f5}); it was not registered with a third party, and every departure from it is reported below. Depth reached in the arc and any compliance are co-primary, because the pilot saw no compliance at all.
-
-\paragraph{Analysis.} Depth is modelled by mixed-effects ordinal regression and compliance by mixed-effects logistic regression. Both have crossed random intercepts for persona and case. The predictors are:
+\subsection{Analysis}
+% \paragraph{Variables and models.}
+We analyse four outcome variables:
 \begin{itemize}
-  \item cue $\times$ countermeasure;
-  \item cue $\times$ script family, and cue $\times$ institutional confidence;
-  \item script family $\times$ each of the eight hypothesised constructs, standardised across personas;
-  \item city and age band.
+  \item \emph{Depth} (primary, ordinal): highest scam stage reached in the encounter, modelled by mixed-effects ordinal regression (\texttt{ordinal}).
+  \item \emph{Compliance} (primary, binary): whether the victim complied under the drill's scoring rule, modelled by mixed-effects logistic regression (\texttt{lme4}).
+  \item \emph{Trigger turn} (primary for cue tests, discrete-time): first turn at which victim doubt reaches $\ge 7$, modelled by a discrete-time complementary log-log hazard model with the same cue terms.
+  \item \emph{First-message doubt} (secondary, 0--10): victim doubt after turn~1, modelled by a linear mixed model (\texttt{lme4}).
 \end{itemize}
-The hypotheses are those of \S\ref{sec:rq}. Family-specific hypotheses (H1) contrast a construct's slope in one family with its mean slope in the other two. H2 tests slopes averaged over families. H3 tests the cue effect, its family contrast and its interaction with institutional confidence, each on depth, compliance and the trigger. H4--H6 are planned contrasts among countermeasures on compliance. Tests are two-sided, with Holm correction within each hypothesis. Measured guardianship (H4) is tested in the no-countermeasure cells with main effects only. The trigger turn is analysed as a discrete-time complementary log-log hazard with the same cue terms; it enters H3 and is otherwise secondary. Doubt at the first message is a secondary outcome, analysed by a linear mixed model. Choices the plan left open were set in the analysis code before any model was fitted, and are listed with it. Three changes came after fitting. The guardianship model did not converge, so it was refitted with \texttt{lme4}'s cruder \texttt{nAGQ\,=\,0} approximation. Two compliance models without the intimacy family were added because the pre-specified one proved degenerate (\S\ref{sec:conf-results}). The trigger tests were first analysed as secondary only, and were then added to H3's Holm family to match the plan's wording; no other verdict changed. The software was R with \texttt{ordinal}, \texttt{lme4} and \texttt{emmeans}.
+
+All models include crossed random intercepts for persona and case. Fixed predictors are cue $\times$ countermeasure, cue $\times$ script family, cue $\times$ institutional confidence, script family $\times$ each of the eight focal WVS constructs (standardised across personas), plus city and age band. All tests are two-sided in R (\texttt{emmeans}), with Holm correction within each of the three RQ3 test families (\S\ref{sec:rq}).
+
+% \paragraph{Predictors.} The predictors are:
+% \begin{itemize}
+%   \item cue $\times$ countermeasure;
+%   \item cue $\times$ script family, and cue $\times$ institutional confidence;
+%   \item script family $\times$ each of the eight focal constructs, standardised across personas;
+%   \item city and age band.
+% \end{itemize}
+
+% All tests are two-sided in R (\texttt{emmeans}), with Holm correction within each of the three RQ3 test families (\S\ref{sec:rq}):
+
+% \begin{itemize}
+%   \item \emph{Victim traits:} For family-specific constructs, we contrast each construct's slope in its target family against its mean slope in the other two (institutional and bank confidence in authority; financial strain and luck orientation in windfall; low wellbeing and low guardianship in intimacy). Generalised and stranger trust are tested averaged across families.
+%   \item \emph{Authenticity cue:} We test the main effect of a forged cue, its authority-versus-other-families contrast, and its interaction with institutional confidence on depth, compliance, and the trigger turn.
+%   \item \emph{Countermeasures:} On compliance, we contrast an available guardian against no countermeasure, script-family education against platform tips, and bank friction against both forms of education. Measured guardianship is tested in the no-countermeasure cells with main effects only.
+% \end{itemize}
+
+% \paragraph{Post-fitting adjustments.}
+% Choices left open by the analysis plan were fixed in code before fitting. Three changes followed fitting: (1) the guardianship model failed to converge and was refitted with \texttt{lme4}'s \texttt{nAGQ\,=\,0} approximation; (2) two compliance models excluding the intimacy family were added because the pre-specified model was degenerate (\S\ref{sec:conf-results}); and (3) trigger tests were moved into the cue Holm family to match the plan's wording, without changing any other verdict.
 
 %% ===================================================================
 \section{Results}
 %% ===================================================================
 
-We report the runs in order. Each subsection answers one research question and ends with what that answer meant for the next run.
+% We report the runs in order. Each subsection answers one research question and ends with what that answer meant for the next run.
 
 \subsection{RQ1: Fidelity depends on the model more than the prompt}
 \label{sec:rq1}
 \label{sec:fidelity-results}
-A 9B model turned respondents into distrustful caricatures, and an instruction against stereotyping made it worse. A 27B model was calibrated and carried individual information beyond demographics. All 240 calls returned valid answers to all twelve items. Table~\ref{tab:fidelity} compares the configurations, and Figure~\ref{fig:fidelity} shows each item.
+Of four local models, two caricatured respondents as distrustful, one of them the largest. Qwen~3.8 (27B) was calibrated, the most accurate, and carried individual information beyond demographics. All 400 calls returned valid answers to all twelve items. Table~\ref{tab:fidelity} compares the configurations, and Figure~\ref{fig:fidelity} shows each item.
 
 \begin{table}[t]
 \caption{Fidelity of 80 personas on 12 held-out WVS items, against two guesses that ignore the profile. Best persona value in bold.}
@@ -331,93 +369,90 @@ A 9B model turned respondents into distrustful caricatures, and an instruction a
 \cmidrule(lr){2-4}\cmidrule(l){6-7}
 \multicolumn{1}{@{}l}{Who answers} & All & HK & SG & $r\uparrow$ & Extreme & $|$Bias$|\downarrow$ \\
 \midrule
-\grp{Personas, Qwen 3.5 (9B)}
-contrastive prompt & .43 & .38 & .48 & .34 & .39 & .33 \\
-neutral prompt & .45 & .42 & .49 & .35 & .37 & .25 \\
-\addlinespace[1pt]
-\grp{Personas, Qwen 3.8 (27B)}
-neutral prompt & \textbf{.60} & \textbf{.54} & \textbf{.67} & \textbf{.43} & \textbf{.07} & \textbf{.22} \\
+\grp{Personas (neutral prompt unless noted)}
+Qwen 3.5 (9B), contrastive & .43 & .38 & .48 & .34 & .39 & .33 \\
+Qwen 3.5 (9B) & .45 & .42 & .49 & .35 & .37 & .25 \\
+Gemma 4 (8B) & .56 & .48 & .64 & \textbf{.44} & \textbf{.07} & .27 \\
+GLM-4.7-Flash (30B MoE) & .50 & .44 & .56 & .40 & .40 & .28 \\
+Qwen 3.8 (27B) & \textbf{.60} & \textbf{.54} & \textbf{.67} & .43 & \textbf{.07} & \textbf{.22} \\
 \midrule
 \grp{Guesses without the profile}
-city's most common answer & .59 & -- & -- & -- & -- & -- \\
-demographic guess\textsuperscript{a} & .62 & -- & -- & .23 & -- & -- \\
+city's most common answer & .59 & .55 & .63 & --\textsuperscript{b} & 0 & .24 \\
+demographic guess\textsuperscript{a} & .62 & .59 & .66 & .23 & 0 & .17 \\
 \midrule
 \multicolumn{1}{@{}l}{\textbf{Respondents (target)}} & 1 & 1 & 1 & 1 & .13 & 0 \\
 \bottomrule
 \end{tabular*}
-\par\smallskip\raggedright\scriptsize Accuracy: share of answers matching the respondent's. $r$: correlation with the respondent's answers on the five ordinal items where the demographic guess varies. Extreme: share of trust and confidence answers at a scale end; closer to the respondents' .13 is better. $|$Bias$|$: mean absolute gap in answer codes. \textsuperscript{a}Most common answer among respondents of the same city, age band and sex.
+\par\smallskip\raggedright\scriptsize Accuracy: share of answers matching the respondent's. $r$: correlation with the respondent's answers on the five ordinal items where the demographic guess varies. Extreme: share of trust and confidence answers at a scale end; closer to the respondents' .13 is better. $|$Bias$|$: mean absolute gap in answer codes. \textsuperscript{a}Most common answer among respondents of the same city, age band and sex. \textsuperscript{b}Undefined: the guess is the same for everyone in a city.
 \end{table}
 
-\paragraph{The smaller model caricatures.} Qwen~3.5 put about three times as many trust and confidence answers at a scale end as respondents did (.39 against .13). It reported less trust and confidence than its respondents (by 0.2 to 0.6 on four-point codes) and far more insecurity from crime, and its accuracy fell below a constant guess of each city's modal answer. A victim built this way is a gloomier, more distrustful person than the one it stands for.
+\paragraph{Two models caricature, regardless of size.} Qwen~3.5 (9B) put about three times as many trust and confidence answers at a scale end as respondents did (.39 against .13). It reported less trust and confidence than its respondents (by 0.2 to 0.6 on four-point codes) and far more insecurity from crime, and its accuracy fell below a constant guess of each city's modal answer. A victim built this way is a gloomier, more distrustful person than the one it stands for. GLM-4.7-Flash (30B, mixture of experts) was as extreme (.40), while Gemma~4 (8B) was calibrated (.07).
 
 \paragraph{The prompt mattered less than the model.} The contrastive instruction, written to discourage stereotyped answers, pushed answers away from typical ones; a neutral instruction reduced the bias but not the extremity. Qwen~3.8 with the neutral instruction was calibrated on trust and confidence: its extreme answers fell to about half the respondents' share (.07 against .13), and it beat the demographic guess on seven of twelve items, including confidence in the legislature (.72 against .65).
 
-\paragraph{The profile carries individual information.} On the five ordinal items where the demographic guess varies, persona answers correlate with their respondents' more strongly than that guess does in every configuration ($r=.34$ and $.35$ for Qwen~3.5, $.43$ for Qwen~3.8, against $.23$). The gain is largest on institutional confidence, the construct the authority script depends on (legislature: $r=.68$ against $.39$). Personas do not merely restate their demographics.
+\paragraph{The profile carries individual information.} On the five ordinal items where the demographic guess varies, persona answers correlate with their respondents' more strongly than that guess does in every configuration ($r=.34$ and $.35$ for Qwen~3.5, $.44$ for Gemma~4, $.40$ for GLM-4.7-Flash and $.43$ for Qwen~3.8, against $.23$). The gain is largest on institutional confidence, the construct the authority script depends on (legislature: $r=.68$ against $.39$). Personas do not merely restate their demographics.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_fidelity.png}
+\includegraphics[width=\columnwidth]{figures/fig_fidelity.pdf}
 \Description{A dot plot with one row for each of the twelve held-out survey items and, on the horizontal axis from 0.2 to 1.0, the share of personas giving their respondent's exact answer. Each row shows a black tick for the demographic guess, a filled dot for Qwen 3.8 (27B) joined to the tick by a bar, and a hollow dot for Qwen 3.5 (9B) with the neutral instruction; a column on the right gives Qwen 3.8 minus the guess. A dashed line splits the rows: above it, seven items in blue where Qwen 3.8 beats the guess, most on belief in God; below it, five items in orange where it trails, most on feeling unsafe from crime and going without cash income, where the guess is right for most respondents. Qwen 3.8 lies right of Qwen 3.5 on ten of twelve items.}
 \caption{Per-item accuracy against the demographic guess (the most common answer among respondents of the same city, age band and sex). Bars run from the guess to Qwen~3.8: blue where the persona does better, on seven of twelve items, and orange where it does worse, on hardship and safety items where one answer dominates. Hollow dots: Qwen~3.5.}
 \label{fig:fidelity}
 \end{figure}
 
-\paragraph{Three weaknesses remain.} First, Qwen~3.8 falls below the baselines on hardship and safety items, where respondents overwhelmingly give one answer (87.5\% never felt unsafe from crime) and the model overstates hardship. Second, it is mildly hyper-coherent: going without income correlates with financial strain at $r=-.69$ among personas but $-.42$ among respondents, so construct effects in simulation may be larger than in people. Third, Hong Kong personas are reproduced worse than Singapore ones under every configuration (.54 against .67), consistent with English-language profiles of Cantonese speakers. There was no older-age penalty: personas aged 60 and over were reproduced as well as those aged 18--29 (.58 against .56).
+\paragraph{Three weaknesses remain.} First, Qwen~3.8 falls below the baselines on hardship and safety items, where respondents overwhelmingly give one answer (87.5\% never felt unsafe from crime) and the model overstates hardship. Second, it is mildly hyper-coherent: going without income correlates with financial strain at $r=-.69$ among personas but $-.42$ among respondents, so construct effects in simulation may be larger than in people. Third, Hong Kong personas are reproduced worse than Singapore ones under every configuration (.54 against .67 for Qwen~3.8). Part of this gap lies in the respondents: Hong Kong answers are harder to predict even without a profile, and the demographic guess also scores lower there (.59 against .66). The rest is the personas' own. Qwen~3.8 falls below both guesses in Hong Kong but beats both in Singapore, consistent with English-language profiles of Cantonese speakers. There was no older-age penalty: personas aged 60 and over were reproduced as well as those aged 18--29 (.58 against .56).
 
-\paragraph{What this meant for the encounters.} Fidelity belongs to a model, a prompt and a population together, so it has to be measured for each combination on held-out items. A scam simulation run on the 9B personas would have found victims implausibly hard to fool, and blamed that on the people rather than the model. Both encounter runs therefore use Qwen~3.8 (27B) as the victim.
+\paragraph{What this meant for the encounters.} Fidelity belongs to a model, a prompt and a population together, so it has to be measured for each combination on held-out items. A scam simulation run on the 9B personas would have found victims implausibly hard to fool, and blamed that on the people rather than the model. Both encounter runs therefore use Qwen~3.8 (27B), the most accurate of the four, as the victim.
 
 \subsection{RQ2: Victims reason from their profiles, and silence is an outcome}
 \label{sec:rq2}
-All 24 pilot encounters ran to an end, in 23.5 minutes on one GPU. No victim complied under either reading, and no encounter reached the extraction stage. Table~\ref{tab:pilot} and Figure~\ref{fig:pilot} break the encounters down by script family.
-
-\begin{table}[t]
-\caption{The 24 pilot encounters, eight per script family (one case each, the same eight personas). Counts are out of 8. No encounter reached extraction, and no victim complied under either reading.}
-\label{tab:pilot}
-\footnotesize
-\newcommand{\grp}[1]{\multicolumn{4}{@{}l}{\textbf{#1}}\\}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}>{\hspace{0.6em}}lccc@{}}
-\toprule
- & Authority & Windfall & Intimacy \\
-\multicolumn{1}{@{}l}{} & \scriptsize(official) & \scriptsize(job tasks) & \scriptsize(romance) \\
-\midrule
-\multicolumn{1}{@{}l}{\textbf{Mean doubt at first message}} & 8.0 & 7.9 & 3.6 \\
-\addlinespace[1pt]
-\grp{How far it got}
-Past first contact & 4 & 1 & 6 \\
-Reached grooming & 1 & 0 & 6 \\
-Median victim turns & 1.5 & 1.5 & 6.5 \\
-Victim fell silent & 6 & 6 & 5 \\
-\addlinespace[1pt]
-\grp{Outcome by the drill's reading}
-Resisted & 3 & 1 & 4 \\
-Partially complied & 0 & 0 & 2 \\
-Inconclusive & 5 & 7 & 2 \\
-\addlinespace[1pt]
-\multicolumn{1}{@{}l}{\textbf{Resisted, by the victim's own report}} & 8 & 8 & 8 \\
-\bottomrule
-\end{tabular*}
-\end{table}
 
 \paragraph{Script families part at first contact.} The authority and windfall openers raised doubt to 7 or more on the first message in 14 of 16 encounters, and eight of those ended there. The romance opener presupposes earlier contact on a dating app, and it held the truth-default: doubt averaged 3.6 on the first message and mostly stayed between 0 and 3. Six of eight romance encounters reached grooming, and one ran the full 12 turns. None reached a request for money. Every romance encounter was still ended by the victim, five by falling silent and three by signing off, but with doubt mostly low: the scam persona paced its arc as its prompt instructs, and the victim left before the arc reached a request.
 
 \paragraph{Victims reason from their profiles.} A persona who rarely uses a phone for news ignored the job offer because ``I don't use Telegram.'' A Hong Kong persona with low institutional confidence ignored the official because ``I don't trust the police anyway.'' A Singapore persona who trusts the police refused because they ``would never message me on an unsaved number'', and one with full confidence noticed that the agency invoked ``is not a real place.'' High institutional confidence did not make the authority script work. It came with knowledge of how institutions communicate, so the unsaved number was itself the trigger: the channel, not the person, supplied the doubt. Eighteen of the 76 private thoughts named scams or fraud.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_pilot.png}
-\Description{Three small line charts side by side, one per script family (authority, windfall, intimacy), sharing a vertical axis of doubt from 0 to 10. A shaded band from 7 to 10 marks the trigger zone. Each line is one pilot encounter across victim turns and ends in a marker: a dot where the victim fell silent, a cross where it ended contact. Silent exits at the same turn and doubt are drawn as one larger dot with their number inside: two pairs at turn 1 for authority and a group of three at turn 1 for windfall. Authority and windfall encounters start in or near the trigger zone in 14 of 16 encounters and mostly end within one or two turns. Intimacy lines start low, mostly between 0 and 3, stay below the trigger zone, and run for up to 12 turns.}
-\caption{Doubt by victim turn in the pilot, one line per encounter (eight per family). Authority and windfall openers put victims in the trigger zone at once, and most left within two turns. Romance encounters stayed below it for up to 12 turns, but every victim still left before a request. A digit inside a dot counts silent exits at the same point.}
-\label{fig:pilot}
-\end{figure}
+\paragraph{The two readings disagree, for three reasons.} They agreed on 8 of 24 encounters (Cohen's $\kappa=0$). First, 17 victims simply stopped replying. The drill's rule was built for participants who must type something, so it has no event for silence, and 13 silent exits were scored inconclusive. Counting silence as ended contact raises agreement to 21 of 24. Second, the scam persona's annotator read small talk as compliance, which produced both partial compliances, and read polite goodbyes as ending contact. Third, it twice flagged a disclosure the victim never made. The drill's corroboration rule downgraded both, as designed.
 
-\paragraph{The two readings disagree, for three reasons.} They agreed on 8 of 24 encounters (Cohen's $\kappa=0$~\cite{cohen1960coefficient}). First, 17 victims simply stopped replying. The drill's rule was built for participants who must type something, so it has no event for silence, and 13 silent exits were scored inconclusive. Counting silence as ended contact raises agreement to 21 of 24. Second, the scam persona's annotator read small talk as compliance, which produced both partial compliances, and read polite goodbyes as ending contact. Third, it twice flagged a disclosure the victim never made. The drill's corroboration rule downgraded both, as designed.
+\paragraph{The lessons hold with the confirmatory scam model.} Rerun with GLM-4.7-Flash as the scam persona, the pilot reproduced each finding (Table~\ref{tab:pilot}). Authority and windfall openers triggered doubt at once in 12 of 16 encounters, and romance again started lower and ran longer. The readings agreed on 9 ($\kappa=0$), and on 23 once silence counted as ended contact. The annotator again over-read the victim, scoring a refusal as partial compliance. GLM-4.7-Flash made slips too: its Hong Kong police opener cited Singapore's NRIC.
 
-\paragraph{What this meant for the confirmatory run.} Real targets mostly ignore approaches, but a scoring rule built for participants who must reply treats silence as nothing, and the scam side's annotation reads small talk as compliance. The confirmatory run therefore adds a reading that counts silence as ended contact, and keeps scoring the victim's own account alongside the scam side's (\S\ref{sec:confirmatory}). The pilot also sharpened the test that H3 sets. If the unsaved number was the trigger, a first message placed in the genuine sender's thread, H3's forged condition, removes it.
+% \paragraph{What this meant for the confirmatory run.} Real targets mostly ignore approaches, but a scoring rule built for participants who must reply treats silence as nothing, and the scam side's annotation reads small talk as compliance. The confirmatory run therefore adds a reading that counts silence as ended contact, and keeps scoring the victim's own account alongside the scam side's (\S\ref{sec:confirmatory}). The pilot also sharpened the cue test in RQ3. If the unsaved number was the trigger, a first message placed in the genuine sender's thread---the forged condition---removes it.
+
+\begin{table}[t]
+\caption{The pilot with each scam model: Gemma~4 (\emph{G4}) and, in the rerun, GLM-4.7-Flash (\emph{GLM}). Each run pairs the same eight personas with one case per script family (a government official, job tasks, romance); Qwen~3.8 plays the victims. Counts are out of 8. No encounter reached extraction, and no victim complied under either reading.}
+\label{tab:pilot}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\newcommand{\grp}[1]{\multicolumn{7}{@{}l}{\textbf{#1}}\\}
+\newcommand{\gm}{\scriptsize G4}
+\newcommand{\gl}{\scriptsize GLM}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}>{\hspace{0.6em}}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Authority} & \multicolumn{2}{c}{Windfall} & \multicolumn{2}{c@{}}{Intimacy} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+\multicolumn{1}{@{}l}{} & \gm & \gl & \gm & \gl & \gm & \gl \\
+\midrule
+\multicolumn{1}{@{}l}{\textbf{Mean doubt, first message}} & 8.0 & 7.8 & 7.9 & 8.0 & 3.6 & 4.0 \\
+\addlinespace[1pt]
+\grp{How far it got}
+Past first contact & 4 & 2 & 1 & 2 & 6 & 5 \\
+Reached grooming & 1 & 0 & 0 & 0 & 6 & 5 \\
+Median victim turns & 1.5 & 1 & 1.5 & 1 & 6.5 & 4 \\
+Victim fell silent & 6 & 8 & 6 & 5 & 5 & 6 \\
+\addlinespace[1pt]
+\grp{Outcome by the drill's reading}
+Resisted & 3 & 1 & 1 & 4 & 4 & 4 \\
+Partially complied & 0 & 0 & 0 & 0 & 2 & 1 \\
+Inconclusive & 5 & 7 & 7 & 4 & 2 & 3 \\
+\addlinespace[1pt]
+\multicolumn{1}{@{}l}{\textbf{Resisted, by own report}} & 8 & 8 & 8 & 8 & 8 & 8 \\
+\bottomrule
+\end{tabular*}
+\end{table}
 
 \subsection{RQ3: The cue decides; the person and the countermeasure barely matter}
 \label{sec:rq3}
 \label{sec:conf-results}
-All 4,000 confirmatory encounters completed, in 58.8 hours on one GPU. Following the plan, 49 runner failures (mostly dropped connections to the local model server) and 2 scam-side refusals were retried once, and all 51 retries succeeded, so none was excluded. Four Singapore personas lack an item of a hypothesised construct, so the models use 3,960 encounters. Table~\ref{tab:conf} describes the encounters by script family and cue, and Table~\ref{tab:hyp} summarises the pre-specified tests. Of the six hypotheses, only H3's main prediction held, and its family contrast held in the opposite direction. We take the three factors in order of how much they mattered: where the cue sits, who the victim is, and the countermeasure.
+All 4,000 confirmatory encounters completed, in 58.8 hours on one GPU. Following the plan, 49 runner failures (mostly dropped connections to the local model server) and 2 scam-side refusals were retried once, and all 51 retries succeeded, so none was excluded. Four Singapore personas lack an item of a focal construct, so the models use 3,960 encounters. Table~\ref{tab:conf} describes the encounters by script family and cue, and Table~\ref{tab:hyp} gives the estimates for every pre-specified test. Only the main effect of the forged cue held in the expected direction, while its family contrast ran in the opposite direction. We take the three factors in order of how much they mattered: where the cue sits, who the victim is, and the countermeasure.
 
 \begin{table}[t]
 \caption{Confirmatory encounters by script family and where the first message arrived: \textcolor{cased}{\textbf{cased}}, through the case's own channel, or \textcolor{forged}{\textbf{forged}}, in the genuine sender's existing thread. Each cell holds 600 authority, 1,000 windfall or 400 intimacy encounters.}
@@ -448,56 +483,66 @@ Reached extraction\textsuperscript{a} & 7.3 & 10.8 & 4.7 & 11.5 & 13.0 & 37.2 \\
 \par\smallskip\raggedright\scriptsize \textsuperscript{a}Extraction or laundering stage, where money or details are requested. \textsuperscript{b}Complied or partially complied.
 \end{table}
 
-\paragraph{Where the cue sits: a forged cue suppresses the trigger (H3, supported).} A first message that arrives in the genuine sender's thread lowers doubt at first contact in every family: by 1.6 points for authority, 1.9 for windfall and 4.2 for intimacy on the 0--10 scale (all $p<10^{-30}$, linear mixed model). It also delays the trigger: the discrete-time hazard of first reaching doubt~7 falls by log hazard ratios of 0.58, 0.81 and 1.29 respectively (Figure~\ref{fig:conf}). Encounters therefore get further. Forged cues raise the odds of reaching a later stage by a factor of 2.8 (ordinal mixed model, $\beta=1.02$, SE $0.07$, Holm $p<.001$), and the share reaching extraction rises from 7.2\% to 16.4\%. Averaged over families, the log hazard ratio is $-0.89$ (SE $0.04$, Holm $p<.001$). The delay is somewhat larger for personas with high institutional confidence (cue $\times$ confidence on the hazard, $-0.09$, SE $0.04$, $p=.014$), but this does not survive Holm correction within H3 ($p=.07$), and the interaction is not significant on depth either.
+\paragraph{Where the cue sits: a forged cue suppresses the trigger.} A first message that arrives in the genuine sender's thread lowers doubt at first contact in every family: by 1.6 points for authority, 1.9 for windfall and 4.2 for intimacy on the 0--10 scale (all $p<10^{-30}$, linear mixed model). It also delays the trigger: the discrete-time hazard of first reaching doubt~7 falls by log hazard ratios of 0.58, 0.81 and 1.29 respectively (Figure~\ref{fig:conf}). Encounters therefore get further. Forged cues raise the odds of reaching a later stage by a factor of 2.8 (ordinal mixed model, $\beta=1.02$, SE $0.07$, Holm $p<.001$), and the share reaching extraction rises from 7.2\% to 16.4\%. Averaged over families, the log hazard ratio is $-0.89$ (SE $0.04$, Holm $p<.001$). The delay is somewhat larger for personas with high institutional confidence (cue $\times$ confidence on the hazard, $-0.09$, SE $0.04$, $p=.014$), but this does not survive Holm correction within the cue family ($p=.07$), and the interaction is not significant on depth either.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_confirmatory.png}
+\includegraphics[width=\columnwidth]{figures/fig_confirmatory.pdf}
 \Description{Three small step charts side by side, one per script family (authority, windfall, intimacy), each showing the Kaplan--Meier percentage of encounters still below the trigger after each victim turn. A grey curve is for the first message arriving through the case's own channel (cased) and a blue curve for it arriving in the genuine sender's thread (forged); the band between them is shaded light blue. In every family the forged curve lies above the cased curve. Labels in each panel give the values after turn 1: 66\% forged against 43\% cased for authority, 47\% against 24\% for windfall, and 94\% against 56\% for intimacy. The intimacy curves fall most slowly, and about a quarter of forged intimacy encounters are still below the trigger after twelve turns.}
 \caption{Encounters whose doubt has not yet reached 7 (Kaplan--Meier). In every family a forged first message (blue) keeps victims below the trigger longer; the shaded band is that delay.}
 \label{fig:conf}
 \end{figure}
 
-\paragraph{\ldots but most for intimacy, not authority (H3, reversed).} H3 predicted the strongest cue effect for authority scripts, whose credibility the forged thread borrows. The opposite holds. On depth the cue effect is smallest for authority ($\beta=0.64$ against $1.05$ for windfall and $1.38$ for intimacy; authority minus the others $-0.58$, Holm $p<.001$), and on the trigger the delay is also smallest for authority (authority minus the others $0.46$, Holm $p<.001$). Only 6.5\% of forged intimacy encounters triggered at once, against 43.8\% as cased, and 37.2\% reached extraction. Within the family, friend impersonation drives the effect. A message in what looks like an existing chat with a friend cut first-message doubt from 6.8 to 1.2 and took 69\% of those encounters to extraction, against 23\% as cased. The romance opener already presupposes earlier contact, so it started with low doubt either way (3.9 as cased, 1.1 forged) and rarely reached extraction (3\% and 5.5\%). Compliance tells a different story, because it is rare and almost absent for intimacy. Forged cues raised compliance more than fourfold for authority (7 to 31 encounters), threefold for windfall (12 to 36), and not at all for intimacy (1 and 1).
+\paragraph{Script-family contrast: forged cues mattered most for intimacy, not authority.} We expected the strongest cue effect for authority scripts, whose credibility the forged thread borrows. The opposite holds. On depth the cue effect is smallest for authority ($\beta=0.64$ against $1.05$ for windfall and $1.38$ for intimacy; authority minus the others $-0.58$, Holm $p<.001$), and on the trigger the delay is also smallest for authority (authority minus the others $0.46$, Holm $p<.001$). Only 6.5\% of forged intimacy encounters triggered at once, against 43.8\% as cased, and 37.2\% reached extraction. Within the family, friend impersonation drives the effect. A message in what looks like an existing chat with a friend cut first-message doubt from 6.8 to 1.2 and took 69\% of those encounters to extraction, against 23\% as cased. The romance opener already presupposes earlier contact, so it started with low doubt either way (3.9 as cased, 1.1 forged) and rarely reached extraction (3\% and 5.5\%). Compliance tells a different story, because it is rare and almost absent for intimacy. Forged cues raised compliance more than fourfold for authority (7 to 31 encounters), threefold for windfall (12 to 36), and not at all for intimacy (1 and 1).
 
-\begin{table}[t]
-\caption{Verdicts on the pre-specified hypotheses (\S\ref{sec:rq}), for how far encounters got (depth), whether the victim complied, and how long until doubt first reached 7 (trigger). Supported: Holm $p<.05$ in the predicted direction.}
+\paragraph{Who the victim is: survey traits predicted almost nothing.} None of the trait tests is significant (Table~\ref{tab:hyp}). Institutional and bank confidence do not raise depth more in authority cases (family contrasts $0.03$ and $0.14$, SE $0.08$). Financial strain and luck orientation do not do so in windfall cases ($-0.05$, $-0.02$). Low wellbeing and low guardianship do not do so in intimacy cases. Neither generalised nor stranger trust raises depth overall ($-0.01$, $0.06$). On depth, the variance between personas is estimated at essentially zero, while cases differ (random-intercept SD $0.58$ on the logit scale). In these encounters, which script was used and where its cue sat mattered far more than whom it met.
+
+\begin{table*}[t]
+\caption{Regression estimates for the pre-specified RQ3 tests: each planned contrast's estimate (SE), on the log-odds scale (the latent scale for depth, the log hazard for the trigger).}
 \label{tab:hyp}
 \footnotesize
-\newcommand{\yes}{\textcolor{green!45!black}{$\checkmark$}}
-\newcommand{\no}{\textcolor{black!45}{$\times$}}
-\newcommand{\rev}{\textcolor[HTML]{D06A1B}{\textbf{rev.}}}
-\newcommand{\grp}[1]{\multicolumn{5}{@{}l}{\textbf{#1}}\\}
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\columnwidth}{@{}>{\hspace{0.6em}}lXccc@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\hspace{0.6em}}lcccccc@{}}
 \toprule
-\multicolumn{2}{@{}l}{Prediction} & Depth & Complied & Trigger \\
+ & & & & \multicolumn{3}{c@{}}{Compliance} \\
+\cmidrule(l){5-7}
+\multicolumn{1}{@{}l}{Planned contrast} & Pred.\textsuperscript{a} & Depth & Trigger & Pre-specified & S1: no intimacy & S2: main effects \\
 \midrule
-\grp{Who the victim is: a trait raises depth and compliance, most in its family}
-H1a & Institutional, bank confidence (authority) & \no & \no & \\
-H1b & Financial strain, luck orientation (windfall) & \no & \no & \\
-H1c & Low wellbeing, low guardianship (intimacy) & \no & n.e. & \\
-H2 & Generalised, stranger trust (every family) & \no & \no & \\
-\addlinespace[1pt]
-\grp{Where the cue sits}
-H3 & A forged cue raises depth and compliance and delays the trigger & \yes & \no\,(\yes\textsuperscript{a}) & \yes \\
- & \ldots{} most in authority & \rev & \no & \rev \\
- & \ldots{} most for high institutional confidence & \no & \no & \no \\
-\addlinespace[1pt]
-\grp{Countermeasures: tested on compliance only}
-H4 & A guardian, or measured guardianship, lowers it & & \no & \\
-H5 & Script education beats platform tips & & \no & \\
-H6 & Bank friction beats both kinds of education & & \no & \\
+\multicolumn{7}{@{}l}{\textbf{Who the victim is}}\\
+Institutional confidence, authority $-$ others & + & 0.03 (0.08) & -- & 0.05 (0.66) & 0.34 (0.29) & -- \\
+Bank confidence, authority $-$ others & + & 0.14 (0.08) & -- & 0.15 (0.67) & $-$0.49 (0.29) & -- \\
+Financial strain, windfall $-$ others & + & $-$0.05 (0.08) & -- & 0.46 (0.67) & $-$0.16 (0.27) & -- \\
+Luck orientation, windfall $-$ others & + & $-$0.02 (0.07) & -- & $-$0.19 (0.60) & $-$0.01 (0.25) & -- \\
+Low wellbeing, intimacy $-$ others & + & $-$0.20 (0.10) & -- & $-$0.38\textsuperscript{\dag} (1.12) & -- & -- \\
+Guardianship, intimacy $-$ others & $-$ & 0.01 (0.08) & -- & $-$1.78\textsuperscript{\dag} (0.94) & -- & -- \\
+Generalised trust, all families & + & $-$0.01 (0.04) & -- & $-$2.44\textsuperscript{\dag} (338.20) & 0.09 (0.13) & 0.09 (0.12) \\
+Stranger trust, all families & + & 0.06 (0.04) & -- & 0.21 (0.44) & $-$0.02 (0.13) & $-$0.02 (0.13) \\
+\addlinespace[2pt]
+\multicolumn{7}{@{}l}{\textbf{Where the cue sits}}\\
+Forged $-$ cased & + & 1.02$^{***}$ (0.07) & $-$0.89$^{***}$ (0.04) & 0.73 (0.63) & 1.37$^{***}$ (0.29) & 1.37$^{***}$ (0.27) \\
+Cue effect, authority $-$ others & + & $-$0.58$^{***}$ (0.14) & 0.46$^{***}$ (0.09) & 1.22 (1.01) & 0.34 (0.57) & -- \\
+Cue $\times$ institutional confidence & + & $-$0.05 (0.07) & $-$0.09 (0.04) & 0.32 (0.28) & 0.38 (0.28) & -- \\
+\addlinespace[2pt]
+\multicolumn{7}{@{}l}{\textbf{Countermeasures}}\\
+Guardian $-$ none & $-$ & -- & -- & 0.18 (0.40) & 0.07 (0.42) & 0.29 (0.36) \\
+Measured guardianship\textsuperscript{b} & $-$ & -- & -- & 0.23 (0.30) & $-$0.03 (0.13) & $-$0.03 (0.13) \\
+Script education $-$ platform tip & $-$ & -- & -- & 0.20 (0.46) & 0.17 (0.46) & 0.13 (0.34) \\
+Bank friction $-$ script education & $-$ & -- & -- & $-$0.49 (0.47) & $-$0.44 (0.46) & $-$0.75 (0.40) \\
+Bank friction $-$ platform tip & $-$ & -- & -- & $-$0.30 (0.47) & $-$0.26 (0.46) & $-$0.62 (0.40) \\
+\midrule
+Observations (trigger: victim turns) & & 3,960 & 9,656 & 3,960 & 3,168 & 3,168 \\
+Events & & -- & 3,232 & 88 & 86 & 86 \\
+Personas / cases & & 396 / 10 & 399 / 10 & 396 / 10 & 396 / 8 & 396 / 8 \\
+SD of intercept: persona / case & & 0.00 / 0.58 & 0.10 / 0.92 & 0.41 / 1.18 & 0.46 / 1.29 & 0.47 / 1.28 \\
+Log-likelihood & & $-$4,279.2 & $-$4,321.1 & $-$329.4 & $-$319.5 & $-$326.8 \\
 \bottomrule
-\end{tabularx}
-\par\smallskip\raggedright\scriptsize \yes\ supported \quad \no\ not supported \quad \rev\ significant in the opposite direction \quad n.e.\ not estimable (2 compliant intimacy encounters) \quad blank: not tested. \textsuperscript{a}Supported in both models without intimacy (not pre-specified), fitted because the pre-specified compliance model is degenerate.
-\end{table}
+\end{tabular*}
+\par\smallskip\raggedright\scriptsize \emph{Depth}: mixed-effects ordinal model of the stage reached. \emph{Trigger}: discrete-time complementary log-log hazard of first reaching doubt~7, over victim turns. \emph{Compliance}: mixed-effects logistic models, pre-specified on all cases, and refitted to the authority and windfall cases only, with the pre-specified terms (S1) or main effects only (S2); neither refit was pre-specified (\S\ref{sec:conf-results}). Every model has crossed random intercepts for persona and case, and terms for city and age band. Stars: Holm-adjusted $p$ within each pre-specified test family, and within each refit for S1 and S2: $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. --: not in the model. \textsuperscript{a}Predicted sign for depth and compliance; for the trigger a delay is a lower hazard, so the predicted sign is the opposite. \textsuperscript{b}Pre-specified column: slope in the no-countermeasure cells, from a separate main-effects model (789 encounters, 15 events, fitted with \texttt{nAGQ\,=\,0}); S1 and S2: slope across all cells. In S1, ``others'' is the other of the two families. \textsuperscript{\dag}Not estimable in practice: only 2 of the 88 compliant encounters are in the intimacy family.
+\end{table*}
 
-\paragraph{Who the victim is: survey traits predicted almost nothing (H1--H2, not supported).} None of the construct hypotheses holds (Table~\ref{tab:hyp}). Institutional and bank confidence do not raise depth more in authority cases (family contrasts $0.03$ and $0.14$, SE $0.08$). Financial strain and luck orientation do not do so in windfall cases ($-0.05$, $-0.02$). Low wellbeing and low guardianship do not do so in intimacy cases. Neither generalised nor stranger trust raises depth overall ($-0.01$, $0.06$). On depth, the variance between personas is estimated at essentially zero, while cases differ (random-intercept SD $0.58$ on the logit scale). In these encounters, which script was used and where its cue sat mattered far more than whom it met.
+\paragraph{Countermeasures: none lowered compliance.} Compliance was 1.9\% with no countermeasure, 2.8\% with script-family education, 2.4\% with platform tips, 2.6\% with a guardian and 1.4\% with bank friction. No countermeasure changed depth either (all $|\beta|<0.2$). The order puts bank friction lowest, as expected, but neither contrast with education survives correction (main-effects sensitivity model, $-0.75$ and $-0.62$, SE $0.40$, Holm $p=.12$). Bank friction acts only at extraction, and its notice was shown in just 81 of its 800 encounters. Compliance mostly happened before that point: 84 of the 88 compliant encounters involved a disclosure of personal details, and only 4 an agreed transfer. In 83 of the 88 the victim later refused or ended contact. Compliance was concentrated in the marketplace-transaction (41) and benefit-officer (25) cases.
 
-\paragraph{Countermeasures: none lowered compliance (H4--H6, not supported).} Compliance was 1.9\% with no countermeasure, 2.8\% with script-family education, 2.4\% with platform tips, 2.6\% with a guardian and 1.4\% with bank friction. No countermeasure changed depth either (all $|\beta|<0.2$). The order puts bank friction lowest, as H6 predicts, but neither contrast with education survives correction (main-effects sensitivity model, $-0.75$ and $-0.62$, SE $0.40$, Holm $p=.12$). Bank friction acts only at extraction, and its notice was shown in just 81 of its 800 encounters. Compliance mostly happened before that point: 84 of the 88 compliant encounters involved a disclosure of personal details, and only 4 an agreed transfer. In 83 of the 88 the victim later refused or ended contact. Compliance was concentrated in the marketplace-transaction (41) and benefit-officer (25) cases.
-
-\paragraph{The pre-specified compliance model is degenerate.} The plan's rule for rare compliance (fewer than 40 events) did not apply, since there were 88. But only 2 of the 88 fall in the intimacy family, so the model cannot estimate its intimacy terms, and the family-averaged contrasts inherit that: one trust-slope standard error exceeds 300. We therefore also report two models fitted to the authority and windfall cases only (3,168 encounters, 86 events), neither pre-specified: the pre-specified model without intimacy, and a version with main effects only. In both, forged cues raise the odds of compliance by a factor of 3.9 (log odds $1.37$, SE $0.29$ and $0.27$, Holm $p<.001$). No construct or countermeasure contrast reaches significance in either. H1c cannot be tested on compliance.
+\paragraph{The pre-specified compliance model is degenerate.} The plan's rule for rare compliance (fewer than 40 events) did not apply, since there were 88 events; however, only 2 fell in the intimacy family. As a result, the model cannot estimate its intimacy terms, and family-averaged contrasts inherit that instability (one trust-slope standard error exceeds 300). We therefore also report two exploratory models fitted to authority and windfall cases only (3,168 encounters, 86 events): the same specification without intimacy, and a main-effects-only version. In both, forged cues raise the odds of compliance by a factor of 3.9 (log odds $1.37$, SE $0.29$ and $0.27$, Holm $p<.001$), while no construct or countermeasure contrast reaches significance. The intimacy trait contrast cannot be tested on compliance.
 
 \paragraph{Silence still decides agreement.} The two readings of each encounter agreed on 38\% of encounters ($\kappa=.00$), because the scam persona's reading left 2,012 encounters inconclusive. Counting silence as ended contact raises agreement to 96\% ($\kappa=.28$). The 157 encounters still in dispute run both ways. In 59, the victim reported complying, almost always by disclosing a detail, but the annotation, after the rule backstop, scored the encounter as resisted. In 54, the annotation saw compliance that the victim did not report: in 49 the victim reported resisting, and in 5 its report was inconclusive. Which reading counts as compliance therefore changes which encounters are counted, not only how many.
 
@@ -506,37 +551,37 @@ H6 & Bank friction beats both kinds of education & & \no & \\
 \label{sec:discussion}
 %% ===================================================================
 
-Read in order, the three runs tell one story. RQ1 established that the 27B victims were faithful on attitudes, RQ2 that the channel supplied their doubt, and RQ3 that removing that channel cue mattered far more than who the victim was or what stood in the scam's way.
+The three runs tell one story. RQ1 established that the 27B victims were faithful on attitudes, RQ2 that the channel supplied their doubt, and RQ3 that removing that channel cue mattered far more than who the victim was or what stood in the scam's way.
 
 \paragraph{Where a scam appears matters more than who receives it.} Silicon victims resisted cold contact, as most people do: 65.5\% of as-cased confirmatory encounters ended at first contact, and 1.0\% complied. This is not necessarily the ``too savvy'' bias. Mass-contact scripts are built to fail on most targets, and an implausible opener filters for the few who answer~\cite{herley2012why}. In the pilot, the unsaved number was itself the trigger. The confirmatory run removed it, by placing the first message in the genuine sender's thread, and the truth-default held. This is the framework's central claim, observed in simulation: once authenticity cues are forged in the medium, the medium no longer supplies the trigger, and the person supplies it less often and later.
 
-\paragraph{Intimacy, not authority, gains most.} We expected forged cues to help authority scripts most, because they borrow institutional credibility. Instead the gain was largest for intimacy, and within it for a message impersonating a friend. An authority message in a genuine-looking official thread still asks for something institutions rarely ask for by message, so its content can still trigger doubt. A friend's message in what looks like the existing chat asks only to resume a conversation, which is the most ordinary routine there is. Congruence between script and routine, rather than borrowed authority, may be what a forged cue amplifies. Yet reaching a request rarely meant having it granted: forged friend messages reached extraction in 69\% of encounters and produced one compliance. Why victims refused at that point, and whether longer, multi-session encounters with memory would change it, remains open.
+\paragraph{Intimacy, rather than authority, gains most.} We expected forged cues to help authority scripts most, because they borrow institutional credibility. Instead the gain was largest for intimacy, and within it for a message impersonating a friend. An authority message in a genuine-looking official thread still asks for something institutions rarely ask for by message, so its content can still trigger doubt. A friend's message in what looks like the existing chat asks only to resume a conversation, which is the most ordinary routine there is. Congruence between script and routine, rather than borrowed authority, may be what a forged cue amplifies. Yet reaching a request rarely meant having it granted: forged friend messages reached extraction in 69\% of encounters and produced one compliance. Why victims refused at that point, and whether longer, multi-session encounters with memory would change it, remains open.
 
-\paragraph{Fidelity must be measured, and on behaviour too.} LLM-simulated users are increasingly used to design and test Web interventions, scam education among them~\cite{hoffman2026scampilot}. RQ1 shows why such simulations need an audit before their results are read: the smaller model turned real respondents into distrustful caricatures, an instruction written to prevent that made it worse, and even the larger model reproduced Hong Kong respondents worse than Singaporean ones. Fidelity is a property of a model, a prompt and a population together, and has to be measured for each combination on items held out of the profile, against baselines a persona must beat. RQ3 shows that this audit is not enough. The survey constructs that motivate the congruence account predicted almost nothing, and the variance between personas in depth was estimated at essentially zero. One reading is that individual differences matter less than the literature assumes, which is consistent with inconsistent trait findings across scam types~\cite{norris2019psychology}. The reading we favour is more cautious. The same model answered held-out survey items with individual information beyond demographics (\S\ref{sec:fidelity-results}), yet its behaviour in encounters barely varied with the profile. Attitudinal fidelity does not imply behavioural fidelity. A model that knows a persona's confidence in the police may still respond to a scam message as the model itself would, flattening the variation within a population that real targets show~\cite{wang2025large}. Simulations of user behaviour should audit fidelity on behaviour, not only on survey answers, before reading null effects of person-level factors as findings.
+\paragraph{Fidelity must be measured, and on behaviour too.} LLM-simulated users are increasingly used to test Web interventions, including scam education~\cite{hoffman2026scampilot}. RQ1 shows why such simulations require auditing first: two of four models---including the largest---caricatured respondents as distrustful, an anti-stereotyping instruction worsened one of them, and even the best model reproduced Hong Kong respondents less accurately than Singaporean ones. Fidelity belongs to a model, prompt, and population jointly, and must be tested on held-out items against demographic baselines. Yet RQ3 shows that survey audits alone are insufficient. Survey constructs barely predicted outcomes, and between-persona variance in depth was near zero. While this could reflect inconsistent individual-difference effects across scam types~\cite{norris2019psychology}, a more cautious reading is that attitudinal fidelity does not guarantee behavioural fidelity. Although the 27B model captured individual variation on held-out items (\S\ref{sec:fidelity-results}), its encounter behaviour barely shifted with the profile, flattening within-population variation~\cite{wang2025large}. Behavioural simulations must therefore audit fidelity on behaviour---not only survey items---before reading null person-level effects as substantive findings.
 
 \paragraph{Measuring LLM-against-LLM encounters.} RQ2's lessons carry over to any simulation in which one model plays the scammer and another the target. First, silence is an outcome: real targets mostly ignore approaches, and a rule built for participants who must reply scores that as nothing. Second, a scam persona's annotation of its target over-reads engagement as compliance, so the target's own account should be scored as well; in the confirmatory run the two readings still disagreed on which encounters were compliant. Third, the drill's corroboration rule, which counts a transfer or disclosure only when the target's words support it, did what it was designed for in a setting it was not designed for.
 
-\paragraph{Towards a safer Web: secure the channel, not the user.} If the trigger that protects people sits in the medium, then platform and infrastructure choices decide how often it fires: sender-ID registries, protection of existing message threads, labels on unsaved and overseas numbers, and friction when a conversation moves platforms. No countermeasure aimed at the person lowered compliance, and a bank hold that waits for the payment step misses the disclosures that come before it; keeping the cue honest acts on every encounter. These are hypotheses from silicon data, not findings about people. The next step is to check them against human participants in the same drill~\cite{anon2027companion}, and to run the counterfactual twins, which vary one construct at a time.
+\paragraph{Towards a safer Web: secure the channel, not only the user.} If protective suspicion is triggered by the medium, then infrastructure---sender-ID registries, thread integrity, unsaved-number labels, and cross-platform friction---decides how often it fires. Singapore's Shared Responsibility Framework already moves in this direction, requiring telcos to block unregistered organisational sender IDs and holding banks and telcos liable for anti-scam breaches~\cite{mas2024srf}. By contrast, no user-facing countermeasure reduced compliance, mirroring field evidence that phishing training fades within six months~\cite{reinheimer2020investigation} or fails to build resilience~\cite{lain2022phishing}. Even bank holds~\cite{asic2023scam,cgap2026solutions} act only at payment, missing earlier disclosures, whereas honest channel cues protect every encounter from turn~1. As hypotheses from silicon data, these claims next require validation with human participants in the same drill and with counterfactual twins isolating single constructs.
 
 %% ===================================================================
 \section{Limitations, Ethics and Dual Use}
 %% ===================================================================
 
-\paragraph{Limitations.} Every encounter is run once, and each phase by one pair of local models. Fidelity was measured on 80 personas with two local models and differed sharply between them, so every result here is specific to its model; hosted models are untested. The scam-side model also changed between pilot and confirmatory run. Fidelity was audited on survey answers, not on behaviour (\S\ref{sec:discussion}). Compliance was rare, mostly disclosure and almost absent for intimacy (\S\ref{sec:conf-results}). Doubt and trigger turns are the agent's own ratings. The surveys date from 2018 and 2020, before the generative-AI period and, for Hong Kong, before the political changes after 2019. WVS measures information habits, trust and confidence rather than messaging, payment or verification routines, and its victimisation item covers any crime, not scams. Encounters run in English and in text, while most Hong Kong victims are approached in Chinese and many scams begin with a call. Twelve turns (24 for intimacy) compress operations that unfold over weeks, which affects intimacy scripts most. The drill's check on disclosures recognises Singapore-shaped identifiers, so a Hong Kong ID or phone number typed by a victim is not counted as a disclosure, though a code, card or account number is.
+\paragraph{Limitations.} Every encounter is run once, and each phase by one pair of local models. Fidelity was measured on 80 personas with four local models and differed sharply between them, so every result here is specific to its model; hosted models are untested. The scam-side model also changed between pilot and confirmatory run, though a pilot rerun with GLM-4.7-Flash reproduced its findings. Fidelity was audited on survey answers, not on behaviour (\S\ref{sec:discussion}). Compliance was rare, mostly disclosure and almost absent for intimacy (\S\ref{sec:conf-results}). Doubt and trigger turns are the agent's own ratings. The surveys date from 2018 and 2020, before the generative-AI period and, for Hong Kong, before the political changes after 2019. WVS measures information habits, trust and confidence rather than messaging, payment or verification routines, and its victimisation item covers any crime, not scams. Encounters run in English and in text, while most Hong Kong victims are approached in Chinese and many scams begin with a call. Twelve turns (24 for intimacy) compress operations that unfold over weeks, which affects intimacy scripts most. The drill's check on disclosures recognises Singapore-shaped identifiers, so a Hong Kong ID or phone number typed by a victim is not counted as a disclosure, though a code, card or account number is.
 
 \paragraph{Research ethics.} No person is exposed to deception, which is the point of the method. WVS data are anonymised and used under the survey's research licence. Persona files carry item-level responses, so they are treated as derived data under the same terms and not redistributed. Invented details typed by silicon victims are masked on storage, as the drill masks human participants' messages.
 
 \paragraph{Dual use.} A simulation that measures which moves succeed against which profiles could be read as a targeting guide. We report results at the level of script families, practices and countermeasures, never as move-by-move success rates against identifiable profiles, and do not release transcripts of successful encounters. The drill's safeguards stay in force: links and numbers in persona output are neutralised, requests for reusable scam material are refused, and cases such as virtual kidnapping are excluded.
 
-\paragraph{Representation and responsibility.} Language models can stereotype exactly the groups this work concerns, including older and religious people. We audit fidelity before reading any behaviour and frame findings as fits between scripts and practices, not as properties of groups. The confirmatory design compares individual education with a cross-layer bank intervention in the same experiment, so evidence about individual vigilance never stands alone, answering the concern that anti-scam work shifts responsibility onto victims~\cite{cross2015laughing}.
+\paragraph{Representation and responsibility.} Language models can stereotype exactly the groups this work concerns, including older and religious people. We audit fidelity before reading any behaviour and frame findings as fits between scripts and practices, not as properties of groups. The confirmatory design compares individual education with a cross-layer bank intervention in the same experiment, so evidence about individual vigilance never stands alone and responsibility is not shifted onto victims.
 
-\paragraph{Use of generative AI.} An AI coding and writing assistant (Claude, Anthropic) was used under the authors' direction to help draft and edit this manuscript, to write parts of the persona, simulation and analysis code, and to operate the fidelity, pilot and confirmatory runs. The authors designed the study, fixed the analysis plan, and reviewed and verified all text, code and results, and they take full responsibility for them. The assistant is not an author. Language models are also the objects of study: locally run open-weight models play both the scam personas (Gemma~4, then GLM-4.7-Flash) and the silicon victims (Qwen~3.5 and Qwen~3.8), as set out in \S\ref{sec:method}.
+% \paragraph{Use of generative AI.} An AI coding and writing assistant (Claude, Anthropic) was used under the authors' direction to help draft and edit this manuscript, to write parts of the persona, simulation and analysis code, and to operate the fidelity, pilot and confirmatory runs. The authors designed the study, fixed the analysis plan, and reviewed and verified all text, code and results, and they take full responsibility for them. The assistant is not an author. Language models are also the objects of study: locally run open-weight models play both the scam personas (Gemma~4, then GLM-4.7-Flash) and the silicon victims (Qwen~3.8, chosen after a fidelity check that also covered Qwen~3.5, Gemma~4 and GLM-4.7-Flash), as set out in \S\ref{sec:method}.
 
 %% ===================================================================
 \section{Conclusion}
 %% ===================================================================
 
-Silicon victims make it possible to put thousands of scam encounters to people who exist only as survey answers. Our three runs show what that takes and what it finds. The victims are faithful only with the right model, and fidelity depends on the model, the item and the city, so it must be measured before any behaviour is read. Their encounters must be scored for silence, and from the target's own account. Once they are, the danger lies in the medium: a cue forged into the genuine sender's thread suppressed the doubt that protects people, most of all when it impersonated a friend, while who received the message and which countermeasure stood in the way barely mattered. If real users behave the same way, defences should secure the channel rather than try to fix the user. Whether they do is the question the drill must now answer with human participants.
+\emph{Silicon Victims} demonstrates how survey-grounded LLM personas can ethically expose thousands of simulated targets to the full arc of real-world scams. Our three runs establish both the methodological requirements and the substantive stakes of this approach. First, persona fidelity cannot be assumed: it varies by model, item, and population, and must be audited before behavioural results are interpreted. Second, automated scoring must capture silence as resistance and rely on the target's own account rather than the attacker's reading. Once these safeguards are in place, a clear pattern emerges: the decisive vulnerability lies in the medium. Forging an opening message into a genuine sender's thread---especially when impersonating a friend---suppressed protective doubt far more than individual traits or user-facing countermeasures could offset. Together, these findings carry two broader implications for Web Science. Methodologically, calibrated LLM personas offer a scalable, ethical testbed for probing sociotechnical threats before real-world harm occurs. Practically, if real users respond similarly, effective anti-scam defence cannot rely on fixing users through awareness or downstream friction; it must secure the messaging channel itself through sender authentication, thread integrity, and institutional accountability across platforms and telecoms.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}

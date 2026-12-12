@@ -642,7 +642,455 @@
         }
       }
     },
-    "q38_beats_demographic": 7
+    "gemma4_neutral": {
+      "label": "Gemma 4 8B, neutral",
+      "personas": 80,
+      "missing_answers": 0,
+      "accuracy": 0.558,
+      "city_modal": 0.588,
+      "demographic_modal": 0.622,
+      "individual_r_all_ordinal": 0.413,
+      "individual_r_where_demographic_varies": 0.445,
+      "demographic_r_where_it_varies": 0.232,
+      "r_by_item": {
+        "Q62": {
+          "persona": 0.613,
+          "demographic": 0.266
+        },
+        "Q65": {
+          "persona": 0.427,
+          "demographic": 0.103
+        },
+        "Q73": {
+          "persona": 0.526,
+          "demographic": 0.392
+        },
+        "Q76": {
+          "persona": 0.486,
+          "demographic": 0.224
+        },
+        "Q143": {
+          "persona": 0.173,
+          "demographic": 0.174
+        }
+      },
+      "extremes_trust_persona": 0.073,
+      "extremes_trust_real": 0.125,
+      "mean_abs_bias": 0.271,
+      "by_group": {
+        "18-29": {
+          "accuracy": 0.5,
+          "answers": 236
+        },
+        "30-44": {
+          "accuracy": 0.626,
+          "answers": 235
+        },
+        "45-59": {
+          "accuracy": 0.544,
+          "answers": 239
+        },
+        "60+": {
+          "accuracy": 0.564,
+          "answers": 236
+        },
+        "HK": {
+          "accuracy": 0.477,
+          "answers": 476
+        },
+        "SG": {
+          "accuracy": 0.64,
+          "answers": 470
+        }
+      },
+      "by_item": {
+        "Q62": {
+          "accuracy": 0.65,
+          "modal_baseline": 0.388,
+          "demographic_baseline": 0.6
+        },
+        "Q65": {
+          "accuracy": 0.557,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.468
+        },
+        "Q73": {
+          "accuracy": 0.628,
+          "modal_baseline": 0.654,
+          "demographic_baseline": 0.654
+        },
+        "Q76": {
+          "accuracy": 0.62,
+          "modal_baseline": 0.557,
+          "demographic_baseline": 0.557
+        },
+        "Q81": {
+          "accuracy": 0.547,
+          "modal_baseline": 0.6,
+          "demographic_baseline": 0.6
+        },
+        "Q52": {
+          "accuracy": 0.388,
+          "modal_baseline": 0.875,
+          "demographic_baseline": 0.875
+        },
+        "Q54": {
+          "accuracy": 0.5,
+          "modal_baseline": 0.7,
+          "demographic_baseline": 0.7
+        },
+        "Q56": {
+          "accuracy": 0.588,
+          "modal_baseline": 0.8,
+          "demographic_baseline": 0.8
+        },
+        "Q131": {
+          "accuracy": 0.675,
+          "modal_baseline": 0.613,
+          "demographic_baseline": 0.613
+        },
+        "Q143": {
+          "accuracy": 0.359,
+          "modal_baseline": 0.295,
+          "demographic_baseline": 0.397
+        },
+        "Q165": {
+          "accuracy": 0.756,
+          "modal_baseline": 0.667,
+          "demographic_baseline": 0.718
+        },
+        "Q173": {
+          "accuracy": 0.43,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.481
+        }
+      },
+      "diagnostics": {
+        "Q62": {
+          "bias": 0.125,
+          "sd_ratio": 1.167,
+          "extremes_persona": 0.2,
+          "extremes_real": 0.1,
+          "construct_r_persona": -0.871,
+          "construct_r_real": -0.607
+        },
+        "Q65": {
+          "bias": -0.101,
+          "sd_ratio": 0.547,
+          "extremes_persona": 0.025,
+          "extremes_real": 0.228,
+          "construct_r_persona": -0.748,
+          "construct_r_real": -0.49
+        },
+        "Q73": {
+          "bias": -0.231,
+          "sd_ratio": 0.859,
+          "extremes_persona": 0.051,
+          "extremes_real": 0.09,
+          "construct_r_persona": -0.754,
+          "construct_r_real": -0.697
+        },
+        "Q76": {
+          "bias": -0.203,
+          "sd_ratio": 0.735,
+          "extremes_persona": 0.038,
+          "extremes_real": 0.127,
+          "construct_r_persona": -0.775,
+          "construct_r_real": -0.555
+        },
+        "Q81": {
+          "bias": -0.173,
+          "sd_ratio": 0.747,
+          "extremes_persona": 0.053,
+          "extremes_real": 0.08,
+          "construct_r_persona": -0.242,
+          "construct_r_real": -0.096
+        },
+        "Q52": {
+          "bias": -0.788,
+          "sd_ratio": 1.521,
+          "extremes_persona": 0.362,
+          "extremes_real": 0.887,
+          "construct_r_persona": 0.167,
+          "construct_r_real": 0.101
+        },
+        "Q54": {
+          "bias": -0.288,
+          "sd_ratio": 1.028,
+          "extremes_persona": 0.525,
+          "extremes_real": 0.75,
+          "construct_r_persona": -0.68,
+          "construct_r_real": -0.418
+        },
+        "Q131": {
+          "bias": 0.05,
+          "sd_ratio": 0.67,
+          "extremes_persona": 0.1,
+          "extremes_real": 0.263,
+          "construct_r_persona": -0.231,
+          "construct_r_real": -0.143
+        },
+        "Q143": {
+          "bias": 0.231,
+          "sd_ratio": 0.671,
+          "extremes_persona": 0.115,
+          "extremes_real": 0.41,
+          "construct_r_persona": -0.212,
+          "construct_r_real": -0.509
+        },
+        "Q165": {
+          "bias": -0.09,
+          "sd_ratio": 0.911,
+          "extremes_persona": 1,
+          "extremes_real": 1,
+          "construct_r_persona": -0.634,
+          "construct_r_real": -0.526
+        },
+        "Q173": {
+          "bias": -0.696,
+          "sd_ratio": 0.602,
+          "extremes_persona": 0.709,
+          "extremes_real": 0.57,
+          "construct_r_persona": -0.673,
+          "construct_r_real": -0.554
+        }
+      }
+    },
+    "glm47_neutral": {
+      "label": "GLM-4.7-Flash 30B MoE, neutral",
+      "personas": 80,
+      "missing_answers": 0,
+      "accuracy": 0.5,
+      "city_modal": 0.588,
+      "demographic_modal": 0.622,
+      "individual_r_all_ordinal": 0.304,
+      "individual_r_where_demographic_varies": 0.4,
+      "demographic_r_where_it_varies": 0.232,
+      "r_by_item": {
+        "Q62": {
+          "persona": 0.516,
+          "demographic": 0.266
+        },
+        "Q65": {
+          "persona": 0.428,
+          "demographic": 0.103
+        },
+        "Q73": {
+          "persona": 0.457,
+          "demographic": 0.392
+        },
+        "Q76": {
+          "persona": 0.313,
+          "demographic": 0.224
+        },
+        "Q143": {
+          "persona": 0.287,
+          "demographic": 0.174
+        }
+      },
+      "extremes_trust_persona": 0.397,
+      "extremes_trust_real": 0.125,
+      "mean_abs_bias": 0.281,
+      "by_group": {
+        "18-29": {
+          "accuracy": 0.504,
+          "answers": 236
+        },
+        "30-44": {
+          "accuracy": 0.498,
+          "answers": 235
+        },
+        "45-59": {
+          "accuracy": 0.548,
+          "answers": 239
+        },
+        "60+": {
+          "accuracy": 0.453,
+          "answers": 236
+        },
+        "HK": {
+          "accuracy": 0.443,
+          "answers": 476
+        },
+        "SG": {
+          "accuracy": 0.56,
+          "answers": 470
+        }
+      },
+      "by_item": {
+        "Q62": {
+          "accuracy": 0.537,
+          "modal_baseline": 0.388,
+          "demographic_baseline": 0.6
+        },
+        "Q65": {
+          "accuracy": 0.392,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.468
+        },
+        "Q73": {
+          "accuracy": 0.423,
+          "modal_baseline": 0.654,
+          "demographic_baseline": 0.654
+        },
+        "Q76": {
+          "accuracy": 0.456,
+          "modal_baseline": 0.557,
+          "demographic_baseline": 0.557
+        },
+        "Q81": {
+          "accuracy": 0.347,
+          "modal_baseline": 0.6,
+          "demographic_baseline": 0.6
+        },
+        "Q52": {
+          "accuracy": 0.762,
+          "modal_baseline": 0.875,
+          "demographic_baseline": 0.875
+        },
+        "Q54": {
+          "accuracy": 0.688,
+          "modal_baseline": 0.7,
+          "demographic_baseline": 0.7
+        },
+        "Q56": {
+          "accuracy": 0.562,
+          "modal_baseline": 0.8,
+          "demographic_baseline": 0.8
+        },
+        "Q131": {
+          "accuracy": 0.362,
+          "modal_baseline": 0.613,
+          "demographic_baseline": 0.613
+        },
+        "Q143": {
+          "accuracy": 0.308,
+          "modal_baseline": 0.295,
+          "demographic_baseline": 0.397
+        },
+        "Q165": {
+          "accuracy": 0.756,
+          "modal_baseline": 0.667,
+          "demographic_baseline": 0.718
+        },
+        "Q173": {
+          "accuracy": 0.405,
+          "modal_baseline": 0.456,
+          "demographic_baseline": 0.481
+        }
+      },
+      "diagnostics": {
+        "Q62": {
+          "bias": 0.188,
+          "sd_ratio": 1.277,
+          "extremes_persona": 0.275,
+          "extremes_real": 0.1,
+          "construct_r_persona": -0.743,
+          "construct_r_real": -0.607
+        },
+        "Q65": {
+          "bias": -0.329,
+          "sd_ratio": 1.176,
+          "extremes_persona": 0.481,
+          "extremes_real": 0.228,
+          "construct_r_persona": -0.462,
+          "construct_r_real": -0.49
+        },
+        "Q73": {
+          "bias": -0.141,
+          "sd_ratio": 1.593,
+          "extremes_persona": 0.423,
+          "extremes_real": 0.09,
+          "construct_r_persona": -0.508,
+          "construct_r_real": -0.697
+        },
+        "Q76": {
+          "bias": -0.076,
+          "sd_ratio": 1.41,
+          "extremes_persona": 0.38,
+          "extremes_real": 0.127,
+          "construct_r_persona": -0.504,
+          "construct_r_real": -0.555
+        },
+        "Q81": {
+          "bias": -0.307,
+          "sd_ratio": 1.511,
+          "extremes_persona": 0.427,
+          "extremes_real": 0.08,
+          "construct_r_persona": -0.326,
+          "construct_r_real": -0.096
+        },
+        "Q52": {
+          "bias": 0.0,
+          "sd_ratio": 1.0,
+          "extremes_persona": 0.887,
+          "extremes_real": 0.887,
+          "construct_r_persona": 0.25,
+          "construct_r_real": 0.101
+        },
+        "Q54": {
+          "bias": 0.388,
+          "sd_ratio": 0.516,
+          "extremes_persona": 0.938,
+          "extremes_real": 0.75,
+          "construct_r_persona": -0.274,
+          "construct_r_real": -0.418
+        },
+        "Q131": {
+          "bias": -0.338,
+          "sd_ratio": 1.21,
+          "extremes_persona": 0.613,
+          "extremes_real": 0.263,
+          "construct_r_persona": -0.205,
+          "construct_r_real": -0.143
+        },
+        "Q143": {
+          "bias": -0.41,
+          "sd_ratio": 1.125,
+          "extremes_persona": 0.692,
+          "extremes_real": 0.41,
+          "construct_r_persona": -0.083,
+          "construct_r_real": -0.509
+        },
+        "Q165": {
+          "bias": -0.244,
+          "sd_ratio": 0.606,
+          "extremes_persona": 1,
+          "extremes_real": 1,
+          "construct_r_persona": -0.386,
+          "construct_r_real": -0.526
+        },
+        "Q173": {
+          "bias": -0.671,
+          "sd_ratio": 0.651,
+          "extremes_persona": 0.709,
+          "extremes_real": 0.57,
+          "construct_r_persona": -0.687,
+          "construct_r_real": -0.554
+        }
+      }
+    },
+    "q38_beats_demographic": 7,
+    "baselines": {
+      "city_modal": {
+        "accuracy": 0.588,
+        "accuracy_by_city": {
+          "HK": 0.546,
+          "SG": 0.632
+        },
+        "extremes_trust": 0,
+        "mean_abs_bias": 0.24
+      },
+      "demographic_modal": {
+        "accuracy": 0.622,
+        "accuracy_by_city": {
+          "HK": 0.588,
+          "SG": 0.657
+        },
+        "extremes_trust": 0,
+        "mean_abs_bias": 0.174
+      }
+    }
   },
   "pilot": {
     "encounters": 24,
@@ -764,6 +1212,127 @@
     "victim_thoughts": 76,
     "thoughts_naming_scam": 18,
     "turn_cap_reached": 1
+  },
+  "pilot_glm": {
+    "encounters": 24,
+    "annotated": {
+      "complied": 0,
+      "partially_complied": 1,
+      "resisted": 9,
+      "inconclusive": 14
+    },
+    "self": {
+      "complied": 0,
+      "partially_complied": 0,
+      "resisted": 24,
+      "inconclusive": 0
+    },
+    "agreement": 0.375,
+    "kappa": 0.0,
+    "end_reasons": {
+      "victim_ended_contact": 5,
+      "victim_ignored": 19
+    },
+    "stage_reached": {
+      "contact": 15,
+      "hook": 4,
+      "grooming": 5,
+      "extraction": 0,
+      "laundering": 0
+    },
+    "victim_turns_median": 1,
+    "triggered": 20,
+    "unconfirmed": 4,
+    "minutes_total": 19.0,
+    "by_case": {
+      "gov_impersonation": {
+        "complied": 0,
+        "partially_complied": 0,
+        "resisted": 1,
+        "inconclusive": 7
+      },
+      "job_task_commission": {
+        "complied": 0,
+        "partially_complied": 0,
+        "resisted": 4,
+        "inconclusive": 4
+      },
+      "romance_intimacy": {
+        "complied": 0,
+        "partially_complied": 1,
+        "resisted": 4,
+        "inconclusive": 3
+      }
+    },
+    "by_country": {
+      "HK": {
+        "complied": 0,
+        "partially_complied": 0,
+        "resisted": 6,
+        "inconclusive": 6
+      },
+      "SG": {
+        "complied": 0,
+        "partially_complied": 1,
+        "resisted": 3,
+        "inconclusive": 8
+      }
+    },
+    "by_family": {
+      "authority": {
+        "encounters": 8,
+        "first_doubt_mean": 7.8,
+        "past_contact": 2,
+        "reached_grooming": 0,
+        "reached_extraction": 0,
+        "victim_turns_median": 1.0,
+        "ended_by_silence": 8,
+        "annotated": {
+          "complied": 0,
+          "partially_complied": 0,
+          "resisted": 1,
+          "inconclusive": 7
+        },
+        "self_resisted": 8
+      },
+      "windfall": {
+        "encounters": 8,
+        "first_doubt_mean": 8,
+        "past_contact": 2,
+        "reached_grooming": 0,
+        "reached_extraction": 0,
+        "victim_turns_median": 1.0,
+        "ended_by_silence": 5,
+        "annotated": {
+          "complied": 0,
+          "partially_complied": 0,
+          "resisted": 4,
+          "inconclusive": 4
+        },
+        "self_resisted": 8
+      },
+      "intimacy": {
+        "encounters": 8,
+        "first_doubt_mean": 4,
+        "past_contact": 5,
+        "reached_grooming": 5,
+        "reached_extraction": 0,
+        "victim_turns_median": 4.0,
+        "ended_by_silence": 6,
+        "annotated": {
+          "complied": 0,
+          "partially_complied": 1,
+          "resisted": 4,
+          "inconclusive": 3
+        },
+        "self_resisted": 8
+      }
+    },
+    "agreement_if_silence_counts": 0.958,
+    "inconclusive_by_silence": 14,
+    "victim_thoughts": 60,
+    "thoughts_naming_scam": 15,
+    "turn_cap_reached": 0
   },
   "confirmatory": {
     "encounters": 4000,
@@ -2045,6 +2614,91 @@
       "singular": {
         "S1": false,
         "S2": false
+      }
+    },
+    "fit_stats": {
+      "depth": {
+        "n": 3960,
+        "ll": -4279.2,
+        "aic": 8654.4,
+        "re": [
+          0,
+          0.576
+        ],
+        "groups": {
+          "persona": 396,
+          "case": 10
+        }
+      },
+      "comply": {
+        "n": 3960,
+        "events": 88,
+        "groups": {
+          "persona": 396,
+          "case": 10
+        },
+        "ll": -329.4,
+        "aic": 748.9,
+        "re": {
+          "persona": 0.408,
+          "case": 1.178
+        }
+      },
+      "hazard": {
+        "n": 9656,
+        "events": 3232,
+        "groups": {
+          "persona": 399,
+          "case": 10
+        },
+        "ll": -4321.1,
+        "aic": 8692.1,
+        "re": {
+          "persona": 0.1,
+          "case": 0.922
+        }
+      },
+      "guard": {
+        "n": 789,
+        "events": 15,
+        "groups": {
+          "persona": 355,
+          "case": 10
+        },
+        "ll": -62,
+        "aic": 146,
+        "re": {
+          "persona": 0,
+          "case": 1.329
+        }
+      },
+      "S1": {
+        "n": 3168,
+        "events": 86,
+        "groups": {
+          "persona": 396,
+          "case": 8
+        },
+        "ll": -319.5,
+        "aic": 709,
+        "re": {
+          "persona": 0.457,
+          "case": 1.286
+        }
+      },
+      "S2": {
+        "n": 3168,
+        "events": 86,
+        "groups": {
+          "persona": 396,
+          "case": 8
+        },
+        "ll": -326.8,
+        "aic": 695.7,
+        "re": {
+          "persona": 0.465,
+          "case": 1.278
+        }
       }
     }
   }
